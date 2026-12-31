@@ -216,6 +216,9 @@ function analyzeMarkingStrip(rgba, width, height, loc, boxes) {
     )
     .sort((a, b) => b.score - a.score);
 
+  const topBox = marked.length > 0 ? marked[0] : null;
+  const isFaint = Boolean(topBox && topBox.darkRatio < 0.17);
+
   const outerQuad = [
     applyHomography(H, -q, -q),
     applyHomography(H, 1 + q, -q),
@@ -235,7 +238,8 @@ function analyzeMarkingStrip(rgba, width, height, loc, boxes) {
     B_ref,
     boxStats,
     markedLabels: marked.map(m => m.label),
-    selected: marked.length > 0 ? marked[0].label : null,
+    selected: topBox ? topBox.label : null,
+    isFaint,
     outerQuad,
     stripQuad,
   };

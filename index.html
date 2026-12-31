@@ -3,622 +3,802 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#1D4ED8" />
+  <meta name="theme-color" content="#14B8EB" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>WikiMath 위키매스 스마트 채점 스캐너 (WM-11A1 v1)</title>
+  <title>교재 스캔 채점 · WikiMath WM-11A1</title>
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
-      --bg: #F8FAFC;
-      --card: #FFFFFF;
+      --hero: #14B8EB;
+      --hero-dark: #0F172A;
+      --bg: #FFFFFF;
+      --surface: #F8FAFC;
       --border: #E2E8F0;
-      --text: #0F172A;
+      --border-strong: #CBD5E1;
+      --text: #111827;
       --muted: #64748B;
-      --primary: #1D4ED8;
-      --primary-soft: #EFF6FF;
-      --accent: #0EA5E9;
-      --success: #059669;
-      --success-soft: #ECFDF5;
-      --error: #DC2626;
-      --error-soft: #FEF2F2;
-      --warn: #D97706;
-      --warn-soft: #FFFBEB;
-      --secondary: #F1F5F9;
-      --radius: 14px;
+      --num: #475569;
+      --red: #C81E3A;
+      --red-slash: #DC2626;
+      --amber: #854D0E;
+      --amber-border: #A16207;
+      --amber-overlay: #F59E0B;
+      --green: #059669;
+      --dark: #18202C;
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
-      background: var(--bg);
+      background: #F1F5F9;
       color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
       -webkit-font-smoothing: antialiased;
       line-height: 1.45;
     }
-    .container { max-width: 1180px; margin: 0 auto; padding: 12px 14px 40px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-    }
-    .header {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 10px; margin-bottom: 12px;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand img { width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0; }
-    .brand-title { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
-    .brand-sub { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
-    .pill {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
-    }
-    .pill-primary { background: var(--primary); color: #fff; }
-    .pill-soft { background: var(--primary-soft); color: var(--primary); }
-    .pill-ok { background: var(--success-soft); color: var(--success); }
-    .pill-err { background: var(--error-soft); color: var(--error); }
-    .pill-warn { background: var(--warn-soft); color: var(--warn); }
-    .pill-muted { background: var(--secondary); color: var(--muted); }
-
-    /* Instant Top Result Banner (Always visible above the fold on smartphones!) */
-    .instant-card {
-      margin-bottom: 12px;
-      border: 2px solid var(--primary);
-      background: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 36%);
-    }
-    .instant-card.warn-state {
-      border-color: var(--warn);
-      background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 45%);
-    }
-    .result-chip {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 6px 10px; border-radius: 10px; font-size: 12.5px; font-weight: 800;
-      border: 1px solid var(--border); background: #fff; cursor: pointer;
-    }
-    .result-chip.ok { border-color: #A7F3D0; background: var(--success-soft); color: var(--success); }
-    .result-chip.err { border-color: #FECACA; background: var(--error-soft); color: var(--error); }
-    .result-chip.warn { border-color: #FDE68A; background: var(--warn-soft); color: var(--warn); }
-    .result-chip.soft { border-color: #BFDBFE; background: var(--primary-soft); color: var(--primary); }
-
-    .tabs {
-      display: flex; gap: 6px; padding: 5px;
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 12px; margin-bottom: 12px; overflow-x: auto;
-    }
-    .tab-btn {
-      flex: 1; min-width: 100px; border: 0; padding: 10px 10px; border-radius: 9px;
-      font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
-      background: transparent; color: var(--muted); transition: 0.15s;
-    }
-    .tab-btn.active { background: var(--primary); color: #fff; }
-    .tab-btn:not(.active):hover { background: var(--secondary); color: var(--text); }
-
-    .grid-main { display: grid; grid-template-columns: 1fr; gap: 14px; }
-    @media (min-width: 960px) {
-      .grid-main { grid-template-columns: 1.2fr 1fr; align-items: start; }
+    .app-shell {
+      max-width: 560px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--bg);
+      padding-bottom: 48px;
+      box-shadow: 0 0 24px rgba(15, 23, 42, 0.06);
     }
 
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      border: 1px solid transparent; border-radius: 10px;
-      padding: 11px 15px; font-size: 13.5px; font-weight: 700; cursor: pointer;
-      transition: 0.15s; text-decoration: none;
+    /* Top Sky Hero (Reference Screen 3) */
+    .hero {
+      background: var(--hero);
+      padding: 20px 18px 18px;
+      color: var(--hero-dark);
     }
-    .btn-lg { padding: 13px 18px; font-size: 14.5px; border-radius: 12px; }
-    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-emerald { background: var(--success); color: #fff; }
-    .btn-warn { background: var(--warn); color: #fff; }
-    .btn-secondary { background: var(--secondary); color: var(--text); border-color: var(--border); }
-    .btn-outline { background: #fff; color: var(--text); border-color: var(--border); }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .hero h1 {
+      margin: 0;
+      font-size: 27px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .hero-sub {
+      margin: 6px 0 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(15, 23, 42, 0.82);
+    }
+    .hero-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 12px;
+      background: var(--dark);
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 800;
+      border: 0;
+      cursor: pointer;
+      text-align: center;
+    }
+    .hero-btn:active { opacity: 0.9; transform: scale(0.995); }
+    .hero-sub-actions {
+      display: flex; gap: 8px; margin-top: 8px;
+    }
+    .hero-mini-btn {
+      flex: 1;
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.32);
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      color: var(--hero-dark);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hero-mini-btn:active { background: rgba(255, 255, 255, 0.5); }
 
-    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .between { justify-content: space-between; }
-    .mt-2 { margin-top: 8px; }
-    .mt-3 { margin-top: 12px; }
+    /* Student Selector Row */
+    .student-bar {
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .student-row {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .student-label {
+      font-size: 14px; font-weight: 700; color: var(--text); white-space: nowrap;
+    }
+    .student-select {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid #94A3B8;
+      background: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .student-actions {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 10px; gap: 8px;
+    }
+    .outline-btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .outline-btn:active { background: var(--surface); }
+    .text-btn {
+      background: none; border: 0; color: var(--muted);
+      font-size: 12.5px; font-weight: 600; cursor: pointer; padding: 6px 4px;
+    }
+
+    /* 3 Underline Tabs (채점 | 오답노트 N | 전체 현황) */
+    .nav-tabs {
+      display: flex; align-items: stretch; gap: 4px;
+      padding: 0 14px;
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+      position: sticky; top: 0; z-index: 20;
+    }
+    .nav-tab {
+      position: relative;
+      border: 0; background: none;
+      padding: 14px 12px 12px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .nav-tab.active { color: var(--text); }
+    .nav-tab.active::after {
+      content: "";
+      position: absolute; left: 10px; right: 10px; bottom: 0;
+      height: 3.5px; border-radius: 3px 3px 0 0;
+      background: var(--red);
+    }
+
+    .section { padding: 16px 18px; }
     .hidden { display: none !important; }
 
-    .cam-box {
-      position: relative; width: 100%; aspect-ratio: 3 / 4; max-height: 520px;
-      background: #0B1120; border-radius: 12px; overflow: hidden;
-      border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+    /* Filter Pills Row (Reference Screen 3 & 5) */
+    .summary-line {
+      font-size: 15px; font-weight: 600; color: var(--text);
+      margin: 0 0 12px;
     }
-    @media (min-width: 640px) { .cam-box { aspect-ratio: 4 / 3; } }
-    .cam-box video, .cam-box canvas.overlay {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    .filter-row {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
     }
-    .cam-box canvas.overlay { pointer-events: none; }
-    .cam-placeholder {
-      position: relative; z-index: 2; text-align: center; color: #E2E8F0;
-      padding: 20px; max-width: 350px;
+    .filter-pill {
+      display: flex; flex-direction: column; align-items: flex-start;
+      padding: 9px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      min-width: 82px;
     }
-    .cam-guide-frame {
-      position: absolute; inset: 9% 7%; border: 2px dashed rgba(255,255,255,0.45);
-      border-radius: 14px; pointer-events: none; z-index: 1;
+    .filter-pill .fp-title { font-size: 14px; font-weight: 800; color: var(--text); }
+    .filter-pill .fp-sub { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-top: 2px; }
+    .filter-pill.amber .fp-sub { color: var(--amber); }
+    .filter-pill.active {
+      background: var(--dark);
+      border-color: var(--dark);
+    }
+    .filter-pill.active .fp-title { color: #fff; }
+    .filter-pill.active .fp-sub { color: #CBD5E1; }
+
+    /* Graded Photo Preview */
+    .photo-box {
+      position: relative;
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      margin-bottom: 14px;
+    }
+    .photo-box canvas { width: 100%; height: auto; display: block; }
+    .photo-caption {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 2px 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 6px;
+    }
+    .big-score-row {
+      display: flex; align-items: baseline; gap: 10px;
+    }
+    .big-score-num {
+      font-size: 32px; font-weight: 900; color: var(--red); line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .big-score-meta { font-size: 13.5px; font-weight: 700; color: var(--muted); }
+
+    /* Question Answer Bar Card (Reference Screen 4!) */
+    .q-card {
+      padding: 16px 0 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .q-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      margin-bottom: 10px; gap: 8px;
+    }
+    .q-num {
+      font-size: 20px; font-weight: 900; color: #3B5B76;
+      font-variant-numeric: tabular-nums; letter-spacing: -0.02em;
+    }
+    .q-subtag {
+      font-size: 12px; font-weight: 700; color: var(--muted); margin-left: 6px;
+    }
+    .q-status { font-size: 14.5px; font-weight: 800; }
+    .st-ok { color: var(--green); }
+    .st-err { color: var(--red); }
+    .st-check { color: var(--amber); }
+
+    /* Connected Full-Width Segmented Answer Bar */
+    .seg-bar {
+      display: flex;
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .seg-cell {
+      flex: 1;
+      height: 46px;
+      border: 0;
+      border-right: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.12s, color 0.12s;
+    }
+    .seg-cell:last-child { border-right: 0; }
+    .seg-cell.selected {
+      background: var(--dark);
+      color: #FFFFFF;
+      font-weight: 800;
+    }
+    .seg-cell.correct-hint:not(.selected) {
+      box-shadow: inset 0 -3px 0 var(--green);
     }
 
-    .canvas-wrap {
-      position: relative; width: 100%; border-radius: 10px; overflow: hidden;
-      border: 1px solid var(--border); background: #fff;
+    .confirm-btn {
+      margin-top: 10px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .canvas-wrap canvas { width: 100%; height: auto; display: block; touch-action: none; }
-    .loading-veil {
-      position: absolute; inset: 0; background: rgba(15, 23, 42, 0.56);
-      display: flex; align-items: center; justify-content: center; z-index: 10; padding: 16px;
+    .confirm-btn:active { background: var(--surface); }
+
+    /* Expandable Inline Explanation Accordion */
+    .acc-btn {
+      margin-top: 11px;
+      padding: 2px 0;
+      border: 0; background: none;
+      color: #3B5B76;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
     }
-    .loading-box {
-      background: #fff; color: var(--text); padding: 16px 20px; width: 100%; max-width: 320px;
-      border-radius: 14px; text-align: center; box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    .acc-body {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
     }
-    .prog-track {
-      width: 100%; height: 8px; background: var(--secondary); border-radius: 99px;
-      overflow: hidden; margin-top: 10px;
+    .acc-ans-row {
+      display: flex; align-items: center; gap: 10px;
+      padding-bottom: 8px; margin-bottom: 8px;
+      border-bottom: 1px solid var(--border);
     }
-    .prog-bar {
-      height: 100%; background: var(--primary); width: 0%; transition: width 0.15s;
+    .acc-lbl { font-size: 12.5px; font-weight: 800; color: var(--text); min-width: 28px; }
+    .ans-img { max-height: 36px; max-width: 100%; object-fit: contain; background: #fff; padding: 2px 4px; border-radius: 4px; }
+    .exp-img { width: 100%; height: auto; display: block; background: #fff; border-radius: 6px; padding: 6px; border: 1px solid var(--border); }
+
+    /* === 전체 현황 181-Question Grid (Reference Screens 1 & 2!) === */
+    .ov-title {
+      margin: 2px 0 8px;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+    }
+    .ov-desc {
+      margin: 0 0 20px;
+      font-size: 14.5px;
+      color: #374151;
+      line-height: 1.55;
+    }
+    .unit-block { margin-bottom: 24px; }
+    .unit-hdr {
+      display: flex; align-items: baseline; justify-content: space-between;
+      gap: 8px; margin-bottom: 10px;
+    }
+    .unit-name { font-size: 16.5px; font-weight: 800; color: var(--text); }
+    .unit-stat { font-size: 14px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+    .g-tile {
+      position: relative;
+      aspect-ratio: 1 / 0.92;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      background: #fff;
+      color: #334155;
+      font-size: 14px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      overflow: hidden;
+    }
+    .g-tile:active { background: var(--surface); }
+
+    /* Red Circle (맞음) */
+    .g-tile.st-correct {
+      border: 2.5px solid var(--red);
+      border-radius: 999px;
+      color: var(--text);
+      font-weight: 700;
+    }
+    /* Red Diagonal Slash (틀림) */
+    .g-tile.st-wrong {
+      border: 1px solid var(--border);
+      color: var(--red);
+      font-weight: 800;
+    }
+    .g-tile .slash-svg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none;
+    }
+    /* Amber-Brown Border (체크할 문항 / 미응답 / 흐린 표시) */
+    .g-tile.st-check {
+      border: 2.5px solid var(--amber-border);
+      color: var(--amber);
+      font-weight: 700;
     }
 
-    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
-    .stat-box {
-      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
-      padding: 8px 6px; text-align: center;
+    /* Loading Overlay */
+    .scan-modal {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.56);
+      z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px;
     }
-    .stat-lbl { font-size: 11px; color: var(--muted); }
-    .stat-val { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 2px; }
+    .scan-modal-box {
+      background: #fff; border-radius: 16px; padding: 22px 20px; width: 100%; max-width: 340px;
+      text-align: center; box-shadow: 0 16px 36px rgba(0,0,0,0.25);
+    }
+    .prog-track { width: 100%; height: 8px; background: #E2E8F0; border-radius: 99px; overflow: hidden; margin-top: 12px; }
+    .prog-fill { height: 100%; background: var(--hero); width: 0%; transition: width 0.15s; }
 
-    .q-list { display: flex; flex-direction: column; gap: 8px; max-height: 580px; overflow-y: auto; padding-right: 2px; }
-    .q-item {
-      border: 1px solid var(--border); border-radius: 10px; padding: 10px;
-      background: #fff; display: flex; flex-direction: column; gap: 6px;
+    /* Bottom Sheet / Modal for Manual Tile Edit (Tap any number in 전체 현황!) */
+    .sheet-bg {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 90;
+      display: flex; align-items: flex-end; justify-content: center;
     }
-    .q-item.just-scanned { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.14); }
-    .omr-chip {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px;
-      padding: 2px 6px; border-radius: 5px; border: 1px solid var(--border); color: var(--muted);
+    @media (min-width: 600px) { .sheet-bg { align-items: center; padding: 16px; } }
+    .sheet-card {
+      background: #fff; width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto;
+      border-radius: 18px 18px 0 0; padding: 18px 18px 26px;
+      box-shadow: 0 -8px 30px rgba(0,0,0,0.2);
     }
-    .omr-chip.sel { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 800; }
-    .ans-thumb {
-      max-height: 36px; max-width: 100%; object-fit: contain;
-      background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 3px 6px;
+    @media (min-width: 600px) { .sheet-card { border-radius: 16px; } }
+
+    .empty-box {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 14px;
+      padding: 26px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      background: var(--surface);
     }
-    .exp-img {
-      width: 100%; max-width: 440px; height: auto; border: 1px solid var(--border);
-      border-radius: 8px; background: #fff; padding: 6px; display: block;
+
+    .warn-box {
+      border: 1.5px solid #F59E0B;
+      background: #FFFBEB;
+      color: #78350F;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13.5px;
+      margin-bottom: 14px;
     }
-    select.ctrl {
-      padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border);
-      background: #fff; color: var(--text); font-size: 12.5px; font-weight: 600;
-    }
-    .modal-bg {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.62); z-index: 100;
-      display: flex; align-items: center; justify-content: center; padding: 14px;
-    }
-    .modal-card {
-      background: #fff; border-radius: 16px; max-width: 540px; width: 100%;
-      max-height: 88vh; overflow-y: auto; padding: 16px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
-    }
-    .dropzone {
-      border: 2px dashed #93C5FD; border-radius: 14px; padding: 22px 16px;
-      text-align: center; background: var(--primary-soft);
-    }
-    .notice {
-      background: var(--warn-soft); border: 1px solid #FDE68A; color: #92400E;
-      border-radius: 10px; padding: 10px 12px; font-size: 12.5px;
-    }
+
     .print-only { display: none; }
     @media print {
       .no-print { display: none !important; }
       .print-only { display: block !important; }
       body { background: #fff; }
+      .app-shell { box-shadow: none; max-width: none; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="app-shell">
 
-    <!-- Header -->
-    <header class="card header no-print">
-      <div class="brand">
-        <img src="./icon.svg" alt="WikiMath" />
-        <div>
-          <div class="row" style="gap:6px">
-            <h1 class="brand-title">WikiMath 위키매스 스마트 채점</h1>
-            <span class="pill pill-primary">WM-11A1 v1</span>
-          </div>
-          <p class="brand-sub">중1-1 소인수분해 (181문항) · 등록특허 제10-1211641호 적용</p>
-        </div>
-      </div>
-      <div class="row">
-        <span id="hdrProgress" class="pill pill-soft">0 / 181 문항 채점</span>
-        <button class="btn btn-sm btn-secondary" onclick="resetProgress()">초기화</button>
+    <!-- Top Sky Hero Banner -->
+    <header class="hero no-print">
+      <h1>교재 스캔 채점</h1>
+      <div class="hero-sub">중1-1 · WM-11A1 소인수분해 · 181문항</div>
+      <label id="heroUploadLabel" class="hero-btn">
+        <span id="heroUploadText">사진 찍기 / 올리기</span>
+        <input type="file" accept="image/*" multiple class="hidden" onchange="handleFilesSelected(event)" />
+      </label>
+      <div class="hero-sub-actions">
+        <label class="hero-mini-btn">
+          카메라 바로 찍기
+          <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleFilesSelected(event)" />
+        </label>
+        <button class="hero-mini-btn" onclick="runDemoSamplePage()">샘플 페이지 체험</button>
       </div>
     </header>
 
-    <!-- INSTANT TOP GRADING RESULT CARD (Appears immediately above the fold after ANY photo/scan!) -->
-    <section id="instantResultCard" class="card instant-card hidden no-print"></section>
+    <!-- Student Selector Bar -->
+    <section class="student-bar no-print">
+      <div class="student-row">
+        <span class="student-label">채점할 학생</span>
+        <select id="studentSelect" class="student-select" onchange="onSelectStudent(this.value)"></select>
+      </div>
+      <div class="student-actions">
+        <button class="outline-btn" onclick="addStudent()">학생 추가</button>
+        <button class="text-btn" onclick="resetCurrentStudent()">현재 학생 기록 초기화</button>
+      </div>
+    </section>
 
-    <!-- Mode Tabs (Photo Capture FIRST for highest 12MP smartphone accuracy!) -->
-    <nav class="tabs no-print">
-      <button id="tab-photo" class="tab-btn active" onclick="switchMode('photo')">1. 사진 촬영 채점 (추천)</button>
-      <button id="tab-cam" class="tab-btn" onclick="switchMode('cam')">2. 실시간 카메라</button>
-      <button id="tab-sim" class="tab-btn" onclick="switchMode('sim')">3. 가상 마킹 체험</button>
+    <!-- 3 Underline Tabs -->
+    <nav class="nav-tabs no-print">
+      <button id="ntab-grade" class="nav-tab active" onclick="switchTab('grade')">채점</button>
+      <button id="ntab-wrong" class="nav-tab" onclick="switchTab('wrong')">오답노트 <span id="tabWrongCnt">0</span></button>
+      <button id="ntab-overview" class="nav-tab" onclick="switchTab('overview')">전체 현황</button>
     </nav>
 
-    <div class="grid-main no-print">
+    <!-- TAB 1: 채점 (Scan + Graded Photo Overlay + Interactive Segmented Answer Bars) -->
+    <main id="view-grade" class="section no-print">
+      <div id="gradeEmptyState" class="empty-box">
+        <div style="font-size:15.5px; font-weight:800; color:var(--text); margin-bottom:6px;">
+          교재 페이지를 촬영하면 바로 채점됩니다
+        </div>
+        <div style="font-size:13.5px; line-height:1.55; margin-bottom:14px;">
+          위 <strong>[사진 찍기 / 올리기]</strong> 버튼으로 마킹한 교재 페이지를 올려주세요.<br/>
+          한 번에 여러 장을 올릴 수도 있고, <strong>[전체 현황]</strong>에서 번호를 눌러 바로 채점할 수도 있습니다.
+        </div>
+        <button class="outline-btn" onclick="runDemoSamplePage()">위키매스 4쪽 샘플로 바로 체험해보기</button>
+      </div>
 
-      <!-- Left: Scanner Panel -->
-      <section class="card">
+      <div id="gradeActiveArea" class="hidden">
+        <p id="scanSummaryLine" class="summary-line"></p>
+        <div id="zeroScanWarn" class="warn-box hidden"></div>
 
-        <!-- MODE 1 (DEFAULT): Native 12MP Smartphone Photo Capture / Album Upload -->
-        <div id="panel-photo">
-          <div class="dropzone">
-            <div style="font-size:16px; font-weight:800; color:var(--text);">스마트폰 고화질 사진으로 1초 일괄 채점</div>
-            <p style="font-size:12.5px; color:var(--muted); margin:6px 0 14px;">
-              <strong>4쪽 이후 문제 페이지</strong>에 마킹한 뒤 아래 버튼으로 촬영하세요.<br/>
-              자동 초점 고화질(최대 2200px) + 조명 보정 엔진으로 한 페이지 6~10문항을 한 번에 채점합니다.
-            </p>
-            <div class="row" style="justify-content:center">
-              <label class="btn btn-lg btn-primary">
-                카메라로 페이지 촬영
-                <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handlePhotoUpload(event)" />
-              </label>
-              <label class="btn btn-lg btn-outline">
-                앨범에서 사진 선택
-                <input type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)" />
-              </label>
+        <!-- Filter Pills: 체크할 것만 | 틀린 것만 | N쪽 -->
+        <div id="filterPills" class="filter-row"></div>
+
+        <!-- Graded Photo with Authentic Korean Red-Pen Overlay (O / Slash / Amber Frame) -->
+        <div id="activePhotoSection" class="hidden">
+          <div class="photo-box">
+            <canvas id="gradedPhotoCanvas"></canvas>
+          </div>
+          <div class="photo-caption">
+            <div class="big-score-row">
+              <span id="pageCorrectBig" class="big-score-num">0</span>
+              <span id="pageScoreDetail" class="big-score-meta"></span>
             </div>
-          </div>
-
-          <div id="photoToolsBar" class="row between mt-2 hidden">
-            <span id="photoMetaText" style="font-size:12px; color:var(--muted);"></span>
-            <button id="btnRescanSharp" class="btn btn-sm btn-warn" onclick="rescanCurrentPhotoSharpened()">고감도 정밀 재스캔</button>
-          </div>
-
-          <div id="photoCanvasWrap" class="canvas-wrap mt-2 hidden">
-            <canvas id="photoCanvas"></canvas>
-            <div id="photoLoading" class="loading-veil hidden">
-              <div class="loading-box">
-                <div id="photoLoadingTitle" style="font-size:14px; font-weight:800;">QR 검출 · 조명 보정 · OMR 분석 중...</div>
-                <div id="photoLoadingSub" style="font-size:12px; color:var(--muted); margin-top:4px;">잠시만 기다려주세요 (0%)</div>
-                <div class="prog-track"><div id="photoProgBar" class="prog-bar"></div></div>
-              </div>
-            </div>
+            <button id="btnRescanPage" class="outline-btn" style="padding:6px 10px; font-size:12px;" onclick="rescanActivePageSharpened()">정밀 재스캔</button>
           </div>
         </div>
 
-        <!-- MODE 2: Live Rear Camera Viewfinder -->
-        <div id="panel-cam" class="hidden">
-          <div class="row between">
-            <div class="row">
-              <button id="btnStartCam" class="btn btn-primary" onclick="startCamera()">후면 카메라 켜기</button>
-              <button id="btnStopCam" class="btn btn-secondary hidden" onclick="stopCamera()">중지</button>
-              <button id="btnCamBatch" class="btn btn-emerald" onclick="captureCameraBatch()" disabled>현재 화면 일괄 촬영 채점</button>
-            </div>
-            <label class="row" style="font-size:12px; color:var(--muted); cursor:pointer;">
-              <input id="chkAutoSingle" type="checkbox" checked />
-              1문항 실시간 인식
-            </label>
-          </div>
+        <!-- Interactive Segmented Answer Bar Cards -->
+        <div id="questionCardsList"></div>
+      </div>
+    </main>
 
-          <div id="camNotice" class="notice mt-2 hidden"></div>
-
-          <div class="cam-box mt-3">
-            <video id="camVideo" autoplay playsinline muted></video>
-            <canvas id="camOverlay" class="overlay"></canvas>
-            <div class="cam-guide-frame"></div>
-            <div id="camPlaceholder" class="cam-placeholder">
-              <div style="font-size:15px; font-weight:800; margin-bottom:6px;">실시간 카메라 스캐너</div>
-              <div style="font-size:12.5px; color:#94A3B8; margin-bottom:14px;">
-                • 1문항 가까이 비추면 <strong>즉시 자동 채점</strong><br/>
-                • 전체 페이지 일괄 채점은 <strong>[1. 사진 촬영 채점]</strong>이 초점이 훨씬 선명합니다!
-              </div>
-              <button class="btn btn-primary" onclick="startCamera()">후면 카메라 시작</button>
-            </div>
-            <div id="camLoading" class="loading-veil hidden">
-              <div class="loading-box">
-                <div style="font-size:14px; font-weight:800;">고화질 프레임 일괄 채점 중...</div>
-                <div id="camLoadingSub" style="font-size:12px; color:var(--muted); margin-top:4px;">0%</div>
-                <div class="prog-track"><div id="camProgBar" class="prog-bar"></div></div>
-              </div>
-            </div>
-          </div>
-
-          <div id="camStatus" class="mt-2" style="font-size:12px; color:var(--muted);">
-            대기 중 — [후면 카메라 켜기]를 누르세요.
-          </div>
+    <!-- TAB 2: 오답노트 -->
+    <main id="view-wrong" class="section hidden no-print">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:14px;">
+        <div style="font-size:14px; font-weight:700; color:var(--muted);">
+          틀린 문항과 해설요청(?) 문항이 자동으로 모입니다.
         </div>
+        <button class="outline-btn" style="padding:7px 12px; font-size:13px;" onclick="printWrongNote()">인쇄 / PDF</button>
+      </div>
+      <div id="wrongNoteList"></div>
+    </main>
 
-        <!-- MODE 3: Virtual Marking Simulator -->
-        <div id="panel-sim" class="hidden">
-          <div class="row between">
-            <div class="row">
-              <button id="btnSimP4" class="btn btn-sm btn-primary" onclick="selectSimPage('p4')">4쪽 (001~010)</button>
-              <button id="btnSimP9" class="btn btn-sm btn-secondary" onclick="selectSimPage('p9')">9쪽 (022~027 · 복수정답)</button>
-            </div>
-            <div class="row">
-              <button id="btnPen" class="btn btn-sm btn-primary" onclick="setDrawTool('pen')">연필</button>
-              <button id="btnEraser" class="btn btn-sm btn-secondary" onclick="setDrawTool('eraser')">지우개</button>
-              <button class="btn btn-sm btn-secondary" onclick="applyDemoMarks()">샘플 마킹</button>
-              <button class="btn btn-sm btn-secondary" onclick="clearSimMarks()">초기화</button>
-            </div>
-          </div>
-          <div class="row between mt-2" style="background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:8px 10px;">
-            <span style="font-size:12px; color:var(--muted);">마킹칸에 직접 칠하거나 <strong>[샘플 마킹]</strong> 후 스캔해보세요.</span>
-            <button class="btn btn-sm btn-emerald" onclick="runSimulatorScan()">실제 CV 스캔 채점 실행</button>
-          </div>
-          <div class="canvas-wrap mt-2">
-            <canvas id="simCanvas" style="cursor:crosshair"></canvas>
-            <div id="simLoading" class="loading-veil hidden">
-              <div class="loading-box">
-                <div style="font-size:14px; font-weight:800;">WM.KR QR 검출 및 OMR 분석 중...</div>
-                <div id="simLoadingSub" style="font-size:12px; color:var(--muted); margin-top:4px;">0%</div>
-                <div class="prog-track"><div id="simProgBar" class="prog-bar"></div></div>
-              </div>
-            </div>
-          </div>
-          <div id="simStatus" class="mt-2" style="font-size:12px; color:var(--muted);">
-            인쇄 전에도 위키매스 파일럿 1호 실제 페이지로 스캔 엔진을 즉시 테스트할 수 있습니다.
-          </div>
-        </div>
+    <!-- TAB 3: 전체 현황 (181-Question Red-Circle / Red-Slash / Amber-Border Unit Grid) -->
+    <main id="view-overview" class="section hidden no-print">
+      <h2 id="ovHeadline" class="ov-title">181문항 중 0문항 채점, 0문항 맞음</h2>
+      <p class="ov-desc">
+        번호를 누르면 사진 없이도 채점하거나 고칠 수 있습니다. 동그라미는 맞음, 빗금은 틀림, 주황 테두리는 체크할 문항입니다.
+      </p>
+      <div id="overviewUnitsContainer"></div>
+    </main>
 
-      </section>
+    <!-- Print-only Wrong-Answer Note -->
+    <div id="printArea" class="print-only" style="padding:16px;"></div>
 
-      <!-- Right: Full Scoreboard, Per-Question Grading, Wrong-Answer Note & Debug -->
-      <aside id="detailsAside" class="card">
-        <div class="row between">
-          <span style="font-size:12.5px; font-weight:700; color:var(--muted);">누적 채점 현황 (특허 채점부)</span>
-          <div class="row" style="gap:4px">
-            <button id="btnScale100" class="btn btn-sm btn-primary" onclick="setScoreScale(100)">100점 환산</button>
-            <button id="btnScaleRaw" class="btn btn-sm btn-secondary" onclick="setScoreScale(0)">문항 수</button>
-          </div>
-        </div>
-
-        <div class="stats-grid">
-          <div class="stat-box">
-            <div class="stat-lbl">점수</div>
-            <div id="statScore" class="stat-val" style="color:var(--primary)">-</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-lbl">정답</div>
-            <div id="statCorrect" class="stat-val" style="color:var(--success)">0</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-lbl">오답·?</div>
-            <div id="statWrong" class="stat-val" style="color:var(--error)">0</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-lbl">스캔됨</div>
-            <div id="statScanned" class="stat-val" style="color:var(--text)">0</div>
-          </div>
-        </div>
-
-        <div class="tabs mt-3" style="margin-bottom:10px; background:var(--bg);">
-          <button id="rtab-results" class="tab-btn active" style="padding:7px 8px; font-size:12px;" onclick="switchRightTab('results')">문항별 채점</button>
-          <button id="rtab-wrong" class="tab-btn" style="padding:7px 8px; font-size:12px;" onclick="switchRightTab('wrong')">오답노트 (<span id="cntWrong">0</span>)</button>
-          <button id="rtab-debug" class="tab-btn" style="padding:7px 8px; font-size:12px;" onclick="switchRightTab('debug')">CV 로그</button>
-        </div>
-
-        <div id="rpanel-results">
-          <div class="row between" style="margin-bottom:8px;">
-            <select id="unitFilter" class="ctrl" onchange="renderAll()" style="flex:1; min-width:140px;"></select>
-            <label class="row" style="font-size:12px; color:var(--muted); cursor:pointer;">
-              <input id="chkOnlyScanned" type="checkbox" onchange="renderAll()" />
-              스캔된 문항만
-            </label>
-          </div>
-          <div id="resultsList" class="q-list"></div>
-        </div>
-
-        <div id="rpanel-wrong" class="hidden">
-          <div class="row between" style="margin-bottom:10px; background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:8px 10px;">
-            <label class="row" style="font-size:12px; color:var(--muted);">
-              유사추천 수
-              <select id="simCountSel" class="ctrl" onchange="renderAll()">
-                <option value="1">1문제</option>
-                <option value="2" selected>2문제</option>
-                <option value="3">3문제</option>
-              </select>
-            </label>
-            <button class="btn btn-sm btn-primary" onclick="printWrongNote()">오답노트 인쇄 / PDF</button>
-          </div>
-          <div id="wrongList" class="q-list"></div>
-        </div>
-
-        <div id="rpanel-debug" class="hidden">
-          <div id="debugSummary" style="font-family:monospace; font-size:12px; color:var(--muted); background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:10px; margin-bottom:8px;">
-            아직 스캔 기록이 없습니다.
-          </div>
-          <div id="debugList" class="q-list"></div>
-        </div>
-      </aside>
-
-    </div>
-
-    <div id="printArea" class="print-only"></div>
   </div>
 
-  <!-- Explanation & Video Modal -->
-  <div id="detailModal" class="modal-bg hidden no-print" onclick="closeModal()">
-    <div class="modal-card" onclick="event.stopPropagation()">
-      <div class="row between" style="padding-bottom:10px; border-bottom:1px solid var(--border);">
-        <div class="row">
-          <span id="mNum" class="pill pill-primary">001</span>
-          <span id="mUnit" style="font-size:13px; font-weight:700;"></span>
-        </div>
-        <button class="btn btn-sm btn-secondary" onclick="closeModal()">닫기</button>
+  <!-- Scanning Progress Modal -->
+  <div id="scanModal" class="scan-modal hidden no-print">
+    <div class="scan-modal-box">
+      <div id="scanModalTitle" style="font-size:16px; font-weight:800;">교재 스캔 및 채점 중...</div>
+      <div id="scanModalSub" style="font-size:13px; color:var(--muted); margin-top:6px;">사진 분석 준비 중 (0%)</div>
+      <div class="prog-track"><div id="scanProgFill" class="prog-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Bottom Sheet for Editing Any Question from 전체 현황 Grid -->
+  <div id="editSheet" class="sheet-bg hidden no-print" onclick="closeEditSheet()">
+    <div class="sheet-card" onclick="event.stopPropagation()">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+        <span id="sheetUnit" style="font-size:13px; font-weight:700; color:var(--muted);"></span>
+        <button class="outline-btn" style="padding:5px 12px; font-size:13px;" onclick="closeEditSheet()">닫기</button>
       </div>
-      <div class="mt-3">
-        <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:4px;">문제</div>
-        <img id="mQImg" class="exp-img" alt="문제 이미지" />
-      </div>
-      <div class="mt-3" style="background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:10px;">
-        <div style="font-size:12px; font-weight:700; color:var(--primary); margin-bottom:6px;">정답 & 해설</div>
-        <div id="mAnsImgWrap" class="row" style="margin-bottom:8px;"></div>
-        <img id="mExpImg" class="exp-img hidden" alt="해설 이미지" />
-        <div id="mNoAnsMsg" class="hidden" style="font-size:12.5px; color:var(--muted);">
-          이 파일럿 PDF 샘플에는 078~181번 정답지가 미수록되어 있습니다. 아래 버튼으로 직접 자가채점할 수 있습니다.
-        </div>
-      </div>
-      <div class="row mt-3">
-        <span style="font-size:12px; font-weight:700; color:var(--muted);">직접 채점(도 6):</span>
-        <button class="btn btn-sm btn-emerald" onclick="manualGradeModal('O')">맞음 (O)</button>
-        <button class="btn btn-sm" style="background:var(--error); color:#fff;" onclick="manualGradeModal('X')">틀림 (X)</button>
-        <button class="btn btn-sm btn-warn" onclick="manualGradeModal('?')">해설요청 (?)</button>
-      </div>
-      <div class="mt-3" style="background:#0F172A; color:#E2E8F0; border-radius:10px; padding:12px; font-size:12px;">
-        <div style="color:#38BDF8; font-weight:700;">해설 동영상 강의 (특허 강의재생부 150)</div>
-        <div id="mQrInfo" style="font-family:monospace; color:#94A3B8; margin-top:4px;"></div>
-        <div style="margin-top:4px;">오답률 상위 문항 영상이 연결되면 이 자리에서 바로 재생됩니다.</div>
-      </div>
+      <div id="sheetBody"></div>
     </div>
   </div>
 
   <script src="./js/jsQR.js"></script>
   <script src="./js/scanner_engine.js"></script>
   <script>
-const STORAGE_KEY = "wikimath_results_WM-11A1_v1";
+const STORAGE_KEY = "wikimath_v3_students_WM11A1";
+
 let BOOK_DB = null;
 let qByNum = {};
-let modalNum = null;
-let lastLoadedPhotoImg = null; // retained for 1-tap sharpened rescan!
+let unitGroups = [];
 
-const state = {
-  mode: "photo",
-  rightTab: "results",
-  scoreScale: 100,
-  results: {},
-  lastScannedSet: new Set(),
-  lastBatchReport: null,
-  debugLog: null,
-  camStream: null,
-  camTimer: null,
+// Persistent multi-student store
+let store = {
+  activeStudentId: "s1",
+  students: [
+    { id: "s1", name: "학생 1", records: {} },
+  ],
+};
+
+// Session-only scanned photo pages (in memory per student)
+const pageSessions = {}; // studentId -> Array<{ id, label, pageNum, img, width, height, detections, otherQRs, imgSize, elapsedMs }>
+
+const ui = {
+  tab: "grade",
+  filter: "page",      // "check" | "wrong" | "page"
+  activePageId: null,
+  expandedExplain: new Set(),
+  editingNum: null,
   isScanning: false,
-  // Simulator
-  simKey: "p4",
-  drawTool: "pen",
-  isDrawing: false,
-  lastPt: null,
-  simBases: {},
-  simMarks: {},
-  simDets: { p4: [], p9: [] },
 };
 
-const SIM_PAGES = {
-  p4: { src: "./demo/wm_p4_001_010.jpg", pageNum: 4, expected: 10 },
-  p9: { src: "./demo/wm_p9_022_027.jpg", pageNum: 9, expected: 6 },
-};
+function getStudent() {
+  return store.students.find(s => s.id === store.activeStudentId) || store.students[0];
+}
+function getStudentPages() {
+  const sid = getStudent().id;
+  if (!pageSessions[sid]) pageSessions[sid] = [];
+  return pageSessions[sid];
+}
+
+function saveStore() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (_) {}
+}
+
+function loadStore() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.students) && parsed.students.length) {
+        store = parsed;
+      }
+    }
+  } catch (_) {}
+}
 
 async function boot() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) state.results = JSON.parse(saved);
-  } catch (_) {}
-
+  loadStore();
   const res = await fetch("./data/WM-11A1_v1.json");
   BOOK_DB = await res.json();
   qByNum = Object.fromEntries(BOOK_DB.questions.map(q => [q.num, q]));
 
-  const units = [];
+  // Build ordered unit groups (1. 소수와 합성수, 2. 소인수분해, ...)
+  const map = new Map();
   for (const q of BOOK_DB.questions) {
-    if (q.unit && !units.includes(q.unit)) units.push(q.unit);
+    const u = q.unit || "기타";
+    if (!map.has(u)) map.set(u, []);
+    map.get(u).push(q);
   }
-  const sel = document.getElementById("unitFilter");
-  sel.innerHTML = `<option value="all">전체 단원 (${BOOK_DB.questions.length}문항)</option>` +
-    units.map(u => `<option value="${u}">${u}</option>`).join("");
+  unitGroups = Array.from(map.entries()).map(([name, qs], idx) => ({
+    index: idx + 1,
+    displayName: name.replace(/^0(\d)\./, "$1."),
+    rawName: name,
+    questions: qs,
+  }));
 
-  setupSimDrawing();
-  loadSimImages();
   renderAll();
 }
 
-function saveResults() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.results)); } catch (_) {}
-}
-
-function resetProgress() {
-  if (!confirm("저장된 채점 기록을 모두 초기화할까요?")) return;
-  state.results = {};
-  state.lastScannedSet.clear();
-  state.lastBatchReport = null;
-  state.simDets = { p4: [], p9: [] };
-  document.getElementById("instantResultCard").classList.add("hidden");
-  saveResults();
-  renderSimCanvas();
-  renderAll();
-}
-
+// === QR PARSING & GRADING LOGIC ===
 function extractQuestionNumFromQR(text) {
   if (!text) return null;
   const s = text.trim().replace(/\/+$/, "");
+  // Match WM.KR/11A1V1/001, KS.KR/11A1V1/001, https://ks.kr/q/11A1v1/001, https://ks.kr/11A1/001, or any .../NNN
   let m = s.match(/^(?:https?:\/\/)?(?:WM\.KR|KS\.KR|WIKIMATH\.KR)\/(?:q\/)?([A-Za-z0-9]+)V(\d+)\/(\d{3})$/i);
   if (m) return m[3];
   m = s.match(/\/11A1\/(\d{3})$/i);
   if (m) return m[1];
+  // Fallback if QR ends with -NNN or /NNN (3 digits in 001..181) and is not the app URL
+  if (!/wikimath-scanner|\/APP$/i.test(s)) {
+    m = s.match(/[-/](\d{3})$/);
+    if (m && qByNum[m[1]]) return m[1];
+  }
   return null;
 }
 
-function evaluateQuestion(q, markedLabels, primarySelected) {
-  const marked = markedLabels || (primarySelected ? [primarySelected] : []);
-  if (!marked.length) return { verdict: "unmarked", selectedDisplay: null };
+/**
+ * Computes canonical grading record for a question:
+ * status: "correct" | "wrong" | "check"
+ * checkReason: "" | "미응답" | "확인 필요: 흐린 표시" | "확인 필요: 중복 표시" | "정답 확인 필요"
+ */
+function gradeRecord(q, selectedList, opts = {}) {
+  const sel = Array.from(new Set(selectedList || []));
+  const isFaint = Boolean(opts.isFaint);
+  const confirmed = Boolean(opts.confirmed);
 
-  if (q.type === "subj3") {
-    const sel = marked[0];
-    if (sel === "O") return { verdict: "correct", selectedDisplay: "O" };
-    if (sel === "X") return { verdict: "wrong", selectedDisplay: "X" };
-    if (sel === "?") return { verdict: "help", selectedDisplay: "?" };
-    return { verdict: "unmarked", selectedDisplay: null };
+  if (sel.length === 0) {
+    return { status: "check", checkReason: "미응답", selected: [] };
   }
 
+  // Subjective self-check [O, X, ?]
+  if (q.type === "subj3") {
+    const v = sel[0];
+    if (!confirmed && (isFaint || sel.length > 1)) {
+      return {
+        status: "check",
+        checkReason: sel.length > 1 ? "확인 필요: 중복 표시" : "확인 필요: 흐린 표시",
+        selected: sel,
+      };
+    }
+    if (v === "O") return { status: "correct", checkReason: "", selected: ["O"] };
+    if (v === "X") return { status: "wrong", checkReason: "", selected: ["X"] };
+    return { status: "check", checkReason: "해설 요청 (?)", selected: ["?"] };
+  }
+
+  // MCQ5, MCQ5_MULTI, OX2
   const expected = (q.answers || []).slice().sort();
+
+  // Single-choice question with >1 detected box (unless confirmed)
+  if (!confirmed && q.type !== "mcq5_multi" && sel.length > 1) {
+    return { status: "check", checkReason: "확인 필요: 중복 표시", selected: sel };
+  }
+  if (!confirmed && isFaint) {
+    return { status: "check", checkReason: "확인 필요: 흐린 표시", selected: sel };
+  }
+
   if (!expected.length) {
-    return { verdict: "recorded", selectedDisplay: marked.slice().sort().join(",") };
+    // 078~181 in pilot sample (no answer key page included yet)
+    return { status: "check", checkReason: "정답 미수록 (직접 확인)", selected: sel };
   }
 
   if (q.type === "mcq5_multi") {
-    const got = marked.slice().sort();
+    const got = sel.slice().sort();
     const ok = got.length === expected.length && got.every((v, i) => v === expected[i]);
-    return { verdict: ok ? "correct" : "wrong", selectedDisplay: got.join(",") };
+    return { status: ok ? "correct" : "wrong", checkReason: "", selected: got };
   }
 
-  const sel = marked[0];
-  return { verdict: expected.includes(sel) ? "correct" : "wrong", selectedDisplay: sel };
+  const ok = expected.includes(sel[0]);
+  return { status: ok ? "correct" : "wrong", checkReason: "", selected: [sel[0]] };
 }
 
-async function scanCanvasAndGradeAsync(srcCanvas, opts = {}) {
-  const singleOnly = Boolean(opts.singleOnly);
-  const sharpen = Boolean(opts.sharpen);
-  const onProgress = opts.onProgress || (() => {});
+// === PHOTO SCANNING PIPELINE ===
+async function handleFilesSelected(event) {
+  const files = Array.from(event.target.files || []);
+  event.target.value = "";
+  if (!files.length || ui.isScanning) return;
 
-  // Keep high resolution up to 2200px so 12.7mm QR codes on full A4 phone photos have 4+ px/module!
-  let workCanvas = srcCanvas;
-  const maxDim = singleOnly ? 1280 : 2200;
-  if (Math.max(srcCanvas.width, srcCanvas.height) > maxDim) {
-    const s = maxDim / Math.max(srcCanvas.width, srcCanvas.height);
-    workCanvas = document.createElement("canvas");
-    workCanvas.width = Math.round(srcCanvas.width * s);
-    workCanvas.height = Math.round(srcCanvas.height * s);
-    workCanvas.getContext("2d").drawImage(srcCanvas, 0, 0, workCanvas.width, workCanvas.height);
+  ui.isScanning = true;
+  switchTab("grade");
+  const modal = document.getElementById("scanModal");
+  modal.classList.remove("hidden");
+
+  let totalNew = 0;
+  let lastPageObj = null;
+
+  try {
+    for (let fIdx = 0; fIdx < files.length; fIdx++) {
+      const file = files[fIdx];
+      document.getElementById("scanModalTitle").textContent =
+        files.length > 1 ? `교재 스캔 중 (${fIdx + 1}/${files.length}장)...` : "교재 스캔 및 채점 중...";
+      document.getElementById("scanModalSub").textContent = "사진 불러오는 중...";
+      document.getElementById("scanProgFill").style.width = "6%";
+
+      const img = await loadFileAsImage(file);
+      const pageObj = await scanImageIntoPage(img, false);
+      lastPageObj = pageObj;
+      totalNew += pageObj.detections.length;
+    }
+  } finally {
+    modal.classList.add("hidden");
+    ui.isScanning = false;
   }
-  const sx = srcCanvas.width / workCanvas.width;
-  const sy = srcCanvas.height / workCanvas.height;
 
+  if (lastPageObj) {
+    ui.activePageId = lastPageObj.id;
+    ui.filter = "page";
+  }
+  saveStore();
+  renderAll(totalNew);
+}
+
+function loadFileAsImage(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = reject;
+      img.src = e.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function loadUrlAsImage(url) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = url;
+  });
+}
+
+async function scanImageIntoPage(img, sharpen = false, replacePageId = null) {
+  const maxDim = 2200;
+  let w = img.naturalWidth || img.width;
+  let h = img.naturalHeight || img.height;
+  if (Math.max(w, h) > maxDim) {
+    const s = maxDim / Math.max(w, h);
+    w = Math.round(w * s);
+    h = Math.round(h * s);
+  }
+
+  const workCanvas = document.createElement("canvas");
+  workCanvas.width = w;
+  workCanvas.height = h;
   const ctx = workCanvas.getContext("2d", { willReadFrequently: true });
-  const imgData = ctx.getImageData(0, 0, workCanvas.width, workCanvas.height);
+  ctx.drawImage(img, 0, 0, w, h);
+  const imgData = ctx.getImageData(0, 0, w, h);
 
   const t0 = performance.now();
-  const codes = singleOnly
-    ? detectAllQRCodesRGBA(jsQR, imgData.data, workCanvas.width, workCanvas.height, true)
-    : await detectAllQRCodesAsync(jsQR, workCanvas, imgData.data, workCanvas.width, workCanvas.height, { sharpen, onProgress });
+  const codes = await detectAllQRCodesAsync(jsQR, workCanvas, imgData.data, w, h, {
+    sharpen,
+    onProgress: (pct, foundCnt) => {
+      document.getElementById("scanProgFill").style.width = `${pct}%`;
+      document.getElementById("scanModalSub").textContent = `${pct}% 완료 · 현재 ${foundCnt}개 QR 발견`;
+    },
+  });
 
+  const stu = getStudent();
   const detections = [];
   const otherQRs = [];
-  const newlyScanned = new Set();
+  const pageVotes = new Map();
 
   for (const c of codes) {
     const num = extractQuestionNumFromQR(c.data);
@@ -627,651 +807,409 @@ async function scanCanvasAndGradeAsync(srcCanvas, opts = {}) {
       continue;
     }
     const q = qByNum[num];
-    const analysis = analyzeMarkingStrip(imgData.data, workCanvas.width, workCanvas.height, c.location, q.boxes);
+    const analysis = analyzeMarkingStrip(imgData.data, w, h, c.location, q.boxes);
     if (!analysis) continue;
 
-    const { verdict, selectedDisplay } = evaluateQuestion(q, analysis.markedLabels, analysis.selected);
-    const scalePt = p => ({ x: p.x * sx, y: p.y * sy });
-    const scaledAnalysis = {
-      ...analysis,
-      outerQuad: analysis.outerQuad.map(scalePt),
-      stripQuad: analysis.stripQuad.map(scalePt),
-      boxStats: analysis.boxStats.map(b => ({ ...b, quad: b.quad.map(scalePt) })),
+    const graded = gradeRecord(q, analysis.markedLabels, { isFaint: analysis.isFaint, confirmed: false });
+    stu.records[num] = {
+      ...graded,
+      qrData: c.data,
+      boxStats: analysis.boxStats,
+      manual: false,
+      ts: Date.now(),
     };
+
+    const pNum = q.publishedPageNumber || q.pageNumber;
+    pageVotes.set(pNum, (pageVotes.get(pNum) || 0) + 1);
 
     detections.push({
       num,
       qrData: c.data,
-      selected: selectedDisplay,
-      markedLabels: analysis.markedLabels,
-      verdict,
-      analysis: scaledAnalysis,
+      outerQuad: analysis.outerQuad,
+      stripQuad: analysis.stripQuad,
     });
-    newlyScanned.add(num);
-
-    state.results[num] = {
-      num,
-      selected: selectedDisplay,
-      markedLabels: analysis.markedLabels,
-      verdict,
-      boxStats: analysis.boxStats,
-      W_ref: analysis.W_ref,
-      B_ref: analysis.B_ref,
-      qrData: c.data,
-      manual: false,
-      ts: Date.now(),
-    };
   }
 
-  const elapsedMs = Math.round(performance.now() - t0);
   detections.sort((a, b) => a.num.localeCompare(b.num));
-  if (newlyScanned.size) {
-    state.lastScannedSet = newlyScanned;
-    saveResults();
+  const elapsedMs = Math.round(performance.now() - t0);
+
+  let dominantPage = null;
+  let bestVotes = 0;
+  for (const [p, cnt] of pageVotes.entries()) {
+    if (cnt > bestVotes) { bestVotes = cnt; dominantPage = p; }
   }
-  const imgSize = `${workCanvas.width}×${workCanvas.height}`;
-  state.debugLog = {
-    elapsedMs,
-    imgSize,
-    detectedCount: detections.length,
-    otherQRs,
-    sharpen,
+
+  const pages = getStudentPages();
+  const pageObj = {
+    id: replacePageId || ("pg_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6)),
+    pageNum: dominantPage,
+    label: dominantPage ? `${dominantPage}쪽` : `사진 ${pages.length + 1}`,
+    img,
+    width: w,
+    height: h,
     detections,
+    otherQRs,
+    imgSize: `${w}×${h}`,
+    elapsedMs,
   };
-  return { detections, otherQRs, elapsedMs, imgSize };
-}
 
-function showInstantResultCard(report) {
-  state.lastBatchReport = report;
-  const card = document.getElementById("instantResultCard");
-  card.classList.remove("hidden");
-
-  if (!report.detections.length) {
-    card.classList.add("warn-state");
-    const sawAppQr = (report.otherQRs || []).some(u => /wikimath-scanner|WM\.KR\/APP/i.test(u));
-    const otherInfo = report.otherQRs && report.otherQRs.length
-      ? `<div style="font-family:monospace; font-size:11.5px; margin-top:4px;">감지된 기타 QR: ${report.otherQRs.join(", ")}</div>`
-      : "";
-
-    card.innerHTML = `
-      <div class="row between">
-        <strong style="font-size:14.5px; color:#92400E;">채점용 문제 QR이 인식되지 않았습니다</strong>
-        <span class="pill pill-warn">${report.imgSize} · ${report.elapsedMs}ms</span>
-      </div>
-      <p style="font-size:12.5px; color:#78350F; margin:8px 0;">
-        ${sawAppQr
-          ? "<strong>2페이지 '앱 열기 QR'</strong>이 촬영되었습니다! 채점은 <strong>4쪽 이후 문제 옆의 통합 QR코드(마킹칸 포함)</strong>를 촬영해주세요."
-          : "사진 초점이 흐리거나 그림자·빛 반사로 QR코드가 작게 찍혔을 수 있습니다. <strong>2~6문항이 화면에 크게 보이도록</strong> 밝은 곳에서 다시 찍거나 아래 <strong>[고감도 정밀 재스캔]</strong>을 눌러보세요."}
-        ${otherInfo}
-      </p>
-      <div class="row">
-        ${lastLoadedPhotoImg ? `<button class="btn btn-sm btn-warn" onclick="rescanCurrentPhotoSharpened()">고감도 정밀 재스캔 (선명도 보정)</button>` : ""}
-        <label class="btn btn-sm btn-primary">
-          다시 촬영하기
-          <input type="file" accept="image/*" capture="environment" class="hidden" onchange="jumpToPhotoScan(event)" />
-        </label>
-      </div>
-    `;
-    card.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    return;
-  }
-
-  card.classList.remove("warn-state");
-  let cOk = 0, cErr = 0, cHelp = 0, cUnm = 0;
-  for (const d of report.detections) {
-    const r = state.results[d.num] || d;
-    if (r.verdict === "correct") cOk++;
-    else if (r.verdict === "wrong") cErr++;
-    else if (r.verdict === "help") cHelp++;
-    else cUnm++;
-  }
-  const gradedNow = cOk + cErr + cHelp;
-  const pctScore = gradedNow > 0 ? Math.round((cOk / gradedNow) * 100) : null;
-
-  const chipsHtml = report.detections.map(d => {
-    const r = state.results[d.num] || d;
-    const q = qByNum[d.num];
-    let cls = "soft", lbl = "미마킹";
-    if (r.verdict === "correct") { cls = "ok"; lbl = `O (${r.selected})`; }
-    else if (r.verdict === "wrong") {
-      const rightAns = (q && q.answers && q.answers.length) ? `→정답${q.answers.join(",")}` : "";
-      cls = "err"; lbl = `X (${r.selected}${rightAns})`;
-    }
-    else if (r.verdict === "help") { cls = "warn"; lbl = "? 해설"; }
-    else if (r.verdict === "recorded") { cls = "soft"; lbl = `인식(${r.selected})`; }
-    else { cls = "warn"; lbl = "미마킹"; }
-    return `<button class="result-chip ${cls}" onclick="openModal('${d.num}')">${d.num}번 ${lbl}</button>`;
-  }).join("");
-
-  card.innerHTML = `
-    <div class="row between">
-      <div class="row" style="gap:6px;">
-        <span class="pill pill-primary">채점 완료</span>
-        <strong style="font-size:15px;">${report.detections.length}문항 인식</strong>
-        ${pctScore !== null ? `<span class="pill pill-ok" style="font-size:13px;">${pctScore}점</span>` : ""}
-      </div>
-      <span style="font-size:11.5px; color:var(--muted);">${report.elapsedMs}ms · ${report.imgSize}</span>
-    </div>
-    <div class="row mt-2" style="font-size:12.5px; gap:10px;">
-      <span style="color:var(--success); font-weight:800;">정답 ${cOk}</span>
-      <span style="color:var(--error); font-weight:800;">오답 ${cErr}</span>
-      <span style="color:var(--warn); font-weight:800;">해설(?) ${cHelp}</span>
-      ${cUnm > 0 ? `<span style="color:var(--muted); font-weight:700;">미마킹/자가채점 ${cUnm}</span>` : ""}
-    </div>
-    <div class="row mt-2" style="gap:6px;">${chipsHtml}</div>
-    <div class="row between mt-3">
-      <span style="font-size:11.5px; color:var(--muted);">각 문항 버튼을 누르면 원본 정답·해설 이미지 및 직접 채점이 열립니다.</span>
-      <div class="row" style="gap:6px;">
-        <button class="btn btn-sm btn-secondary" onclick="scrollToDetails('results')">상세 채점표 ↓</button>
-        ${(cErr + cHelp) > 0 ? `<button class="btn btn-sm btn-primary" onclick="scrollToDetails('wrong')">오답노트 보기 ↓</button>` : ""}
-      </div>
-    </div>
-  `;
-  card.scrollIntoView({ behavior: "smooth", block: "nearest" });
-}
-
-function scrollToDetails(tab) {
-  switchRightTab(tab);
-  document.getElementById("detailsAside").scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
-function drawAROverlays(ctx, detections) {
-  for (const d of detections) {
-    const { analysis, verdict, num, markedLabels, selected } = d;
-    if (!analysis) continue;
-    let color = "#64748B", tag = "미마킹";
-    if (verdict === "correct") { color = "#059669"; tag = `O (${selected})`; }
-    else if (verdict === "wrong") { color = "#DC2626"; tag = `X (${selected})`; }
-    else if (verdict === "help") { color = "#D97706"; tag = "? 해설"; }
-    else if (verdict === "recorded") { color = "#1D4ED8"; tag = `인식(${selected})`; }
-
-    ctx.save();
-    ctx.strokeStyle = color;
-    ctx.lineWidth = Math.max(3, ctx.canvas.width * 0.003);
-    ctx.beginPath();
-    analysis.outerQuad.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
-    ctx.closePath();
-    ctx.stroke();
-
-    const selSet = new Set(markedLabels || []);
-    for (const b of analysis.boxStats) {
-      if (selSet.has(b.label)) {
-        ctx.fillStyle = color + "44";
-        ctx.beginPath();
-        b.quad.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-      }
-    }
-
-    const anchor = analysis.outerQuad[0];
-    const fs = Math.max(18, Math.round(ctx.canvas.width * 0.018));
-    ctx.font = `800 ${fs}px sans-serif`;
-    const label = `${num} ${tag}`;
-    const tw = ctx.measureText(label).width;
-    const padX = 10, padY = 5;
-    const bx = Math.max(6, anchor.x - tw - padX * 2 - 8);
-    const by = Math.max(6, anchor.y);
-    ctx.fillStyle = color;
-    ctx.beginPath();
-    if (ctx.roundRect) ctx.roundRect(bx, by, tw + padX * 2, fs + padY * 2, 8);
-    else ctx.rect(bx, by, tw + padX * 2, fs + padY * 2);
-    ctx.fill();
-    ctx.fillStyle = "#fff";
-    ctx.textBaseline = "top";
-    ctx.fillText(label, bx + padX, by + padY);
-    ctx.restore();
-  }
-}
-
-// === MODE 1: PHOTO CAPTURE / UPLOAD ===
-function jumpToPhotoScan(e) {
-  switchMode("photo");
-  handlePhotoUpload(e);
-}
-
-async function processPhotoImage(img, sharpen = false) {
-  if (state.isScanning) return;
-  state.isScanning = true;
-  lastLoadedPhotoImg = img;
-
-  const wrap = document.getElementById("photoCanvasWrap");
-  const canvas = document.getElementById("photoCanvas");
-  const loading = document.getElementById("photoLoading");
-  const tools = document.getElementById("photoToolsBar");
-  wrap.classList.remove("hidden");
-  tools.classList.remove("hidden");
-  loading.classList.remove("hidden");
-  document.getElementById("photoLoadingTitle").textContent = sharpen
-    ? "고감도 선명도 보정 정밀 재스캔 중..."
-    : "QR 검출 · 조명 보정 · OMR 분석 중...";
-  document.getElementById("photoProgBar").style.width = "5%";
-  document.getElementById("photoLoadingSub").textContent = "이미지 준비 중...";
-
-  // Draw at high resolution (up to 2200px) so compact 12.7mm QRs stay razor-sharp!
-  const maxDraw = 2200;
-  let w = img.naturalWidth || img.width;
-  let h = img.naturalHeight || img.height;
-  if (Math.max(w, h) > maxDraw) {
-    const s = maxDraw / Math.max(w, h);
-    w = Math.round(w * s);
-    h = Math.round(h * s);
-  }
-  canvas.width = w;
-  canvas.height = h;
-  const ctx = canvas.getContext("2d");
-  ctx.drawImage(img, 0, 0, w, h);
-
-  await new Promise(r => setTimeout(r, 30));
-
-  try {
-    const report = await scanCanvasAndGradeAsync(canvas, {
-      singleOnly: false,
-      sharpen,
-      onProgress: (pct, foundCnt) => {
-        document.getElementById("photoProgBar").style.width = `${pct}%`;
-        document.getElementById("photoLoadingSub").textContent = `${pct}% 완료 · 현재 ${foundCnt}개 QR 발견`;
-      },
-    });
-    drawAROverlays(ctx, report.detections);
-    document.getElementById("photoMetaText").textContent =
-      `원본 ${img.naturalWidth || img.width}×${img.naturalHeight || img.height} → 분석 ${report.imgSize} · ${report.detections.length}문항 인식 (${report.elapsedMs}ms)`;
-    renderAll();
-    showInstantResultCard(report);
-  } finally {
-    loading.classList.add("hidden");
-    state.isScanning = false;
-  }
-}
-
-function handlePhotoUpload(event) {
-  const file = event.target.files && event.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = (e) => {
-    const img = new Image();
-    img.onload = () => processPhotoImage(img, false);
-    img.onerror = () => {
-      alert("이미지 형식을 읽지 못했습니다. JPG 또는 PNG 사진으로 다시 시도해주세요.");
-    };
-    img.src = e.target.result;
-  };
-  reader.readAsDataURL(file);
-  event.target.value = "";
-}
-
-function rescanCurrentPhotoSharpened() {
-  if (!lastLoadedPhotoImg) return;
-  switchMode("photo");
-  processPhotoImage(lastLoadedPhotoImg, true);
-}
-
-// === MODE 2: LIVE CAMERA ===
-async function startCamera() {
-  const notice = document.getElementById("camNotice");
-  notice.classList.add("hidden");
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    notice.textContent = "이 브라우저에서는 실시간 카메라 스트림을 열 수 없습니다. [1. 사진 촬영 채점] 탭을 이용해주세요.";
-    notice.classList.remove("hidden");
-    return;
-  }
-  try {
-    const stream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: { ideal: "environment" }, width: { ideal: 1920 }, height: { ideal: 1080 } },
-      audio: false,
-    });
-    state.camStream = stream;
-    const video = document.getElementById("camVideo");
-    video.srcObject = stream;
-    await video.play();
-    document.getElementById("camPlaceholder").classList.add("hidden");
-    document.getElementById("btnStartCam").classList.add("hidden");
-    document.getElementById("btnStopCam").classList.remove("hidden");
-    document.getElementById("btnCamBatch").disabled = false;
-    document.getElementById("camStatus").textContent =
-      `카메라 활성 (${video.videoWidth}×${video.videoHeight}) — 1문항 가까이 대면 즉시 채점, 전체 페이지는 [현재 화면 일괄 촬영 채점]을 누르세요.`;
-
-    state.camTimer = setInterval(async () => {
-      if (state.isScanning || !document.getElementById("chkAutoSingle").checked || !video.videoWidth) return;
-      const tmp = document.createElement("canvas");
-      tmp.width = video.videoWidth;
-      tmp.height = video.videoHeight;
-      tmp.getContext("2d").drawImage(video, 0, 0);
-      const report = await scanCanvasAndGradeAsync(tmp, { singleOnly: true });
-      const overlay = document.getElementById("camOverlay");
-      overlay.width = video.videoWidth;
-      overlay.height = video.videoHeight;
-      const octx = overlay.getContext("2d");
-      octx.clearRect(0, 0, overlay.width, overlay.height);
-      if (report.detections.length) {
-        drawAROverlays(octx, report.detections);
-        renderAll();
-        showInstantResultCard(report);
-      }
-    }, 350);
-  } catch (err) {
-    notice.textContent = `카메라를 열 수 없습니다 (${err.name || err.message}). [1. 사진 촬영 채점] 탭으로 바로 촬영할 수 있습니다.`;
-    notice.classList.remove("hidden");
-  }
-}
-
-function stopCamera() {
-  if (state.camTimer) { clearInterval(state.camTimer); state.camTimer = null; }
-  if (state.camStream) { state.camStream.getTracks().forEach(t => t.stop()); state.camStream = null; }
-  document.getElementById("camVideo").srcObject = null;
-  document.getElementById("camPlaceholder").classList.remove("hidden");
-  document.getElementById("btnStartCam").classList.remove("hidden");
-  document.getElementById("btnStopCam").classList.add("hidden");
-  document.getElementById("btnCamBatch").disabled = true;
-}
-
-async function captureCameraBatch() {
-  if (state.isScanning) return;
-  const video = document.getElementById("camVideo");
-  if (!video.videoWidth) return;
-
-  // Prefer hardware full-res ImageCapture.takePhoto() when available (Android Chrome -> 12MP!)
-  const track = state.camStream && state.camStream.getVideoTracks()[0];
-  if (track && typeof ImageCapture !== "undefined") {
-    try {
-      const ic = new ImageCapture(track);
-      const blob = await ic.takePhoto();
-      const url = URL.createObjectURL(blob);
-      const img = new Image();
-      img.onload = () => {
-        URL.revokeObjectURL(url);
-        stopCamera();
-        switchMode("photo");
-        processPhotoImage(img, false);
-      };
-      img.src = url;
-      return;
-    } catch (_) {
-      // Fall back cleanly to video frame capture
-    }
-  }
-
-  // Fallback: capture current video frame directly into Photo view for AR inspection + instant result card
-  const snap = document.createElement("canvas");
-  snap.width = video.videoWidth;
-  snap.height = video.videoHeight;
-  snap.getContext("2d").drawImage(video, 0, 0);
-  const img = new Image();
-  img.onload = () => {
-    stopCamera();
-    switchMode("photo");
-    processPhotoImage(img, false);
-  };
-  img.src = snap.toDataURL("image/jpeg", 0.94);
-}
-
-// === MODE 3: VIRTUAL MARKING SIMULATOR ===
-function loadSimImages() {
-  for (const [key, cfg] of Object.entries(SIM_PAGES)) {
-    const img = new Image();
-    img.onload = () => {
-      state.simBases[key] = img;
-      const layer = document.createElement("canvas");
-      layer.width = img.width;
-      layer.height = img.height;
-      state.simMarks[key] = layer;
-      if (state.simKey === key) renderSimCanvas();
-    };
-    img.src = cfg.src;
-  }
-}
-
-function renderSimCanvas() {
-  const canvas = document.getElementById("simCanvas");
-  const base = state.simBases[state.simKey];
-  const marks = state.simMarks[state.simKey];
-  if (!base || !marks) return;
-  if (canvas.width !== base.width || canvas.height !== base.height) {
-    canvas.width = base.width;
-    canvas.height = base.height;
-  }
-  const ctx = canvas.getContext("2d");
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.drawImage(base, 0, 0);
-  ctx.drawImage(marks, 0, 0);
-  const dets = state.simDets[state.simKey] || [];
-  if (dets.length) drawAROverlays(ctx, dets);
-}
-
-function setupSimDrawing() {
-  const canvas = document.getElementById("simCanvas");
-  const coords = (e) => {
-    const r = canvas.getBoundingClientRect();
-    const cx = e.touches ? e.touches[0].clientX : e.clientX;
-    const cy = e.touches ? e.touches[0].clientY : e.clientY;
-    return { x: ((cx - r.left) / r.width) * canvas.width, y: ((cy - r.top) / r.height) * canvas.height };
-  };
-  const stroke = (p0, p1) => {
-    const layer = state.simMarks[state.simKey];
-    if (!layer) return;
-    const ctx = layer.getContext("2d");
-    ctx.save();
-    if (state.drawTool === "eraser") {
-      ctx.globalCompositeOperation = "destination-out";
-      ctx.lineWidth = 22;
+  if (replacePageId) {
+    const idx = pages.findIndex(p => p.id === replacePageId);
+    if (idx >= 0) pages[idx] = pageObj;
+    else pages.push(pageObj);
+  } else {
+    // Replace existing page with same printed pageNum if re-photographed, else append
+    const existingIdx = dominantPage ? pages.findIndex(p => p.pageNum === dominantPage) : -1;
+    if (existingIdx >= 0) {
+      pageObj.id = pages[existingIdx].id;
+      pages[existingIdx] = pageObj;
     } else {
-      ctx.globalCompositeOperation = "source-over";
-      ctx.strokeStyle = "rgba(42, 46, 54, 0.92)";
-      ctx.lineWidth = 8;
+      pages.push(pageObj);
     }
-    ctx.lineCap = "round"; ctx.lineJoin = "round";
-    ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
-    ctx.restore();
-    renderSimCanvas();
-  };
-  const start = (e) => { e.preventDefault(); state.isDrawing = true; state.lastPt = coords(e); state.simDets[state.simKey] = []; stroke(state.lastPt, state.lastPt); };
-  const move = (e) => { if (!state.isDrawing) return; e.preventDefault(); const pt = coords(e); stroke(state.lastPt, pt); state.lastPt = pt; };
-  const end = () => { state.isDrawing = false; state.lastPt = null; };
-  canvas.addEventListener("mousedown", start); canvas.addEventListener("mousemove", move); window.addEventListener("mouseup", end);
-  canvas.addEventListener("touchstart", start, { passive: false }); canvas.addEventListener("touchmove", move, { passive: false }); window.addEventListener("touchend", end);
+  }
+  return pageObj;
 }
 
-function selectSimPage(k) {
-  state.simKey = k;
-  document.getElementById("btnSimP4").className = "btn btn-sm " + (k === "p4" ? "btn-primary" : "btn-secondary");
-  document.getElementById("btnSimP9").className = "btn btn-sm " + (k === "p9" ? "btn-primary" : "btn-secondary");
-  renderSimCanvas();
+async function rescanActivePageSharpened() {
+  const pages = getStudentPages();
+  const pg = pages.find(p => p.id === ui.activePageId);
+  if (!pg || ui.isScanning) return;
+  ui.isScanning = true;
+  const modal = document.getElementById("scanModal");
+  modal.classList.remove("hidden");
+  document.getElementById("scanModalTitle").textContent = "고감도 정밀 재스캔 중...";
+  try {
+    await scanImageIntoPage(pg.img, true, pg.id);
+  } finally {
+    modal.classList.add("hidden");
+    ui.isScanning = false;
+  }
+  saveStore();
+  renderAll();
 }
 
-function setDrawTool(t) {
-  state.drawTool = t;
-  document.getElementById("btnPen").className = "btn btn-sm " + (t === "pen" ? "btn-primary" : "btn-secondary");
-  document.getElementById("btnEraser").className = "btn btn-sm " + (t === "eraser" ? "btn-primary" : "btn-secondary");
-}
+// One-tap demo: synthesizes realistic pencil marks on actual WikiMath Page 4 and scans it with REAL CV!
+async function runDemoSamplePage() {
+  if (ui.isScanning) return;
+  ui.isScanning = true;
+  switchTab("grade");
+  const modal = document.getElementById("scanModal");
+  modal.classList.remove("hidden");
+  document.getElementById("scanModalTitle").textContent = "위키매스 4쪽 샘플 마킹 & 스캔 중...";
+  document.getElementById("scanModalSub").textContent = "실제 CV 엔진으로 채점 중...";
 
-function clearSimMarks() {
-  const layer = state.simMarks[state.simKey];
-  if (layer) layer.getContext("2d").clearRect(0, 0, layer.width, layer.height);
-  state.simDets[state.simKey] = [];
-  renderSimCanvas();
-}
+  try {
+    const baseImg = await loadUrlAsImage("./demo/wm_p4_001_010.jpg");
+    const c = document.createElement("canvas");
+    c.width = baseImg.width; c.height = baseImg.height;
+    const ctx = c.getContext("2d");
+    ctx.drawImage(baseImg, 0, 0);
 
-function applyDemoMarks() {
-  const demo = {
-    "001": ["4"], "002": ["O"], "003": ["2"], "004": ["O"], "005": ["X"],
-    "006": ["O"], "007": ["?"], "008": ["O"], "009": [], "010": ["O"],
-    "022": ["O"], "023": ["X"], "024": ["?"], "025": ["1", "3"], "026": ["2"], "027": ["4"],
-  };
-  const layer = state.simMarks[state.simKey];
-  const base = state.simBases[state.simKey];
-  if (!layer || !base || !BOOK_DB) return;
-  const ctx = layer.getContext("2d");
-  ctx.clearRect(0, 0, layer.width, layer.height);
-  state.simDets[state.simKey] = [];
-
-  const targetPage = SIM_PAGES[state.simKey].pageNum;
-  const sx = base.width / 595.0, sy = base.height / 842.0;
-
-  for (const q of BOOK_DB.questions) {
-    if (q.publishedPageNumber !== targetPage || !q.stampRectPt) continue;
-    const picks = demo[q.num] || [];
-    const [x0, y0, x1, y1] = q.stampRectPt;
-    const wPt = x1 - x0;
-    const stripY0 = (y0 + wPt) * sy, stripY1 = y1 * sy;
-    const boxW = (wPt * sx) / q.boxes.length;
-    for (const ch of picks) {
-      const idx = q.boxes.indexOf(ch);
+    // Draw realistic pencil marks (mix of correct, wrong, faint, unmarked!)
+    const sampleMarks = {
+      "001": { box: "4", alpha: 0.92 }, // 맞음
+      "002": { box: null },             // 미응답 (체크할 문항)
+      "003": { box: "2", alpha: 0.92 }, // 틀림 (정답 3)
+      "004": { box: "O", alpha: 0.48 }, // 흐린 표시 (확인 필요)
+      "005": { box: "X", alpha: 0.92 }, // 틀림
+      "006": { box: null },             // 미응답
+      "007": { box: "?", alpha: 0.90 }, // 해설요청
+      "008": { box: "O", alpha: 0.92 }, // 맞음
+      "009": { box: null },             // 미응답
+      "010": { box: "O", alpha: 0.92 }, // 맞음
+    };
+    const sx = c.width / 595.0, sy = c.height / 842.0;
+    for (const q of BOOK_DB.questions) {
+      if (q.publishedPageNumber !== 4 || !q.stampRectPt) continue;
+      const spec = sampleMarks[q.num];
+      if (!spec || !spec.box) continue;
+      const idx = q.boxes.indexOf(spec.box);
       if (idx < 0) continue;
-      const cx = x0 * sx + (idx + 0.5) * boxW;
+      const [x0, y0, x1, y1] = q.stampRectPt;
+      const wpt = x1 - x0;
+      const stripY0 = (y0 + wpt) * sy, stripY1 = y1 * sy;
+      const bw = (wpt * sx) / q.boxes.length;
+      const cx = x0 * sx + (idx + 0.5) * bw;
       const cy = (stripY0 + stripY1) * 0.5;
-      const rx = Math.max(3, boxW * 0.28);
-      const ry = Math.max(3, (stripY1 - stripY0) * 0.28);
-      ctx.fillStyle = "rgba(45, 50, 58, 0.90)";
+      const rx = Math.max(3, bw * (spec.alpha < 0.6 ? 0.20 : 0.29));
+      const ry = Math.max(3, (stripY1 - stripY0) * (spec.alpha < 0.6 ? 0.20 : 0.29));
+      ctx.fillStyle = `rgba(42, 46, 54, ${spec.alpha})`;
       ctx.beginPath();
       ctx.ellipse(cx, cy, rx, ry, 0.2, 0, Math.PI * 2);
       ctx.fill();
     }
-  }
-  renderSimCanvas();
-  document.getElementById("simStatus").textContent = "샘플 마킹 완료! [실제 CV 스캔 채점 실행]을 눌러주세요.";
-}
 
-async function runSimulatorScan() {
-  if (state.isScanning) return;
-  const base = state.simBases[state.simKey];
-  const marks = state.simMarks[state.simKey];
-  if (!base || !marks) return;
-  state.isScanning = true;
-  const off = document.createElement("canvas");
-  off.width = base.width; off.height = base.height;
-  const ctx = off.getContext("2d");
-  ctx.drawImage(base, 0, 0); ctx.drawImage(marks, 0, 0);
-
-  document.getElementById("simLoading").classList.remove("hidden");
-  try {
-    const report = await scanCanvasAndGradeAsync(off, {
-      singleOnly: false,
-      onProgress: (pct, cnt) => {
-        document.getElementById("simProgBar").style.width = `${pct}%`;
-        document.getElementById("simLoadingSub").textContent = `${pct}% · ${cnt}개 QR 발견`;
-      },
-    });
-    state.simDets[state.simKey] = report.detections;
-    renderSimCanvas();
-    renderAll();
-    showInstantResultCard(report);
-    document.getElementById("simStatus").textContent =
-      `스캔 완료: ${report.detections.length}/${SIM_PAGES[state.simKey].expected}문항 검출 · ${report.elapsedMs}ms`;
+    const composedImg = await loadUrlAsImage(c.toDataURL("image/jpeg", 0.92));
+    const pageObj = await scanImageIntoPage(composedImg, false);
+    ui.activePageId = pageObj.id;
+    ui.filter = "page";
+    saveStore();
+    renderAll(pageObj.detections.length);
   } finally {
-    document.getElementById("simLoading").classList.add("hidden");
-    state.isScanning = false;
+    modal.classList.add("hidden");
+    ui.isScanning = false;
   }
 }
 
-// === UI CONTROLLERS ===
-function switchMode(m) {
-  if (state.mode === "cam" && m !== "cam") stopCamera();
-  state.mode = m;
-  for (const id of ["photo", "cam", "sim"]) {
-    document.getElementById("panel-" + id).classList.toggle("hidden", id !== m);
-    document.getElementById("tab-" + id).classList.toggle("active", id === m);
+// === AUTHENTIC KOREAN RED-PEN PHOTO OVERLAY (Reference Screen 5!) ===
+function renderGradedPhotoCanvas(pageObj) {
+  const canvas = document.getElementById("gradedPhotoCanvas");
+  if (!pageObj) return;
+  canvas.width = pageObj.width;
+  canvas.height = pageObj.height;
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(pageObj.img, 0, 0, pageObj.width, pageObj.height);
+
+  const stu = getStudent();
+  const lwBase = Math.max(4, Math.round(pageObj.width * 0.0055));
+
+  for (const det of pageObj.detections) {
+    const rec = stu.records[det.num];
+    if (!rec) continue;
+    const quad = det.outerQuad;
+    const xs = quad.map(p => p.x);
+    const ys = quad.map(p => p.y);
+    const minX = Math.min(...xs), maxX = Math.max(...xs);
+    const minY = Math.min(...ys), maxY = Math.max(...ys);
+    const cx = (minX + maxX) / 2;
+    const cy = (minY + maxY) / 2;
+    const r = Math.max(maxX - minX, maxY - minY) * 0.52;
+
+    ctx.save();
+    if (rec.status === "correct") {
+      // Iconic Korean Red Circle (○)
+      ctx.strokeStyle = "#DC2626";
+      ctx.lineWidth = lwBase * 1.1;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.stroke();
+    } else if (rec.status === "wrong") {
+      // Iconic Korean Red Diagonal Slash (/) from bottom-left to top-right
+      ctx.strokeStyle = "#DC2626";
+      ctx.lineWidth = lwBase * 1.25;
+      ctx.lineCap = "round";
+      const pad = (maxX - minX) * 0.22;
+      ctx.beginPath();
+      ctx.moveTo(minX - pad, maxY + pad * 0.8);
+      ctx.lineTo(maxX + pad, minY - pad * 0.8);
+      ctx.stroke();
+    } else {
+      // Crisp Amber/Orange Frame around needs-check / unmarked / faint question!
+      ctx.strokeStyle = "#F59E0B";
+      ctx.lineWidth = lwBase * 1.15;
+      ctx.beginPath();
+      quad.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+      ctx.closePath();
+      ctx.stroke();
+    }
+    ctx.restore();
   }
-  if (m === "sim") renderSimCanvas();
 }
 
-function switchRightTab(t) {
-  state.rightTab = t;
-  for (const id of ["results", "wrong", "debug"]) {
-    document.getElementById("rpanel-" + id).classList.toggle("hidden", id !== t);
-    document.getElementById("rtab-" + id).classList.toggle("active", id === t);
+// === INTERACTIVE ANSWER BAR ACTIONS ===
+function onTapSegCell(num, label) {
+  const q = qByNum[num];
+  const stu = getStudent();
+  const prev = stu.records[num] || { selected: [] };
+  let nextSel;
+
+  if (q.type === "mcq5_multi") {
+    const set = new Set(prev.selected || []);
+    if (set.has(label)) set.delete(label);
+    else set.add(label);
+    nextSel = Array.from(set).sort();
+  } else {
+    // Toggle off if tapping the exact same single choice, otherwise select it
+    if ((prev.selected || []).length === 1 && prev.selected[0] === label && prev.status !== "check") {
+      nextSel = [];
+    } else {
+      nextSel = [label];
+    }
   }
+
+  const graded = gradeRecord(q, nextSel, { confirmed: true });
+  stu.records[num] = { ...prev, ...graded, manual: true, ts: Date.now() };
+  saveStore();
+  renderAll();
+  if (ui.editingNum === num) renderEditSheetContent(num);
 }
 
-function setScoreScale(sc) {
-  state.scoreScale = sc;
-  document.getElementById("btnScale100").className = "btn btn-sm " + (sc === 100 ? "btn-primary" : "btn-secondary");
-  document.getElementById("btnScaleRaw").className = "btn btn-sm " + (sc === 0 ? "btn-primary" : "btn-secondary");
+function onConfirmDetected(num) {
+  const q = qByNum[num];
+  const stu = getStudent();
+  const prev = stu.records[num];
+  if (!prev) return;
+  const sel = prev.selected || [];
+  // If single-choice had >1 box, keep strongest first box on confirm
+  const finalSel = (q.type !== "mcq5_multi" && sel.length > 1) ? [sel[0]] : sel;
+  const graded = gradeRecord(q, finalSel, { confirmed: true });
+  stu.records[num] = { ...prev, ...graded, manual: true, ts: Date.now() };
+  saveStore();
+  renderAll();
+  if (ui.editingNum === num) renderEditSheetContent(num);
+}
+
+function toggleExplain(num) {
+  if (ui.expandedExplain.has(num)) ui.expandedExplain.delete(num);
+  else ui.expandedExplain.add(num);
+  renderAll();
+  if (ui.editingNum === num) renderEditSheetContent(num);
+}
+
+function buildQuestionCardHTML(num, includeProblemImg = false) {
+  const q = qByNum[num];
+  const stu = getStudent();
+  const rec = stu.records[num] || { status: "check", checkReason: "미응답", selected: [] };
+  const selSet = new Set(rec.selected || []);
+  const isOpen = ui.expandedExplain.has(num);
+
+  let statusText = "미응답", statusCls = "st-check";
+  if (rec.status === "correct") { statusText = "맞음"; statusCls = "st-ok"; }
+  else if (rec.status === "wrong") { statusText = "틀림"; statusCls = "st-err"; }
+  else { statusText = rec.checkReason || "확인 필요"; statusCls = "st-check"; }
+
+  // Segmented bar buttons
+  const boxDisplay = (label) => {
+    if (q.type === "subj3") {
+      return { O: "맞음 (O)", X: "틀림 (X)", "?": "해설 (?)" }[label] || label;
+    }
+    return label;
+  };
+  const expectedSet = new Set(q.answers || []);
+  const segHtml = q.boxes.map(b => {
+    const isSel = selSet.has(b);
+    const showHint = isOpen && expectedSet.has(b);
+    return `<button class="seg-cell ${isSel ? "selected" : ""} ${showHint ? "correct-hint" : ""}" onclick="onTapSegCell('${num}','${b}')">${boxDisplay(b)}</button>`;
+  }).join("");
+
+  // Show "읽은 답이 맞습니다" button when OMR read something faint/ambiguous
+  const showConfirmBtn = rec.status === "check" && (rec.selected || []).length > 0 && /확인 필요/.test(rec.checkReason || "");
+
+  // Accordion label (Reference Screen 4: "▶ 정답과 해설" -> "▼ 정답 3 · 해설")
+  const ansSummary = (q.answers && q.answers.length) ? q.answers.join(", ") : "";
+  const accTitle = isOpen
+    ? (ansSummary ? `▼ 정답 ${ansSummary} · 해설` : "▼ 정답과 해설")
+    : "▶ 정답과 해설";
+
+  let accBody = "";
+  if (isOpen) {
+    const ansPart = q.hasAnswerKey && q.answerImg
+      ? `<div class="acc-ans-row"><span class="acc-lbl">정답</span><img src="./assets/WM-11A1_v1/${q.answerImg}" class="ans-img" alt="정답" /></div>`
+      : `<div style="font-size:12.5px; color:var(--muted); margin-bottom:8px;">이 파일럿 샘플에는 078~181번 정답지가 미수록되어 있습니다.</div>`;
+    const expPart = q.hasAnswerKey && q.explanationImg
+      ? `<div style="font-size:12px; font-weight:800; color:var(--muted); margin-bottom:4px;">해설</div><img src="./assets/WM-11A1_v1/${q.explanationImg}" class="exp-img" alt="해설" />`
+      : "";
+    accBody = `<div class="acc-body">${ansPart}${expPart}</div>`;
+  }
+
+  const probImgHtml = includeProblemImg
+    ? `<img src="./assets/WM-11A1_v1/${q.questionImg}" class="exp-img" style="margin-bottom:10px;" alt="${num} 문제" />`
+    : "";
+
+  const multiHint = q.type === "mcq5_multi" ? `<span class="q-subtag">복수정답</span>` : (q.type === "subj3" ? `<span class="q-subtag">주관식</span>` : "");
+
+  return `
+    <div class="q-card">
+      <div class="q-head">
+        <div><span class="q-num">${num}</span>${multiHint}</div>
+        <span class="q-status ${statusCls}">${statusText}</span>
+      </div>
+      ${probImgHtml}
+      <div class="seg-bar">${segHtml}</div>
+      ${showConfirmBtn ? `<button class="confirm-btn" onclick="onConfirmDetected('${num}')">읽은 답이 맞습니다</button>` : ""}
+      <div><button class="acc-btn" onclick="toggleExplain('${num}')">${accTitle}</button></div>
+      ${accBody}
+    </div>
+  `;
+}
+
+// === STUDENT MANAGEMENT ===
+function onSelectStudent(sid) {
+  store.activeStudentId = sid;
+  const pages = getStudentPages();
+  ui.activePageId = pages.length ? pages[pages.length - 1].id : null;
+  saveStore();
   renderAll();
 }
 
-function manualGrade(num, choice) {
-  const q = qByNum[num];
-  if (!q) return;
-  const prev = state.results[num] || { num, boxStats: [], qrData: q.qrPayload };
-  const verdict = choice === "O" ? "correct" : (choice === "X" ? "wrong" : "help");
-  state.results[num] = { ...prev, selected: choice, markedLabels: [choice], verdict, manual: true, ts: Date.now() };
-  saveResults();
+function addStudent() {
+  const name = prompt("추가할 학생 이름 (또는 번호)을 입력하세요:");
+  if (!name || !name.trim()) return;
+  const id = "s_" + Date.now();
+  store.students.push({ id, name: name.trim(), records: {} });
+  store.activeStudentId = id;
+  ui.activePageId = null;
+  saveStore();
   renderAll();
-  if (state.lastBatchReport && state.lastBatchReport.detections.some(d => d.num === num)) {
-    showInstantResultCard(state.lastBatchReport);
-  }
 }
 
-function openModal(num) {
+function resetCurrentStudent() {
+  const stu = getStudent();
+  if (!confirm(`'${stu.name}' 학생의 채점 기록을 모두 초기화할까요?`)) return;
+  stu.records = {};
+  pageSessions[stu.id] = [];
+  ui.activePageId = null;
+  saveStore();
+  renderAll();
+}
+
+// === TAB & FILTER NAVIGATION ===
+function switchTab(t) {
+  ui.tab = t;
+  for (const id of ["grade", "wrong", "overview"]) {
+    document.getElementById("view-" + id).classList.toggle("hidden", id !== t);
+    document.getElementById("ntab-" + id).classList.toggle("active", id === t);
+  }
+  renderAll();
+}
+
+function setGradeFilter(filterType, pageId = null) {
+  ui.filter = filterType;
+  if (pageId) ui.activePageId = pageId;
+  renderAll();
+}
+
+// === BOTTOM SHEET MANUAL EDITOR (from 전체 현황 grid!) ===
+function openEditSheet(num) {
+  ui.editingNum = num;
   const q = qByNum[num];
-  if (!q) return;
-  modalNum = num;
-  document.getElementById("mNum").textContent = `${q.num}번 (${q.difficulty || "-"})`;
-  document.getElementById("mUnit").textContent = q.unit || "";
-  document.getElementById("mQImg").src = `./assets/WM-11A1_v1/${q.questionImg}`;
-  document.getElementById("mQrInfo").textContent = `QR: ${q.qrPayload}  |  UID: ${q.questionUid}`;
-
-  const ansWrap = document.getElementById("mAnsImgWrap");
-  const expImg = document.getElementById("mExpImg");
-  const noAns = document.getElementById("mNoAnsMsg");
-
-  if (q.hasAnswerKey && q.answerImg) {
-    ansWrap.innerHTML = `<span style="font-size:12px; font-weight:700;">정답:</span> <img src="./assets/WM-11A1_v1/${q.answerImg}" class="ans-thumb" alt="정답" />`;
-    noAns.classList.add("hidden");
-  } else {
-    ansWrap.innerHTML = "";
-    noAns.classList.remove("hidden");
-  }
-  if (q.hasAnswerKey && q.explanationImg) {
-    expImg.src = `./assets/WM-11A1_v1/${q.explanationImg}`;
-    expImg.classList.remove("hidden");
-  } else {
-    expImg.classList.add("hidden");
-  }
-  document.getElementById("detailModal").classList.remove("hidden");
+  document.getElementById("sheetUnit").textContent = `${q.unit} · ${q.difficulty || ""}`;
+  renderEditSheetContent(num);
+  document.getElementById("editSheet").classList.remove("hidden");
 }
 
-function manualGradeModal(choice) {
-  if (!modalNum) return;
-  manualGrade(modalNum, choice);
-  closeModal();
+function renderEditSheetContent(num) {
+  document.getElementById("sheetBody").innerHTML = buildQuestionCardHTML(num, true);
 }
 
-function closeModal() {
-  document.getElementById("detailModal").classList.add("hidden");
-  modalNum = null;
+function closeEditSheet() {
+  document.getElementById("editSheet").classList.add("hidden");
+  ui.editingNum = null;
 }
 
-function getSimilarNums(q, count) {
-  const sameUnit = BOOK_DB.questions.filter(x => x.unit === q.unit && x.num !== q.num);
-  return sameUnit.slice(0, count).map(x => `WM-11A1-${x.num}`);
-}
-
+// === PRINT WRONG-ANSWER NOTE ===
 function printWrongNote() {
+  const stu = getStudent();
   const wrongQs = BOOK_DB.questions.filter(q => {
-    const r = state.results[q.num];
-    return r && (r.verdict === "wrong" || r.verdict === "help");
+    const r = stu.records[q.num];
+    return r && (r.status === "wrong" || (r.selected || []).includes("?"));
   });
-  const simN = parseInt(document.getElementById("simCountSel").value, 10) || 2;
   const area = document.getElementById("printArea");
   if (!wrongQs.length) {
-    area.innerHTML = "<h2>위키매스 오답노트</h2><p>등록된 오답 문항이 없습니다.</p>";
+    area.innerHTML = "<h2>오답노트</h2><p>등록된 오답 문항이 없습니다.</p>";
   } else {
     area.innerHTML = `
-      <div style="border-bottom:2px solid #0F172A; padding-bottom:8px; margin-bottom:16px;">
-        <div style="font-size:12px; color:#64748B;">WikiMath 위키매스 · WM-11A1 v1 소인수분해 (특허 제10-1211641호 오답노트)</div>
+      <div style="border-bottom:2px solid #111; padding-bottom:8px; margin-bottom:16px;">
+        <div style="font-size:12px; color:#64748B;">WikiMath 위키매스 · WM-11A1 v1 소인수분해 · 학생: ${stu.name}</div>
         <h1 style="font-size:20px; margin:4px 0 0;">맞춤 오답노트 (총 ${wrongQs.length}문항)</h1>
       </div>
       ${wrongQs.map(q => {
-        const r = state.results[q.num];
-        const sims = getSimilarNums(q, simN).join(", ");
+        const r = stu.records[q.num];
         return `
           <div style="border:1px solid #CBD5E1; border-radius:10px; padding:12px; margin-bottom:12px; page-break-inside:avoid;">
-            <div style="font-weight:800; font-size:14px; margin-bottom:6px;">${q.num}번 [${q.unit} · ${q.difficulty}] · 내 표시: ${r.selected || "-"}</div>
-            <img src="./assets/WM-11A1_v1/${q.questionImg}" style="max-width:420px; display:block; margin-bottom:8px;" />
-            ${q.hasAnswerKey && q.explanationImg ? `<img src="./assets/WM-11A1_v1/${q.explanationImg}" style="max-width:420px; display:block; margin-bottom:6px; background:#F8FAFC; padding:6px;" />` : ""}
-            <div style="font-size:12px; color:#334155;"><strong>유사유형 추천(${simN}문제):</strong> ${sims}</div>
+            <div style="font-weight:800; font-size:14px; margin-bottom:6px;">${q.num}번 [${q.unit}] · 내 답: ${(r.selected || []).join(",") || "-"}</div>
+            <img src="./assets/WM-11A1_v1/${q.questionImg}" style="max-width:440px; display:block; margin-bottom:8px;" />
+            ${q.hasAnswerKey && q.explanationImg ? `<img src="./assets/WM-11A1_v1/${q.explanationImg}" style="max-width:440px; display:block; background:#F8FAFC; padding:6px;" />` : ""}
           </div>
         `;
       }).join("")}
@@ -1280,139 +1218,173 @@ function printWrongNote() {
   window.print();
 }
 
-function renderAll() {
+// === MASTER RENDER ===
+function renderAll(newlyReadCount = null) {
   if (!BOOK_DB) return;
-  const qs = BOOK_DB.questions;
-  let correct = 0, wrong = 0, graded = 0, scanned = 0;
+  const stu = getStudent();
+  const pages = getStudentPages();
 
-  for (const q of qs) {
-    const r = state.results[q.num];
-    if (r) {
-      scanned++;
-      if (r.verdict === "correct") { correct++; graded++; }
-      else if (r.verdict === "wrong" || r.verdict === "help") { wrong++; graded++; }
+  // Hero button label
+  document.getElementById("heroUploadText").textContent = pages.length ? "사진 더 올리기" : "사진 찍기 / 올리기";
+
+  // Student dropdown with "이름 · 맞음/채점"
+  const selEl = document.getElementById("studentSelect");
+  selEl.innerHTML = store.students.map(s => {
+    const recs = Object.values(s.records || {});
+    const ok = recs.filter(r => r.status === "correct").length;
+    const done = recs.filter(r => r.status === "correct" || r.status === "wrong").length;
+    return `<option value="${s.id}" ${s.id === stu.id ? "selected" : ""}>${s.name} · ${ok}/${done}</option>`;
+  }).join("");
+
+  // Aggregate counts for active student
+  const allNums = BOOK_DB.questions.map(q => q.num);
+  let totalTouched = 0, totalCorrect = 0, totalWrong = 0, totalCheck = 0;
+  for (const n of allNums) {
+    const r = stu.records[n];
+    if (!r) continue;
+    totalTouched++;
+    if (r.status === "correct") totalCorrect++;
+    else if (r.status === "wrong") totalWrong++;
+    else totalCheck++;
+  }
+  document.getElementById("tabWrongCnt").textContent = String(totalWrong);
+
+  // === RENDER TAB 1: 채점 ===
+  const hasAny = pages.length > 0 || totalTouched > 0;
+  document.getElementById("gradeEmptyState").classList.toggle("hidden", hasAny);
+  document.getElementById("gradeActiveArea").classList.toggle("hidden", !hasAny);
+
+  if (hasAny) {
+    const totalPageQs = pages.reduce((acc, p) => acc + p.detections.length, 0);
+    const sumLine = document.getElementById("scanSummaryLine");
+    if (newlyReadCount !== null) {
+      sumLine.textContent = `새로 ${newlyReadCount}문항을 읽어 모두 ${pages.length}쪽, ${totalPageQs}문항입니다.`;
+    } else if (pages.length) {
+      sumLine.textContent = `모두 ${pages.length}쪽, ${totalPageQs}문항을 읽었습니다.`;
+    } else {
+      sumLine.textContent = `직접 채점한 ${totalTouched}문항이 기록되어 있습니다.`;
+    }
+
+    // Active page warning if 0 QR detected
+    const activePg = pages.find(p => p.id === ui.activePageId) || pages[pages.length - 1] || null;
+    if (activePg && !ui.activePageId) ui.activePageId = activePg.id;
+
+    const warnEl = document.getElementById("zeroScanWarn");
+    if (ui.filter === "page" && activePg && activePg.detections.length === 0) {
+      const sawApp = (activePg.otherQRs || []).some(u => /wikimath-scanner|\/APP/i.test(u));
+      warnEl.innerHTML = sawApp
+        ? `<strong>2페이지 '앱 열기 QR'이 촬영되었습니다.</strong> 채점은 4쪽 이후 문제 옆의 통합 QR코드를 촬영해주세요.`
+        : `<strong>이 사진에서 문제 QR을 찾지 못했습니다 (${activePg.imgSize}).</strong> 2~6문항이 화면에 크게 들어오도록 밝은 곳에서 다시 찍거나 아래 <strong>[정밀 재스캔]</strong>을 눌러보세요.`;
+      warnEl.classList.remove("hidden");
+    } else {
+      warnEl.classList.add("hidden");
+    }
+
+    // Build Filter Pills: 체크할 것만 | 틀린 것만 | Page pills
+    const pillsEl = document.getElementById("filterPills");
+    let pillsHtml = `
+      <button class="filter-pill amber ${ui.filter === "check" ? "active" : ""}" onclick="setGradeFilter('check')">
+        <span class="fp-title">체크할 것만</span>
+        <span class="fp-sub">${totalCheck}문항</span>
+      </button>
+      <button class="filter-pill ${ui.filter === "wrong" ? "active" : ""}" onclick="setGradeFilter('wrong')">
+        <span class="fp-title">틀린 것만</span>
+        <span class="fp-sub">${totalWrong}문항</span>
+      </button>
+    `;
+    for (const pg of pages) {
+      const remCheck = pg.detections.filter(d => (stu.records[d.num]?.status || "check") === "check").length;
+      const isAct = ui.filter === "page" && ui.activePageId === pg.id;
+      pillsHtml += `
+        <button class="filter-pill ${isAct ? "active" : ""}" onclick="setGradeFilter('page','${pg.id}')">
+          <span class="fp-title">${pg.label}</span>
+          <span class="fp-sub">${remCheck > 0 ? `남음 ${remCheck}` : `${pg.detections.length}문항 완료`}</span>
+        </button>
+      `;
+    }
+    pillsEl.innerHTML = pillsHtml;
+
+    // Show photo overlay when a page pill is selected
+    const photoSec = document.getElementById("activePhotoSection");
+    if (ui.filter === "page" && activePg) {
+      photoSec.classList.remove("hidden");
+      renderGradedPhotoCanvas(activePg);
+      const pgOk = activePg.detections.filter(d => stu.records[d.num]?.status === "correct").length;
+      const pgErr = activePg.detections.filter(d => stu.records[d.num]?.status === "wrong").length;
+      const pgChk = activePg.detections.filter(d => (stu.records[d.num]?.status || "check") === "check").length;
+      document.getElementById("pageCorrectBig").textContent = String(pgOk);
+      document.getElementById("pageScoreDetail").textContent = `${activePg.label} · 맞음 ${pgOk} · 틀림 ${pgErr} · 체크할 문항 ${pgChk}`;
+    } else {
+      photoSec.classList.add("hidden");
+    }
+
+    // Determine visible question cards
+    let visibleNums = [];
+    if (ui.filter === "check") {
+      visibleNums = allNums.filter(n => stu.records[n] && stu.records[n].status === "check");
+    } else if (ui.filter === "wrong") {
+      visibleNums = allNums.filter(n => stu.records[n] && stu.records[n].status === "wrong");
+    } else if (activePg) {
+      visibleNums = activePg.detections.map(d => d.num);
+    } else {
+      visibleNums = allNums.filter(n => stu.records[n]);
+    }
+
+    const cardsEl = document.getElementById("questionCardsList");
+    if (!visibleNums.length) {
+      cardsEl.innerHTML = `<div class="empty-box" style="margin-top:8px;">표시할 문항이 없습니다.</div>`;
+    } else {
+      cardsEl.innerHTML = visibleNums.map(n => buildQuestionCardHTML(n, ui.filter !== "page")).join("");
     }
   }
 
-  document.getElementById("hdrProgress").textContent = `${graded} / ${qs.length} 문항 채점`;
-  document.getElementById("statScore").textContent = graded === 0
-    ? "-"
-    : (state.scoreScale === 100 ? `${Math.round((correct / graded) * 100)}점` : `${correct}/${graded}`);
-  document.getElementById("statCorrect").textContent = String(correct);
-  document.getElementById("statWrong").textContent = String(wrong);
-  document.getElementById("statScanned").textContent = String(scanned);
-  document.getElementById("cntWrong").textContent = String(wrong);
-
-  const unitVal = document.getElementById("unitFilter").value;
-  const onlySc = document.getElementById("chkOnlyScanned").checked;
-  const filtered = qs.filter(q => {
-    if (unitVal !== "all" && q.unit !== unitVal) return false;
-    if (onlySc && !state.results[q.num]) return false;
-    return true;
-  });
-
-  const typeNames = { mcq5: "객관식", mcq5_multi: "복수정답", ox2: "O/X", subj3: "주관식" };
-  const listEl = document.getElementById("resultsList");
-  if (!filtered.length) {
-    listEl.innerHTML = `<div style="text-align:center; padding:28px; color:var(--muted); font-size:12.5px;">조건에 맞는 문항이 없습니다.</div>`;
+  // === RENDER TAB 2: 오답노트 ===
+  const wrongNums = allNums.filter(n => stu.records[n] && (stu.records[n].status === "wrong" || (stu.records[n].selected || []).includes("?")));
+  const wrongEl = document.getElementById("wrongNoteList");
+  if (!wrongNums.length) {
+    wrongEl.innerHTML = `<div class="empty-box">아직 오답 문항이 없습니다. 채점 후 틀린 문제가 자동으로 여기 모입니다.</div>`;
   } else {
-    listEl.innerHTML = filtered.map(q => {
-      const r = state.results[q.num];
-      let badge = `<span class="pill pill-muted">미스캔</span>`;
+    wrongEl.innerHTML = wrongNums.map(n => buildQuestionCardHTML(n, true)).join("");
+  }
+
+  // === RENDER TAB 3: 전체 현황 (Exact 7-Column Red-Circle / Red-Slash / Amber-Border Grid!) ===
+  document.getElementById("ovHeadline").textContent = `181문항 중 ${totalTouched}문항 채점, ${totalCorrect}문항 맞음`;
+  const ovEl = document.getElementById("overviewUnitsContainer");
+  ovEl.innerHTML = unitGroups.map(grp => {
+    let uOk = 0, uDone = 0;
+    for (const q of grp.questions) {
+      const r = stu.records[q.num];
       if (r) {
-        if (r.verdict === "correct") badge = `<span class="pill pill-ok">정답 (${r.selected})</span>`;
-        else if (r.verdict === "wrong") badge = `<span class="pill pill-err">오답 (${r.selected})</span>`;
-        else if (r.verdict === "help") badge = `<span class="pill pill-warn">해설요청 (?)</span>`;
-        else if (r.verdict === "recorded") badge = `<span class="pill pill-soft">인식 (${r.selected})</span>`;
-        else badge = `<span class="pill pill-warn">미마킹</span>`;
+        uDone++;
+        if (r.status === "correct") uOk++;
       }
-
-      let omrRow = "";
-      if (r && r.boxStats && r.boxStats.length) {
-        const selSet = new Set(r.markedLabels || []);
-        omrRow = `<div class="row" style="gap:4px;">` + r.boxStats.map(b =>
-          `<span class="omr-chip ${selSet.has(b.label) ? "sel" : ""}">${b.label}:${Math.round(b.darkRatio * 100)}%</span>`
-        ).join("") + `</div>`;
+    }
+    const tilesHtml = grp.questions.map(q => {
+      const r = stu.records[q.num];
+      let cls = "";
+      let slash = "";
+      if (r) {
+        if (r.status === "correct") cls = "st-correct";
+        else if (r.status === "wrong") {
+          cls = "st-wrong";
+          slash = `<svg class="slash-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="8" y1="92" x2="92" y2="8" stroke="#DC2626" stroke-width="9" stroke-linecap="round"/></svg>`;
+        } else {
+          cls = "st-check";
+        }
       }
-
-      let selfCheck = "";
-      if (r && (r.verdict === "unmarked" || r.verdict === "recorded")) {
-        selfCheck = `
-          <div style="background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:8px; display:flex; flex-direction:column; gap:6px;">
-            ${q.hasAnswerKey && q.answerImg ? `<div class="row"><span style="font-size:11.5px; font-weight:700; color:var(--primary);">정답:</span><img src="./assets/WM-11A1_v1/${q.answerImg}" class="ans-thumb" /></div>` : `<div style="font-size:11.5px; color:var(--muted);">자가채점 선택 (도 6):</div>`}
-            <div class="row" style="gap:6px;">
-              <button class="btn btn-sm btn-emerald" onclick="manualGrade('${q.num}','O')">맞음(O)</button>
-              <button class="btn btn-sm" style="background:var(--error); color:#fff;" onclick="manualGrade('${q.num}','X')">틀림(X)</button>
-              <button class="btn btn-sm btn-warn" onclick="manualGrade('${q.num}','?')">해설(?)</button>
-            </div>
-          </div>
-        `;
-      }
-
-      return `
-        <div class="q-item ${state.lastScannedSet.has(q.num) ? "just-scanned" : ""}">
-          <div class="row between">
-            <div class="row" style="gap:6px;">
-              <strong style="font-family:monospace; font-size:14px;">${q.num}</strong>
-              <span class="pill pill-muted">${typeNames[q.type] || q.type}</span>
-              <span style="font-size:11.5px; color:var(--muted);">${q.difficulty || ""}</span>
-            </div>
-            <div class="row" style="gap:6px;">
-              ${badge}
-              <button class="btn btn-sm btn-outline" onclick="openModal('${q.num}')">해설</button>
-            </div>
-          </div>
-          ${omrRow}
-          ${selfCheck}
-        </div>
-      `;
+      return `<button class="g-tile ${cls}" onclick="openEditSheet('${q.num}')">${q.num}${slash}</button>`;
     }).join("");
-  }
 
-  const simN = parseInt(document.getElementById("simCountSel").value, 10) || 2;
-  const wrongQs = qs.filter(q => state.results[q.num] && (state.results[q.num].verdict === "wrong" || state.results[q.num].verdict === "help"));
-  const wrongEl = document.getElementById("wrongList");
-  if (!wrongQs.length) {
-    wrongEl.innerHTML = `<div style="text-align:center; padding:32px 16px; color:var(--muted); font-size:12.5px; border:1px dashed var(--border); border-radius:10px;">스캔 후 오답 또는 해설요청(?) 문항이 자동으로 여기에 모입니다.</div>`;
-  } else {
-    wrongEl.innerHTML = wrongQs.map(q => {
-      const r = state.results[q.num];
-      const sims = getSimilarNums(q, simN);
-      return `
-        <div class="q-item">
-          <div class="row between">
-            <div class="row">
-              <span class="pill pill-err">${q.num}번</span>
-              <span style="font-size:12px; color:var(--muted);">내 표시: <strong>${r.selected}</strong></span>
-            </div>
-            <button class="btn btn-sm btn-outline" onclick="openModal('${q.num}')">원본 해설 보기</button>
-          </div>
-          <img src="./assets/WM-11A1_v1/${q.questionImg}" class="exp-img" alt="${q.num} 문제" />
-          <div class="row" style="gap:5px; font-size:11.5px; color:var(--muted);">
-            <span>유사추천:</span>
-            ${sims.map(s => `<span class="omr-chip">${s}</span>`).join("")}
-          </div>
+    return `
+      <div class="unit-block">
+        <div class="unit-hdr">
+          <span class="unit-name">${grp.displayName}</span>
+          <span class="unit-stat">${uOk} 맞음 / ${uDone} 채점 / ${grp.questions.length}</span>
         </div>
-      `;
-    }).join("");
-  }
-
-  if (state.debugLog) {
-    const d = state.debugLog;
-    document.getElementById("debugSummary").textContent =
-      `해상도: ${d.imgSize} | 검출 QR: ${d.detectedCount}개 | 보정: ${d.sharpen ? "고감도" : "표준"} | 소요: ${d.elapsedMs}ms` +
-      (d.otherQRs && d.otherQRs.length ? ` | 기타QR: ${d.otherQRs.join(", ")}` : "");
-    document.getElementById("debugList").innerHTML = d.detections.map(det => {
-      const a = det.analysis;
-      const stats = a.boxStats.map(b => `${b.label}:${Math.round(b.darkRatio * 100)}%`).join(" ");
-      return `
-        <div class="q-item" style="font-family:monospace; font-size:11.5px;">
-          <div><strong>${det.num}</strong> · ${det.qrData} → ${det.selected || "null"} (${det.verdict})</div>
-          <div style="color:var(--muted);">W_ref=${Math.round(a.W_ref)} B_ref=${Math.round(a.B_ref)} | ${stats}</div>
-        </div>
-      `;
-    }).join("");
-  }
+        <div class="q-grid">${tilesHtml}</div>
+      </div>
+    `;
+  }).join("");
 }
 
 boot();
