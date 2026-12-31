@@ -566,6 +566,7 @@
     </div>
   </div>
 
+  <script src="./js/zxing/zxing_reader.js"></script>
   <script src="./js/jsQR.js"></script>
   <script src="./js/scanner_engine.js"></script>
   <script>
@@ -573,6 +574,7 @@ const STORAGE_KEY = "wikimath_v3_students_WM11A1";
 
 let BOOK_DB = null;
 let qByNum = {};
+let pageExpectedCount = {};
 let unitGroups = [];
 
 // Persistent multi-student store
@@ -584,7 +586,7 @@ let store = {
 };
 
 // Session-only scanned photo pages (in memory per student)
-const pageSessions = {}; // studentId -> Array<{ id, label, pageNum, img, width, height, detections, otherQRs, imgSize, elapsedMs }>
+const pageSessions = {}; // studentId -> Array<{ id, label, pageNum, img, width, height, detections, otherQRs, imgSize, elapsedMs, engineTag }>
 
 const ui = {
   tab: "grade",
@@ -622,9 +624,19 @@ function loadStore() {
 
 async function boot() {
   loadStore();
+  // Warm up ZXing-C++ WebAssembly in background so first scan starts instantly!
+  if (typeof preloadZXingWasm === "function") {
+    preloadZXingWasm("./js/zxing/zxing_reader.wasm");
+  }
   const res = await fetch("./data/WM-11A1_v1.json");
   BOOK_DB = await res.json();
   qByNum = Object.fromEntries(BOOK_DB.questions.map(q => [q.num, q]));
+
+  pageExpectedCount = {};
+  for (const q of BOOK_DB.questions) {
+    const pNum = q.publishedPageNumber || q.pageNumber;
+    if (pNum) pageExpectedCount[pNum] = (pageExpectedCount[pNum] || 0) + 1;
+  }
 
   // Build ordered unit groups (1. 소수와 합성수, 2. 소인수분해, ...)
   const map = new Map();
@@ -779,8 +791,30 @@ function loadUrlAsImage(url) {
   });
 }
 
+function computePageProgressFromQRs(qrList) {
+  const votes = new Map();
+  for (const raw of qrList || []) {
+    const num = extractQuestionNumFromQR(raw);
+    const q = num && qByNum[num];
+    if (!q) continue;
+    const pNum = q.publishedPageNumber || q.pageNumber;
+    if (!pNum) continue;
+    votes.set(pNum, (votes.get(pNum) || 0) + 1);
+  }
+  let bestPage = null;
+  let bestCnt = 0;
+  for (const [p, cnt] of votes.entries()) {
+    if (cnt > bestCnt) { bestCnt = cnt; bestPage = p; }
+  }
+  return {
+    pageNum: bestPage,
+    foundOnPage: bestCnt,
+    expectedCount: bestPage ? (pageExpectedCount[bestPage] || 0) : 0,
+  };
+}
+
 async function scanImageIntoPage(img, sharpen = false, replacePageId = null) {
-  const maxDim = 2200;
+  const maxDim = sharpen ? 2200 : 1800;
   let w = img.naturalWidth || img.width;
   let h = img.naturalHeight || img.height;
   if (Math.max(w, h) > maxDim) {
@@ -799,6 +833,8 @@ async function scanImageIntoPage(img, sharpen = false, replacePageId = null) {
   const t0 = performance.now();
   const codes = await detectAllQRCodesAsync(jsQR, workCanvas, imgData.data, w, h, {
     sharpen,
+    wasmUrl: "./js/zxing/zxing_reader.wasm",
+    getExpectedPageCount: computePageProgressFromQRs,
     onProgress: (pct, foundCnt) => {
       document.getElementById("scanProgFill").style.width = `${pct}%`;
       document.getElementById("scanModalSub").textContent = `${pct}% 완료 · 현재 ${foundCnt}개 QR 발견`;
@@ -861,6 +897,7 @@ async function scanImageIntoPage(img, sharpen = false, replacePageId = null) {
     otherQRs,
     imgSize: `${w}×${h}`,
     elapsedMs,
+    engineTag: codes.engineTag || "ZXing-WASM",
   };
 
   if (replacePageId) {
@@ -1347,8 +1384,9 @@ function renderAll(newlyReadCount = null) {
       const pgOk = activePg.detections.filter(d => stu.records[d.num]?.status === "correct").length;
       const pgErr = activePg.detections.filter(d => stu.records[d.num]?.status === "wrong").length;
       const pgChk = activePg.detections.filter(d => (stu.records[d.num]?.status || "check") === "check").length;
+      const secStr = activePg.elapsedMs ? ` · ${(activePg.elapsedMs / 1000).toFixed(2)}초` : "";
       document.getElementById("pageCorrectBig").textContent = String(pgOk);
-      document.getElementById("pageScoreDetail").textContent = `${activePg.label} · 맞음 ${pgOk} · 틀림 ${pgErr} · 체크할 문항 ${pgChk}`;
+      document.getElementById("pageScoreDetail").textContent = `${activePg.label} · 맞음 ${pgOk} · 틀림 ${pgErr} · 체크 ${pgChk}${secStr}`;
     } else {
       photoSec.classList.add("hidden");
     }

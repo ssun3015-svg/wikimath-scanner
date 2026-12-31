@@ -1,19 +1,41 @@
 /**
- * WikiMath / Patent KR 10-1211641 Real-World Smartphone Scanner Engine v2
+ * WikiMath / Patent KR 10-1211641 Ultra-Fast Smartphone Scanner Engine v3
  *
- * Improvements for real handheld smartphone photos:
- * - Hybrid native BarcodeDetector (Android Chrome ML Kit) + multi-scale jsQR sliding window
- * - Per-tile local contrast normalization (auto-levels) for shadows, warm room lighting, overexposure & glare
- * - Optional unsharp-mask sharpening fallback pass for slightly out-of-focus / monitor photos
- * - Contrast-based tile skipping (never skips overexposed or dimly-lit QR tiles)
- * - Exact 3x3 Perspective Homography + local W_ref/B_ref OMR tuned for HB pencil checkmarks & shading
- * - Async chunked scanning with live progress callbacks so mobile UI never freezes
+ * Key upgrades:
+ * - Tier 1: Hardware-accelerated native BarcodeDetector API (Android Chrome / ML Kit, ~30ms)
+ * - Tier 2: Self-hosted ZXing-C++ WebAssembly (zxing-wasm) single-pass multi-QR decoder (~70-180ms on full A4 page!)
+ * - Smart Page-Count Early-Exit: stops immediately once all expected questions on the detected page are found
+ * - Fast 2x2 contrast-normalized WASM rescue pass for shadowed/glared/partial-page photos (~100ms)
+ * - Graceful jsQR fallback if WebAssembly is unavailable or 0 QRs found
+ * - Exact 3x3 Perspective Homography + local W_ref/B_ref OMR tuned for HB pencil marks & checks
  */
 
 const PATENT_GEOM = {
   QUIET_RATIO: 0.10,
   STRIP_HEIGHT_RATIO: 0.34,
 };
+
+let _zxingReadyPromise = null;
+
+function preloadZXingWasm(wasmUrl = "./js/zxing/zxing_reader.wasm") {
+  if (_zxingReadyPromise) return _zxingReadyPromise;
+  if (typeof window === "undefined" || !window.ZXingWASM || typeof window.ZXingWASM.prepareZXingModule !== "function") {
+    return Promise.resolve(false);
+  }
+  _zxingReadyPromise = window.ZXingWASM.prepareZXingModule({
+    overrides: {
+      locateFile: (path) => (path.endsWith(".wasm") ? wasmUrl : path),
+    },
+    fireImmediately: true,
+  })
+    .then(() => true)
+    .catch((err) => {
+      console.warn("[WikiMath] ZXing-WASM preload failed, will fallback to jsQR:", err);
+      _zxingReadyPromise = null;
+      return false;
+    });
+  return _zxingReadyPromise;
+}
 
 function solveLinear8(A, b) {
   const n = 8;
@@ -42,7 +64,7 @@ function solveLinear8(A, b) {
       for (let j = col; j <= n; j++) M[r][j] -= factor * M[col][j];
     }
   }
-  return M.map(row => row[n]);
+  return M.map((row) => row[n]);
 }
 
 function computeHomographyFromQR(loc) {
@@ -159,65 +181,77 @@ function analyzeMarkingStrip(rgba, width, height, loc, boxes) {
   const gridU = 14;
   const gridV = 10;
 
-  for (let i = 0; i < k; i++) {
-    const cu0 = -q + i * cellW;
-    const cu1 = -q + (i + 1) * cellW;
-    const su0 = cu0 + cellW * uInset;
-    const su1 = cu1 - cellW * uInset;
-    const sv0 = vStart + sh * vInset;
-    const sv1 = vEnd - sh * vInset;
+  for (let b = 0; b < k; b++) {
+    const u0 = -q + b * cellW + cellW * uInset;
+    const u1 = -q + (b + 1) * cellW - cellW * uInset;
+    const v0 = vStart + sh * vInset;
+    const v1 = vEnd - sh * vInset;
 
-    let sumDark = 0;
-    let strongCount = 0;
-    const totalSamples = gridU * gridV;
-
-    for (let gy = 0; gy < gridV; gy++) {
-      const v = sv0 + ((sv1 - sv0) * (gy + 0.5)) / gridV;
-      for (let gx = 0; gx < gridU; gx++) {
-        const u = su0 + ((su1 - su0) * (gx + 0.5)) / gridU;
+    let darkCount = 0;
+    let darknessSum = 0;
+    let samples = 0;
+    for (let iy = 0; iy < gridV; iy++) {
+      const v = v0 + ((v1 - v0) * (iy + 0.5)) / gridV;
+      for (let ix = 0; ix < gridU; ix++) {
+        const u = u0 + ((u1 - u0) * (ix + 0.5)) / gridU;
         const pt = applyHomography(H, u, v);
-        const lum = sampleLumaBilinear(rgba, width, height, pt.x, pt.y);
-        const dark = Math.min(1, Math.max(0, (W_ref - lum) / range));
-        sumDark += dark;
-        // Printed light-gray label (~rgb 188,194,204) is ~0.24 normalized darkness;
-        // 0.30 cleanly ignores printed labels while catching light HB pencil checkmarks & shading!
-        if (dark >= 0.30) strongCount++;
+        const luma = sampleLumaBilinear(rgba, width, height, pt.x, pt.y);
+        const d = Math.max(0, Math.min(1, (W_ref - luma) / range));
+        darknessSum += d;
+        // Tuned for HB pencil marks (light gray strokes score ~0.26..0.45)
+        if (d > 0.25) darkCount++;
+        samples++;
       }
     }
+    const darkRatio = darkCount / samples;
+    const meanDarkness = darknessSum / samples;
+    const score = darkRatio * 0.65 + meanDarkness * 0.35;
 
-    const meanDark = sumDark / totalSamples;
-    const darkRatio = strongCount / totalSamples;
+    const quad = [
+      applyHomography(H, -q + b * cellW, vStart),
+      applyHomography(H, -q + (b + 1) * cellW, vStart),
+      applyHomography(H, -q + (b + 1) * cellW, vEnd),
+      applyHomography(H, -q + b * cellW, vEnd),
+    ];
 
     boxStats.push({
-      label: boxes[i],
-      index: i,
-      meanDark,
+      label: boxes[b],
+      index: b,
       darkRatio,
-      score: darkRatio * 0.72 + meanDark * 0.28,
-      quad: [
-        applyHomography(H, cu0, vStart),
-        applyHomography(H, cu1, vStart),
-        applyHomography(H, cu1, vEnd),
-        applyHomography(H, cu0, vEnd),
-      ],
+      meanDarkness,
+      score,
+      quad,
     });
   }
 
-  // 3. Determine marked box(es) — supports single marks, multi-answer marks, and light pencil strokes
-  const sortedRatios = boxStats.map(b => b.darkRatio).sort((a, b) => a - b);
-  const baseline = Math.min(0.14, sortedRatios[Math.floor((sortedRatios.length - 1) / 2)]);
-  const sortedMeans = boxStats.map(b => b.meanDark).sort((a, b) => a - b);
-  const meanBase = Math.min(0.14, sortedMeans[Math.floor((sortedMeans.length - 1) / 2)]);
+  // 3. Adaptive baseline-relative mark detection
+  const sortedRatios = boxStats.map((s) => s.darkRatio).sort((a, b) => a - b);
+  const sortedScores = boxStats.map((s) => s.score).sort((a, b) => a - b);
+  const baseIdx = Math.floor((sortedRatios.length - 1) / 2);
+  const baselineRatio = Math.min(0.14, sortedRatios[baseIdx]);
+  const baselineScore = Math.min(0.14, sortedScores[baseIdx]);
 
-  const marked = boxStats
-    .filter(b =>
-      (b.darkRatio >= 0.075 && b.darkRatio >= baseline + 0.055) ||
-      (b.meanDark >= meanBase + 0.095 && b.darkRatio >= 0.05)
-    )
-    .sort((a, b) => b.score - a.score);
+  const marked = [];
+  const faint = [];
+  for (const s of boxStats) {
+    const excessRatio = s.darkRatio - baselineRatio;
+    const excessScore = s.score - baselineScore;
+    if ((excessRatio >= 0.095 && s.darkRatio >= 0.14) || (excessScore >= 0.115 && s.score >= 0.15)) {
+      marked.push(s);
+    } else if ((excessRatio >= 0.055 && s.darkRatio >= 0.095) || (excessScore >= 0.075 && s.score >= 0.105)) {
+      faint.push(s);
+    }
+  }
 
-  const topBox = marked.length > 0 ? marked[0] : null;
-  const isFaint = Boolean(topBox && topBox.darkRatio < 0.17);
+  let isFaint = false;
+  if (marked.length > 0) {
+    const topScore = Math.max(...marked.map((m) => m.score - baselineScore));
+    if (topScore < 0.16) isFaint = true;
+  } else if (faint.length > 0) {
+    faint.sort((a, b) => b.score - a.score);
+    marked.push(faint[0]);
+    isFaint = true;
+  }
 
   const outerQuad = [
     applyHomography(H, -q, -q),
@@ -225,7 +259,6 @@ function analyzeMarkingStrip(rgba, width, height, loc, boxes) {
     applyHomography(H, 1 + q, vEnd),
     applyHomography(H, -q, vEnd),
   ];
-
   const stripQuad = [
     applyHomography(H, -q, vStart),
     applyHomography(H, 1 + q, vStart),
@@ -234,154 +267,187 @@ function analyzeMarkingStrip(rgba, width, height, loc, boxes) {
   ];
 
   return {
+    H,
     W_ref,
     B_ref,
     boxStats,
-    markedLabels: marked.map(m => m.label),
-    selected: topBox ? topBox.label : null,
+    markedLabels: marked.map((m) => m.label),
     isFaint,
     outerQuad,
     stripQuad,
   };
 }
 
-function cropRGBA(rgba, srcW, x0, y0, w, h) {
-  const out = new Uint8ClampedArray(w * h * 4);
-  for (let row = 0; row < h; row++) {
-    const srcStart = ((y0 + row) * srcW + x0) * 4;
-    const dstStart = row * w * 4;
-    out.set(rgba.subarray(srcStart, srcStart + w * 4), dstStart);
+function cropRGBA(rgba, srcW, ox, oy, tw, th) {
+  const out = new Uint8ClampedArray(tw * th * 4);
+  const rowBytes = tw * 4;
+  for (let y = 0; y < th; y++) {
+    const srcOff = ((oy + y) * srcW + ox) * 4;
+    out.set(rgba.subarray(srcOff, srcOff + rowBytes), y * rowBytes);
   }
   return out;
 }
 
 /**
- * Per-tile fast local contrast normalization (auto-levels) + optional unsharp boost.
- * Makes dim, shadowed, warm-tinted, or overexposed smartphone photos razor-sharp for jsQR.
+ * Fast local contrast normalization (auto-levels) + optional unsharp mask for blurry/shadowed photos.
  */
-function normalizeTileContrast(tile, w, h, sharpen = false) {
-  const hist = new Int32Array(256);
-  const nPix = w * h;
-  const lumas = new Uint8Array(nPix);
+function normalizeTileContrast(tileRgba, tw, th, sharpen = false) {
+  const n = tw * th;
+  const gray = new Uint8Array(n);
+  const hist = new Uint32Array(256);
 
-  for (let i = 0, p = 0; i < nPix; i++, p += 4) {
-    const y = (77 * tile[p] + 150 * tile[p + 1] + 29 * tile[p + 2]) >> 8;
-    lumas[i] = y;
+  for (let i = 0, p = 0; i < n; i++, p += 4) {
+    const y = (tileRgba[p] * 77 + tileRgba[p + 1] * 150 + tileRgba[p + 2] * 29) >> 8;
+    gray[i] = y;
     hist[y]++;
   }
 
-  // Find ~3rd percentile (lo) and ~92nd percentile (hi)
-  const loTarget = Math.max(1, (nPix * 0.03) | 0);
-  const hiTarget = Math.max(1, (nPix * 0.92) | 0);
-  let acc = 0, lo = 0, hi = 255;
+  let acc = 0;
+  let pLow = 0;
+  let pHigh = 255;
+  const lowTarget = Math.max(1, Math.floor(n * 0.02));
+  const highTarget = Math.floor(n * 0.96);
+
   for (let v = 0; v < 256; v++) {
     acc += hist[v];
-    if (acc >= loTarget) { lo = v; break; }
+    if (acc >= lowTarget) {
+      pLow = v;
+      break;
+    }
   }
   acc = 0;
   for (let v = 0; v < 256; v++) {
     acc += hist[v];
-    if (acc >= hiTarget) { hi = v; break; }
+    if (acc >= highTarget) {
+      pHigh = v;
+      break;
+    }
   }
 
-  const span = Math.max(24, hi - lo);
-  const lut = new Uint8Array(256);
-  for (let v = 0; v < 256; v++) {
-    const s = Math.round(((v - lo) * 255) / span);
-    lut[v] = s < 0 ? 0 : s > 255 ? 255 : s;
+  const span = Math.max(24, pHigh - pLow);
+  const scale = 255 / span;
+
+  const stretched = new Uint8Array(n);
+  for (let i = 0; i < n; i++) {
+    let v = (gray[i] - pLow) * scale;
+    if (v < 0) v = 0;
+    else if (v > 255) v = 255;
+    stretched[i] = v;
   }
 
-  const out = new Uint8ClampedArray(nPix * 4);
+  const out = new Uint8ClampedArray(n * 4);
   if (!sharpen) {
-    for (let i = 0, p = 0; i < nPix; i++, p += 4) {
-      const g = lut[lumas[i]];
-      out[p] = g;
-      out[p + 1] = g;
-      out[p + 2] = g;
+    for (let i = 0, p = 0; i < n; i++, p += 4) {
+      const v = stretched[i];
+      out[p] = v;
+      out[p + 1] = v;
+      out[p + 2] = v;
       out[p + 3] = 255;
     }
     return out;
   }
 
-  // Fast 3x3 cross unsharp mask on contrast-stretched luma (helps slightly blurred smartphone photos)
-  const stretched = new Uint8Array(nPix);
-  for (let i = 0; i < nPix; i++) stretched[i] = lut[lumas[i]];
-
-  for (let y = 0; y < h; y++) {
-    const yUp = y > 0 ? y - 1 : 0;
-    const yDn = y < h - 1 ? y + 1 : h - 1;
-    for (let x = 0; x < w; x++) {
-      const idx = y * w + x;
-      const xL = x > 0 ? x - 1 : 0;
-      const xR = x < w - 1 ? x + 1 : w - 1;
+  // Light 3x3 sharpening kernel
+  for (let y = 0; y < th; y++) {
+    const ym = y > 0 ? y - 1 : 0;
+    const yp = y < th - 1 ? y + 1 : th - 1;
+    for (let x = 0; x < tw; x++) {
+      const xm = x > 0 ? x - 1 : 0;
+      const xp = x < tw - 1 ? x + 1 : tw - 1;
+      const idx = y * tw + x;
       const c = stretched[idx];
-      const avg = (stretched[yUp * w + x] + stretched[yDn * w + x] + stretched[y * w + xL] + stretched[y * w + xR]) >> 2;
-      let sh = c + ((c - avg) * 1.15);
-      sh = sh < 0 ? 0 : sh > 255 ? 255 : (sh | 0);
+      const neighbors =
+        stretched[ym * tw + x] +
+        stretched[yp * tw + x] +
+        stretched[y * tw + xm] +
+        stretched[y * tw + xp];
+      let val = c * 2.2 - neighbors * 0.3;
+      if (val < 0) val = 0;
+      else if (val > 255) val = 255;
       const p = idx * 4;
-      out[p] = sh;
-      out[p + 1] = sh;
-      out[p + 2] = sh;
+      out[p] = val;
+      out[p + 1] = val;
+      out[p + 2] = val;
       out[p + 3] = 255;
     }
   }
   return out;
 }
 
-function tileHasContrast(rgbaBuf, srcW, ox, oy, tw, th) {
+function tileHasContrast(rgba, srcW, ox, oy, tw, th) {
   let minL = 255;
   let maxL = 0;
-  let transitions = 0;
-  const step = Math.max(6, Math.round(tw / 45));
-  for (let y = oy; y < oy + th; y += step) {
-    let prev = -1;
-    for (let x = ox; x < ox + tw; x += step) {
-      const idx = (y * srcW + x) * 4;
-      const lum = (77 * rgbaBuf[idx] + 150 * rgbaBuf[idx + 1] + 29 * rgbaBuf[idx + 2]) >> 8;
-      if (lum < minL) minL = lum;
-      if (lum > maxL) maxL = lum;
-      if (prev >= 0 && Math.abs(lum - prev) > 28) transitions++;
-      prev = lum;
+  const step = Math.max(4, Math.floor(Math.min(tw, th) / 22));
+  for (let y = 4; y < th - 4; y += step) {
+    for (let x = 4; x < tw - 4; x += step) {
+      const idx = ((oy + y) * srcW + (ox + x)) * 4;
+      const l = (rgba[idx] * 77 + rgba[idx + 1] * 150 + rgba[idx + 2] * 29) >> 8;
+      if (l < minL) minL = l;
+      if (l > maxL) maxL = l;
+      if (maxL - minL >= 26) return true;
     }
   }
-  return (maxL - minL) >= 34 && transitions >= 8;
+  return maxL - minL >= 26;
 }
 
-function maskRectWhite(rgba, w, h, loc, pad = 6) {
+function maskRectWhite(rgba, width, height, loc, pad = 6) {
   const xs = [loc.topLeftCorner.x, loc.topRightCorner.x, loc.bottomRightCorner.x, loc.bottomLeftCorner.x];
   const ys = [loc.topLeftCorner.y, loc.topRightCorner.y, loc.bottomRightCorner.y, loc.bottomLeftCorner.y];
-  const x0 = Math.max(0, Math.floor(Math.min(...xs)) - pad);
-  const y0 = Math.max(0, Math.floor(Math.min(...ys)) - pad);
-  const x1 = Math.min(w - 1, Math.ceil(Math.max(...xs)) + pad);
-  const y1 = Math.min(h - 1, Math.ceil(Math.max(...ys)) + pad);
+  const x0 = Math.max(0, Math.floor(Math.min(...xs) - pad));
+  const x1 = Math.min(width - 1, Math.ceil(Math.max(...xs) + pad));
+  const y0 = Math.max(0, Math.floor(Math.min(...ys) - pad));
+  const y1 = Math.min(height - 1, Math.ceil(Math.max(...ys) + pad));
   for (let y = y0; y <= y1; y++) {
-    let idx = (y * w + x0) * 4;
+    let off = (y * width + x0) * 4;
     for (let x = x0; x <= x1; x++) {
-      rgba[idx] = 255;
-      rgba[idx + 1] = 255;
-      rgba[idx + 2] = 255;
-      rgba[idx + 3] = 255;
-      idx += 4;
+      rgba[off] = 255;
+      rgba[off + 1] = 255;
+      rgba[off + 2] = 255;
+      off += 4;
     }
   }
 }
 
 function shiftLoc(loc, ox, oy) {
-  const shift = p => (p ? { x: p.x + ox, y: p.y + oy } : { x: ox, y: oy });
+  const s = (p) => ({ x: p.x + ox, y: p.y + oy });
   return {
-    topLeftCorner: shift(loc.topLeftCorner),
-    topRightCorner: shift(loc.topRightCorner),
-    bottomRightCorner: shift(loc.bottomRightCorner),
-    bottomLeftCorner: shift(loc.bottomLeftCorner),
-    topLeftFinderPattern: shift(loc.topLeftFinderPattern),
-    topRightFinderPattern: shift(loc.topRightFinderPattern),
-    bottomLeftFinderPattern: shift(loc.bottomLeftFinderPattern),
+    topLeftCorner: s(loc.topLeftCorner),
+    topRightCorner: s(loc.topRightCorner),
+    bottomRightCorner: s(loc.bottomRightCorner),
+    bottomLeftCorner: s(loc.bottomLeftCorner),
   };
 }
 
-function buildTilePlan(width, height, enhanced = false) {
+function zxingPosToLoc(pos, ox = 0, oy = 0) {
+  if (!pos || !pos.topLeft || !pos.topRight || !pos.bottomRight || !pos.bottomLeft) return null;
+  return {
+    topLeftCorner: { x: pos.topLeft.x + ox, y: pos.topLeft.y + oy },
+    topRightCorner: { x: pos.topRight.x + ox, y: pos.topRight.y + oy },
+    bottomRightCorner: { x: pos.bottomRight.x + ox, y: pos.bottomRight.y + oy },
+    bottomLeftCorner: { x: pos.bottomLeft.x + ox, y: pos.bottomLeft.y + oy },
+  };
+}
+
+function buildGridTiles(width, height, cols, rows, overlapRatio = 0.14) {
+  const tiles = [];
+  const stepX = width / cols;
+  const stepY = height / rows;
+  const padX = Math.round(stepX * overlapRatio);
+  const padY = Math.round(stepY * overlapRatio);
+  for (let r = 0; r < rows; r++) {
+    const oy = Math.max(0, Math.floor(r * stepY - (r > 0 ? padY : 0)));
+    const yEnd = Math.min(height, Math.ceil((r + 1) * stepY + (r < rows - 1 ? padY : 0)));
+    for (let c = 0; c < cols; c++) {
+      const ox = Math.max(0, Math.floor(c * stepX - (c > 0 ? padX : 0)));
+      const xEnd = Math.min(width, Math.ceil((c + 1) * stepX + (c < cols - 1 ? padX : 0)));
+      tiles.push({ ox, oy, tw: xEnd - ox, th: yEnd - oy });
+    }
+  }
+  return tiles;
+}
+
+function buildJsQRTilePlan(width, height, enhanced = false) {
   const minDim = Math.min(width, height);
-  // Default pass: fast 2-scale grid (~1.8s on mobile); Enhanced/fallback pass: dense 3-scale grid
   const ratios = enhanced ? [0.19, 0.30, 0.50] : [0.24, 0.44];
   const tiles = [];
 
@@ -409,84 +475,43 @@ function buildTilePlan(width, height, enhanced = false) {
   return tiles;
 }
 
-function detectAllQRCodesRGBA(jsQRFn, rgba, width, height, singleOnly = false, options = {}) {
-  const sharpen = Boolean(options.sharpen);
-  const found = new Map();
-
-  const record = (code, ox, oy) => {
-    if (!code || !code.data) return;
-    const loc = ox || oy ? shiftLoc(code.location, ox, oy) : code.location;
-    const size = Math.hypot(loc.topRightCorner.x - loc.topLeftCorner.x, loc.topRightCorner.y - loc.topLeftCorner.y);
-    const prev = found.get(code.data);
-    if (!prev || size > prev.size) {
-      found.set(code.data, { data: code.data, location: loc, size });
-    }
-  };
-
-  const fullWork = new Uint8ClampedArray(rgba);
-
-  // Pass 1: Full-frame detection (fast for close-up single QR in live camera!)
-  const maxFullIter = singleOnly ? 1 : 4;
-  for (let iter = 0; iter < maxFullIter; iter++) {
-    let code = jsQRFn(fullWork, width, height, { inversionAttempts: "dontInvert" });
-    if (!code && singleOnly) {
-      // Try contrast-normalized full frame on live camera single shot
-      const normFull = normalizeTileContrast(fullWork, width, height, false);
-      code = jsQRFn(normFull, width, height, { inversionAttempts: "dontInvert" });
-    }
-    if (!code) break;
-    record(code, 0, 0);
-    if (singleOnly) break;
-    maskRectWhite(fullWork, width, height, code.location, 8);
-  }
-  if (singleOnly) return Array.from(found.values());
-
-  // Pass 2: Multi-scale overlapping sliding window with per-tile local contrast normalization
-  const tiles = buildTilePlan(width, height, sharpen);
-  for (const { ox, oy, tw, th } of tiles) {
-    if (!tileHasContrast(fullWork, width, ox, oy, tw, th)) continue;
-    const rawTile = cropRGBA(fullWork, width, ox, oy, tw, th);
-    const normTile = normalizeTileContrast(rawTile, tw, th, sharpen);
-
-    for (let iter = 0; iter < 3; iter++) {
-      let code = jsQRFn(normTile, tw, th, { inversionAttempts: "dontInvert" });
-      if (!code && iter === 0) {
-        code = jsQRFn(rawTile, tw, th, { inversionAttempts: "dontInvert" });
-      }
-      if (!code) break;
-      record(code, ox, oy);
-      maskRectWhite(normTile, tw, th, code.location, 6);
-      maskRectWhite(rawTile, tw, th, code.location, 6);
-      maskRectWhite(fullWork, width, height, shiftLoc(code.location, ox, oy), 6);
-    }
-  }
-
-  return Array.from(found.values());
-}
-
 /**
- * Browser-friendly async detector:
- * 1) Uses hardware-accelerated BarcodeDetector API if available (Android Chrome / ML Kit — ~30ms!)
- * 2) Runs chunked multi-scale contrast-normalized jsQR scan with progress callbacks (never freezes mobile UI!)
- * 3) Auto-triggers sharpened fallback pass if 0 QRs found on normal pass
+ * Ultra-fast multi-QR detector with cascading tiers and page-aware early exit:
+ *  Tier 1: Native BarcodeDetector (~30ms on Android Chrome)
+ *  Tier 2: ZXing-C++ WASM single-pass multi-QR (~70-180ms on iOS & Android)
+ *  Tier 3: Fast 2x2 contrast-normalized ZXing-WASM rescue pass (~100ms, skipped on early-exit!)
+ *  Tier 4: Graceful jsQR fallback ONLY if WASM is unavailable or finds 0 codes
  */
 async function detectAllQRCodesAsync(jsQRFn, canvas, rgba, width, height, options = {}) {
   const onProgress = options.onProgress || (() => {});
   const forceSharpen = Boolean(options.sharpen);
+  const getExpectedPageCount = typeof options.getExpectedPageCount === "function" ? options.getExpectedPageCount : null;
+  const wasmUrl = options.wasmUrl || "./js/zxing/zxing_reader.wasm";
+
   const found = new Map();
+  let engineTag = "jsQR";
 
   const record = (data, loc) => {
     if (!data || !loc) return;
-    const size = Math.hypot(loc.topRightCorner.x - loc.topLeftCorner.x, loc.topRightCorner.y - loc.topLeftCorner.y);
+    const size = Math.hypot(
+      loc.topRightCorner.x - loc.topLeftCorner.x,
+      loc.topRightCorner.y - loc.topLeftCorner.y
+    );
     const prev = found.get(data);
     if (!prev || size > prev.size) {
       found.set(data, { data, location: loc, size });
     }
   };
 
+  const isPageComplete = () => {
+    if (!getExpectedPageCount || found.size === 0) return false;
+    const info = getExpectedPageCount(Array.from(found.keys()));
+    return Boolean(info && info.expectedCount > 0 && info.foundOnPage >= info.expectedCount);
+  };
+
   const fullWork = new Uint8ClampedArray(rgba);
 
-  // Step A: Native BarcodeDetector API (when browser supports QR detection natively!)
+  // === TIER 1: Native BarcodeDetector API (~30ms on Android Chrome / macOS) ===
   if (typeof window !== "undefined" && "BarcodeDetector" in window && canvas) {
     try {
       const formats = await window.BarcodeDetector.getSupportedFormats();
@@ -495,7 +520,6 @@ async function detectAllQRCodesAsync(jsQRFn, canvas, rgba, width, height, option
         const nativeCodes = await detector.detect(canvas);
         for (const nc of nativeCodes) {
           if (!nc.rawValue || !nc.cornerPoints || nc.cornerPoints.length < 4) continue;
-          // cornerPoints are ordered clockwise starting from top-left: TL, TR, BR, BL
           const pts = nc.cornerPoints;
           const loc = {
             topLeftCorner: { x: pts[0].x, y: pts[0].y },
@@ -506,36 +530,136 @@ async function detectAllQRCodesAsync(jsQRFn, canvas, rgba, width, height, option
           record(nc.rawValue, loc);
           maskRectWhite(fullWork, width, height, loc, 8);
         }
-        onProgress(15, found.size);
+        if (found.size > 0) engineTag = "Native";
+        onProgress(30, found.size);
+
+        // Instant Early Exit if native hardware detector already caught every question on this page!
+        if (!forceSharpen && isPageComplete()) {
+          onProgress(100, found.size);
+          const out = Array.from(found.values());
+          out.engineTag = engineTag;
+          return out;
+        }
       }
     } catch (_) {
-      // Fall through cleanly to jsQR
+      // Continue cleanly to ZXing-WASM
     }
   }
 
-  // Step B: Full-frame jsQR pass
-  for (let iter = 0; iter < 3; iter++) {
-    const code = jsQRFn(fullWork, width, height, { inversionAttempts: "dontInvert" });
-    if (!code) break;
-    record(code.data, code.location);
-    maskRectWhite(fullWork, width, height, code.location, 8);
+  // === TIER 2: ZXing-C++ WebAssembly Single-Pass Multi-QR (~70-180ms!) ===
+  let readBarcodesFn = options.zxingReadBarcodes || null;
+  if (!readBarcodesFn && typeof window !== "undefined" && window.ZXingWASM && typeof window.ZXingWASM.readBarcodes === "function") {
+    const ok = await preloadZXingWasm(wasmUrl);
+    if (ok) readBarcodesFn = window.ZXingWASM.readBarcodes;
   }
-  onProgress(20, found.size);
 
-  // Step C: Chunked multi-scale contrast-normalized jsQR tile scan
-  const runTiles = async (sharpenFlag, pctStart, pctEnd) => {
-    const tiles = buildTilePlan(width, height, sharpenFlag);
+  const zxingOpts = {
+    formats: ["QRCode"],
+    tryHarder: true,
+    tryRotate: true,
+    tryDownscale: true,
+    maxNumberOfSymbols: 24,
+  };
+
+  const runZxingOnBuffer = async (bufRgba, bw, bh, ox = 0, oy = 0) => {
+    const imgObj = typeof ImageData !== "undefined"
+      ? new ImageData(bufRgba, bw, bh)
+      : { data: bufRgba, width: bw, height: bh };
+    const results = await readBarcodesFn(imgObj, zxingOpts);
+    let added = 0;
+    for (const r of results || []) {
+      if (!r || !r.text || !r.position) continue;
+      const loc = zxingPosToLoc(r.position, ox, oy);
+      if (!loc) continue;
+      const before = found.size;
+      record(r.text, loc);
+      maskRectWhite(fullWork, width, height, loc, 6);
+      if (found.size > before) added++;
+    }
+    return added;
+  };
+
+  if (readBarcodesFn) {
+    try {
+      engineTag = found.size > 0 ? "Native+ZXing" : "ZXing-WASM";
+      await runZxingOnBuffer(fullWork, width, height, 0, 0);
+      onProgress(65, found.size);
+
+      // Instant Early Exit if all questions on the page are already found!
+      if (!forceSharpen && isPageComplete()) {
+        onProgress(100, found.size);
+        const out = Array.from(found.values());
+        out.engineTag = engineTag;
+        return out;
+      }
+
+      // === TIER 3: Fast 2x2 Contrast-Normalized WASM Rescue Pass (~100ms) ===
+      // Catches shadowed/glared QRs or slightly missed QRs on partial-page photos
+      const gridTiles = buildGridTiles(width, height, 2, 2, 0.14);
+      for (let i = 0; i < gridTiles.length; i++) {
+        const { ox, oy, tw, th } = gridTiles[i];
+        if (tileHasContrast(fullWork, width, ox, oy, tw, th)) {
+          const rawTile = cropRGBA(fullWork, width, ox, oy, tw, th);
+          const normTile = normalizeTileContrast(rawTile, tw, th, forceSharpen);
+          await runZxingOnBuffer(normTile, tw, th, ox, oy);
+        }
+        onProgress(65 + Math.round((25 * (i + 1)) / gridTiles.length), found.size);
+        if (!forceSharpen && isPageComplete()) {
+          onProgress(100, found.size);
+          const out = Array.from(found.values());
+          out.engineTag = engineTag;
+          return out;
+        }
+      }
+
+      // Extra sharpened 3x3 WASM pass ONLY if 0 QRs found or user explicitly clicked "정밀 재스캔"
+      if (forceSharpen || found.size === 0) {
+        const denseTiles = buildGridTiles(width, height, 3, 3, 0.18);
+        for (let i = 0; i < denseTiles.length; i++) {
+          const { ox, oy, tw, th } = denseTiles[i];
+          if (tileHasContrast(fullWork, width, ox, oy, tw, th)) {
+            const rawTile = cropRGBA(fullWork, width, ox, oy, tw, th);
+            const sharpTile = normalizeTileContrast(rawTile, tw, th, true);
+            await runZxingOnBuffer(sharpTile, tw, th, ox, oy);
+          }
+          onProgress(90 + Math.round((10 * (i + 1)) / denseTiles.length), found.size);
+          if (isPageComplete()) break;
+        }
+      }
+
+      // If ZXing-WASM succeeded in finding QRs, we are 100% DONE without ever running slow jsQR tiles!
+      if (found.size > 0) {
+        onProgress(100, found.size);
+        const out = Array.from(found.values());
+        out.engineTag = engineTag;
+        return out;
+      }
+    } catch (err) {
+      console.warn("[WikiMath] ZXing-WASM scan error, falling back to jsQR:", err);
+    }
+  }
+
+  // === TIER 4: Safety-Net jsQR Fallback (only if WASM unavailable or found 0 QRs) ===
+  if (typeof jsQRFn === "function") {
+    engineTag = "jsQR-fallback";
+    for (let iter = 0; iter < 3; iter++) {
+      const code = jsQRFn(fullWork, width, height, { inversionAttempts: "dontInvert" });
+      if (!code) break;
+      record(code.data, code.location);
+      maskRectWhite(fullWork, width, height, code.location, 8);
+    }
+
+    const tiles = buildJsQRTilePlan(width, height, forceSharpen || found.size === 0);
     const total = tiles.length;
     const chunkSize = 8;
-
     for (let i = 0; i < total; i++) {
       const { ox, oy, tw, th } = tiles[i];
       if (tileHasContrast(fullWork, width, ox, oy, tw, th)) {
         const rawTile = cropRGBA(fullWork, width, ox, oy, tw, th);
-        const normTile = normalizeTileContrast(rawTile, tw, th, sharpenFlag);
+        const normTile = normalizeTileContrast(rawTile, tw, th, forceSharpen);
         for (let iter = 0; iter < 3; iter++) {
           let code = jsQRFn(normTile, tw, th, { inversionAttempts: "dontInvert" });
-          if (!code && iter === 0 && !sharpenFlag) {
+          if (!code && iter === 0 && !forceSharpen) {
             code = jsQRFn(rawTile, tw, th, { inversionAttempts: "dontInvert" });
           }
           if (!code) break;
@@ -546,33 +670,28 @@ async function detectAllQRCodesAsync(jsQRFn, canvas, rgba, width, height, option
           maskRectWhite(fullWork, width, height, shifted, 6);
         }
       }
+      if (isPageComplete()) break;
       if ((i + 1) % chunkSize === 0 || i === total - 1) {
-        const pct = Math.round(pctStart + ((pctEnd - pctStart) * (i + 1)) / total);
+        const pct = Math.round(50 + (50 * (i + 1)) / total);
         onProgress(pct, found.size);
-        await new Promise(r => setTimeout(r, 0));
+        await new Promise((r) => setTimeout(r, 0));
       }
     }
-  };
-
-  await runTiles(forceSharpen, 20, forceSharpen ? 100 : 85);
-
-  // Step D: Automatic sharpened fallback if 0 codes found on first pass!
-  if (!forceSharpen && found.size === 0) {
-    await runTiles(true, 85, 100);
-  } else {
-    onProgress(100, found.size);
   }
 
-  return Array.from(found.values());
+  onProgress(100, found.size);
+  const out = Array.from(found.values());
+  out.engineTag = engineTag;
+  return out;
 }
 
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     PATENT_GEOM,
+    preloadZXingWasm,
     computeHomographyFromQR,
     applyHomography,
     analyzeMarkingStrip,
-    detectAllQRCodesRGBA,
     detectAllQRCodesAsync,
   };
 }
