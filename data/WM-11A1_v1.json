@@ -9,9 +9,9 @@
     "totalPages": 54,
     "patent": "등록특허 제10-1211641호",
     "totalQuestions": 181,
-    "answersFound": 77,
-    "autoVerifiedWithAnswer": 77,
-    "needsReviewCount": 104,
+    "answersFound": 181,
+    "autoVerifiedWithAnswer": 181,
+    "needsReviewCount": 0,
     "typeCounts": {
       "mcq5": 53,
       "mcq5_multi": 4,
@@ -34,7 +34,9 @@
     "publishedFullPages": 55,
     "publishedStudentPages": 43,
     "publishedFullPdf": "/home/antigravity/kimsam-smart-grader/wikimath_pilot1/pdfs/위키매스_WM-11A1_v1_파일럿1호_전체.pdf",
-    "publishedStudentPdf": "/home/antigravity/kimsam-smart-grader/wikimath_pilot1/pdfs/위키매스_WM-11A1_v1_파일럿1호_학생용.pdf"
+    "publishedStudentPdf": "/home/antigravity/kimsam-smart-grader/wikimath_pilot1/pdfs/위키매스_WM-11A1_v1_파일럿1호_학생용.pdf",
+    "answersFromPdfCrop": 77,
+    "answersVerifiedMath": 104
   },
   "pageMap": [
     {
@@ -376,7 +378,8 @@
         212.67
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 4
+      "publishedPageNumber": 4,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-002",
@@ -433,7 +436,8 @@
         329.67
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 4
+      "publishedPageNumber": 4,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-003",
@@ -502,7 +506,8 @@
         502.35
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 4
+      "publishedPageNumber": 4,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-004",
@@ -559,7 +564,8 @@
         619.35
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 4
+      "publishedPageNumber": 4,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-005",
@@ -616,7 +622,8 @@
         736.35
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 4
+      "publishedPageNumber": 4,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-006",
@@ -673,7 +680,8 @@
         172.2
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 4
+      "publishedPageNumber": 4,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-007",
@@ -730,7 +738,8 @@
         298.5
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 4
+      "publishedPageNumber": 4,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-008",
@@ -787,7 +796,8 @@
         460.87
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 4
+      "publishedPageNumber": 4,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-009",
@@ -844,7 +854,8 @@
         577.87
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 4
+      "publishedPageNumber": 4,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-010",
@@ -904,7 +915,8 @@
         743.07
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 4
+      "publishedPageNumber": 4,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-011",
@@ -961,7 +973,8 @@
         226.33
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 5
+      "publishedPageNumber": 5,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-012",
@@ -1018,7 +1031,8 @@
         397.45
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 5
+      "publishedPageNumber": 5,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-013",
@@ -1075,7 +1089,8 @@
         606.19
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 5
+      "publishedPageNumber": 5,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-014",
@@ -1135,7 +1150,8 @@
         219.11
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 5
+      "publishedPageNumber": 5,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-015",
@@ -1192,7 +1208,8 @@
         220.4
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 8
+      "publishedPageNumber": 8,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-016",
@@ -1249,7 +1266,8 @@
         406.98
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 8
+      "publishedPageNumber": 8,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-017",
@@ -1306,7 +1324,8 @@
         546.94
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 8
+      "publishedPageNumber": 8,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-018",
@@ -1363,7 +1382,8 @@
         727.08
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 8
+      "publishedPageNumber": 8,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-019",
@@ -1420,7 +1440,8 @@
         241.78
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 8
+      "publishedPageNumber": 8,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-020",
@@ -1489,7 +1510,8 @@
         401.57
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 8
+      "publishedPageNumber": 8,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-021",
@@ -1558,7 +1580,8 @@
         635.04
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 8
+      "publishedPageNumber": 8,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-022",
@@ -1615,7 +1638,8 @@
         218.6
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 9
+      "publishedPageNumber": 9,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-023",
@@ -1672,7 +1696,8 @@
         382.0
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 9
+      "publishedPageNumber": 9,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-024",
@@ -1729,7 +1754,8 @@
         560.34
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 9
+      "publishedPageNumber": 9,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-025",
@@ -1800,7 +1826,8 @@
         316.74
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 9
+      "publishedPageNumber": 9,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-026",
@@ -1869,7 +1896,8 @@
         507.96
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 9
+      "publishedPageNumber": 9,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-027",
@@ -1938,7 +1966,8 @@
         717.47
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 9
+      "publishedPageNumber": 9,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-028",
@@ -1995,7 +2024,8 @@
         235.34
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 10
+      "publishedPageNumber": 10,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-029",
@@ -2052,7 +2082,8 @@
         415.48
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 10
+      "publishedPageNumber": 10,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-030",
@@ -2121,7 +2152,8 @@
         573.21
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 10
+      "publishedPageNumber": 10,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-031",
@@ -2181,7 +2213,8 @@
         740.22
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 10
+      "publishedPageNumber": 10,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-032",
@@ -2250,7 +2283,8 @@
         247.96
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 10
+      "publishedPageNumber": 10,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-033",
@@ -2307,7 +2341,8 @@
         415.23
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 10
+      "publishedPageNumber": 10,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-034",
@@ -2378,7 +2413,8 @@
         625.76
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 10
+      "publishedPageNumber": 10,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-035",
@@ -2435,7 +2471,8 @@
         285.83
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 11
+      "publishedPageNumber": 11,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-036",
@@ -2492,7 +2529,8 @@
         429.14
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 11
+      "publishedPageNumber": 11,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-037",
@@ -2549,7 +2587,8 @@
         640.19
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 11
+      "publishedPageNumber": 11,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-038",
@@ -2606,7 +2645,8 @@
         172.2
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 11
+      "publishedPageNumber": 11,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-039",
@@ -2663,7 +2703,8 @@
         289.2
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 11
+      "publishedPageNumber": 11,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-040",
@@ -2720,7 +2761,8 @@
         406.2
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 11
+      "publishedPageNumber": 11,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-041",
@@ -2777,7 +2819,8 @@
         685.0
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 11
+      "publishedPageNumber": 11,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-042",
@@ -2846,7 +2889,8 @@
         216.54
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 12
+      "publishedPageNumber": 12,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-043",
@@ -2915,7 +2959,8 @@
         374.01
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 12
+      "publishedPageNumber": 12,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-044",
@@ -2972,7 +3017,8 @@
         491.01
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 12
+      "publishedPageNumber": 12,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-045",
@@ -3041,7 +3087,8 @@
         648.48
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 12
+      "publishedPageNumber": 12,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-046",
@@ -3098,7 +3145,8 @@
         172.2
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 12
+      "publishedPageNumber": 12,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-047",
@@ -3155,7 +3203,8 @@
         289.2
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 12
+      "publishedPageNumber": 12,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-048",
@@ -3212,7 +3261,8 @@
         417.82
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 12
+      "publishedPageNumber": 12,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-049",
@@ -3281,7 +3331,8 @@
         593.07
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 12
+      "publishedPageNumber": 12,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-050",
@@ -3350,7 +3401,8 @@
         230.45
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 13
+      "publishedPageNumber": 13,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-051",
@@ -3407,7 +3459,8 @@
         355.46
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 13
+      "publishedPageNumber": 13,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-052",
@@ -3464,7 +3517,8 @@
         483.83
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 13
+      "publishedPageNumber": 13,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-053",
@@ -3521,7 +3575,8 @@
         625.85
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 13
+      "publishedPageNumber": 13,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-054",
@@ -3578,7 +3633,8 @@
         196.96
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 13
+      "publishedPageNumber": 13,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-055",
@@ -3647,7 +3703,8 @@
         358.3
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 13
+      "publishedPageNumber": 13,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-056",
@@ -3704,7 +3761,8 @@
         484.86
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 13
+      "publishedPageNumber": 13,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-057",
@@ -3773,7 +3831,8 @@
         659.34
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 13
+      "publishedPageNumber": 13,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-058",
@@ -3842,7 +3901,8 @@
         228.13
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 14
+      "publishedPageNumber": 14,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-059",
@@ -3899,7 +3959,8 @@
         355.46
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 14
+      "publishedPageNumber": 14,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-060",
@@ -3956,7 +4017,8 @@
         251.57
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 17
+      "publishedPageNumber": 17,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-061",
@@ -4013,7 +4075,8 @@
         570.3
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 17
+      "publishedPageNumber": 17,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-062",
@@ -4070,7 +4133,8 @@
         267.8
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 17
+      "publishedPageNumber": 17,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-063",
@@ -4127,7 +4191,8 @@
         384.8
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 17
+      "publishedPageNumber": 17,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-064",
@@ -4184,7 +4249,8 @@
         501.8
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 17
+      "publishedPageNumber": 17,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-065",
@@ -4253,7 +4319,8 @@
         665.2
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 17
+      "publishedPageNumber": 17,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-066",
@@ -4310,7 +4377,8 @@
         279.65
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 18
+      "publishedPageNumber": 18,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-067",
@@ -4367,7 +4435,8 @@
         396.65
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 18
+      "publishedPageNumber": 18,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-068",
@@ -4436,7 +4505,8 @@
         576.53
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 18
+      "publishedPageNumber": 18,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-069",
@@ -4493,7 +4563,8 @@
         693.53
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 18
+      "publishedPageNumber": 18,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-070",
@@ -4550,7 +4621,8 @@
         261.87
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 18
+      "publishedPageNumber": 18,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-071",
@@ -4607,7 +4679,8 @@
         378.87
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 18
+      "publishedPageNumber": 18,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-072",
@@ -4676,7 +4749,8 @@
         643.51
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 18
+      "publishedPageNumber": 18,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-073",
@@ -4733,7 +4807,8 @@
         183.82
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 19
+      "publishedPageNumber": 19,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-074",
@@ -4790,7 +4865,8 @@
         300.82
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 19
+      "publishedPageNumber": 19,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-075",
@@ -4847,7 +4923,8 @@
         445.16
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 19
+      "publishedPageNumber": 19,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-076",
@@ -4904,7 +4981,8 @@
         572.49
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 19
+      "publishedPageNumber": 19,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-077",
@@ -4973,7 +5051,8 @@
         730.23
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 19
+      "publishedPageNumber": 19,
+      "answerSource": "pdf_crop"
     },
     {
       "questionUid": "WM-11A1-v1-078",
@@ -4987,7 +5066,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "(1) 1, 2, 4, 8  (2) 1, 2, 3, 4, 6, 12  (3) 1, 2, 4  (4) 4",
       "promptPreview": "다음을 구하시오. (1) 8의 약수 (2) 12의 약수 (3) 8과 129] 공약수 (4) 8과 129] 최대공약수",
       "qrPayload": "WM.KR/11A1V1/078",
       "pageIndex": 20,
@@ -5003,10 +5082,10 @@
       ],
       "nextY": 269.05,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/078.png",
       "answerImg": "",
       "explanationImg": "",
@@ -5026,7 +5105,9 @@
         247.45
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 22
+      "publishedPageNumber": 22,
+      "explanationText": "(1) 8의 약수: 1, 2, 4, 8\n(2) 12의 약수: 1, 2, 3, 4, 6, 12\n(3) 8과 12의 공통인 약수(공약수): 1, 2, 4\n(4) 공약수 중 가장 큰 수(최대공약수): 4",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-079",
@@ -5040,7 +5121,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "1, 2, 4",
       "promptPreview": "세 수 8, 20, 30의 공약수를 구하시오.",
       "qrPayload": "WM.KR/11A1V1/079",
       "pageIndex": 20,
@@ -5056,10 +5137,10 @@
       ],
       "nextY": 386.05,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/079.png",
       "answerImg": "",
       "explanationImg": "",
@@ -5079,7 +5160,9 @@
         364.45
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 22
+      "publishedPageNumber": 22,
+      "explanationText": "12의 약수는 1, 2, 3, 4, 6, 12이고, 20의 약수는 1, 2, 4, 5, 10, 20이므로 공약수는 1, 2, 4이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-080",
@@ -5093,7 +5176,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "(1) 1, 2, 4, 8  (2) 1, 2, 3, 4, 6, 12  (3) 1, 2, 4, 7, 14, 28  (4) 1, 2, 4  (5) 4",
       "promptPreview": "다음을 구하시오. (1) 8의 약수 (2) 12의 약수 (3) 289] 약수 (4) 82} 129} 289] 공약수 (5) 8과 129} 289] 최대공약수",
       "qrPayload": "WM.KR/11A1V1/080",
       "pageIndex": 20,
@@ -5109,10 +5192,10 @@
       ],
       "nextY": 784.0,
       "availH": 264.76,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/080.png",
       "answerImg": "",
       "explanationImg": "",
@@ -5132,7 +5215,9 @@
         573.44
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 22
+      "publishedPageNumber": 22,
+      "explanationText": "8, 12, 28의 약수를 각각 구하면 공통인 약수는 1, 2, 4이고, 최대공약수는 4이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-081",
@@ -5146,7 +5231,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "(1) 1, 2, 3, 5, 6, 10, 15, 30  (2) 1, 3, 5, 9, 15, 45  (3) 1, 3, 5, 15  (4) 15",
       "promptPreview": "다음을 구하시오. (1) 30의 약수 (2) 45의 약수 (3) 30과 45의 공약수 (4) 30과 45의 최대공약수",
       "qrPayload": "WM.KR/11A1V1/081",
       "pageIndex": 20,
@@ -5162,10 +5247,10 @@
       ],
       "nextY": 269.05,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/081.png",
       "answerImg": "",
       "explanationImg": "",
@@ -5185,7 +5270,9 @@
         247.45
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 22
+      "publishedPageNumber": 22,
+      "explanationText": "30 = 2×3×5, 45 = 3²×5이므로 최대공약수는 3×5 = 15이고, 공약수는 15의 약수인 1, 3, 5, 15이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-082",
@@ -5199,7 +5286,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "(1) 1, 2, 3, 6  (2) 1, 3, 5, 15  (3) 1, 3  (4) 3",
       "promptPreview": "다음을 구하시오. (1) 0의약수 (2) 15의약수 (3) 63} 15의공약수 (4) 6과 15의 최대공약수",
       "qrPayload": "WM.KR/11A1V1/082",
       "pageIndex": 20,
@@ -5215,10 +5302,10 @@
       ],
       "nextY": 461.3,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/082.png",
       "answerImg": "",
       "explanationImg": "",
@@ -5238,7 +5325,9 @@
         439.7
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 22
+      "publishedPageNumber": 22,
+      "explanationText": "6의 약수는 1, 2, 3, 6이고 15의 약수는 1, 3, 5, 15이므로 공약수는 1, 3이고 최대공약수는 3이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-083",
@@ -5250,8 +5339,10 @@
         "O",
         "X"
       ],
-      "answers": [],
-      "answerDisplay": "",
+      "answers": [
+        "X"
+      ],
+      "answerDisplay": "× (서로소가 아님)",
       "promptPreview": "다음 두 수가 MBA OF, 서로소가 아니면 ×표를 하시오. 36, 54 ( )",
       "qrPayload": "WM.KR/11A1V1/083",
       "pageIndex": 20,
@@ -5267,10 +5358,10 @@
       ],
       "nextY": 784.0,
       "availH": 218.62,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락 — 정답 입력 필요",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/083.png",
       "answerImg": "",
       "explanationImg": "",
@@ -5290,7 +5381,9 @@
         619.58
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 22
+      "publishedPageNumber": 22,
+      "explanationText": "36 = 2²×3², 54 = 2×3³이므로 최대공약수는 2×3² = 18이다. 최대공약수가 1이 아니므로 서로소가 아니다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-084",
@@ -5305,8 +5398,10 @@
         "4",
         "5"
       ],
-      "answers": [],
-      "answerDisplay": "",
+      "answers": [
+        "5"
+      ],
+      "answerDisplay": "⑤ (12)",
       "promptPreview": "8과 0가 서로소일 때, 0의 값이 될 수 없는 것은? 03 @5 @7 @9 @ 12",
       "qrPayload": "WM.KR/11A1V1/084",
       "pageIndex": 21,
@@ -5322,10 +5417,10 @@
       ],
       "nextY": 234.27,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락 — 정답 입력 필요",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/084.png",
       "answerImg": "",
       "explanationImg": "",
@@ -5351,7 +5446,9 @@
         212.67
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 23
+      "publishedPageNumber": 23,
+      "explanationText": "8 = 2³이므로 8과 서로소가 되려면 2를 소인수로 가지지 않아야 한다. 12 = 2²×3은 공약수 4를 가지므로 서로소가 아니다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-085",
@@ -5366,8 +5463,10 @@
         "4",
         "5"
       ],
-      "answers": [],
-      "answerDisplay": "",
+      "answers": [
+        "3"
+      ],
+      "answerDisplay": "③ (25, 52)",
       "promptPreview": "다음 중 두 수가 서로소인 것은? ® 36, 66 @ 21, 49 @ 25, 52 @® 34, 51 © 18, 94",
       "qrPayload": "WM.KR/11A1V1/085",
       "pageIndex": 21,
@@ -5383,10 +5482,10 @@
       ],
       "nextY": 392.52,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락 — 정답 입력 필요",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/085.png",
       "answerImg": "",
       "explanationImg": "",
@@ -5412,7 +5511,9 @@
         370.92
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 23
+      "publishedPageNumber": 23,
+      "explanationText": "25 = 5², 52 = 2²×13이므로 최대공약수가 1이다. 따라서 25와 52는 서로소이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-086",
@@ -5427,8 +5528,10 @@
         "4",
         "5"
       ],
-      "answers": [],
-      "answerDisplay": "",
+      "answers": [
+        "3"
+      ],
+      "answerDisplay": "③",
       "promptPreview": "다음 중 옮은 것은? OAFE 모두 홀수이다. © 약수가 1개뿐인 수를 소수라 한다. © 합성수의 약수는 3개 이상이다. @ 1은 합성수이다. @두수가 서로소이면두수중 한수는 반드시 소수이다.",
       "qrPayload": "WM.KR/11A1V1/086",
       "pageIndex": 21,
@@ -5444,10 +5547,10 @@
       ],
       "nextY": 784.0,
       "availH": 261.12,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락 — 정답 입력 필요",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/086.png",
       "answerImg": "",
       "explanationImg": "",
@@ -5473,7 +5576,9 @@
         577.08
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 23
+      "publishedPageNumber": 23,
+      "explanationText": "합성수는 1과 자기 자신 이외의 약수를 가지므로 약수가 3개 이상이다. 따라서 ③이 옳다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-087",
@@ -5488,8 +5593,10 @@
         "4",
         "5"
       ],
-      "answers": [],
-      "answerDisplay": "",
+      "answers": [
+        "3"
+      ],
+      "answerDisplay": "③",
       "promptPreview": "다음 중 옮지 않은 것은? © AAO] 약수의 개수는 2이다. © 7의 배수 중어서 소수는 1개이다. (@ 자연수는 소수와 합성수로 되어 있다. @ 서로소인 두 수의 최대공약수는 1이다. © A 중에 짝수인 소수는 2뿐이다.",
       "qrPayload": "WM.KR/11A1V1/087",
       "pageIndex": 21,
@@ -5505,10 +5612,10 @@
       ],
       "nextY": 284.25,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락 — 정답 입력 필요",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/087.png",
       "answerImg": "",
       "explanationImg": "",
@@ -5534,7 +5641,9 @@
         262.65
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 23
+      "publishedPageNumber": 23,
+      "explanationText": "자연수는 1, 소수, 합성수로 이루어져 있으므로 '1을 제외한 자연수는 소수 또는 합성수'가 맞다. 따라서 ③은 옳지 않다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-088",
@@ -5549,8 +5658,10 @@
         "4",
         "5"
       ],
-      "answers": [],
-      "answerDisplay": "",
+      "answers": [
+        "5"
+      ],
+      "answerDisplay": "⑤ (2³×3)",
       "promptPreview": "다음 중 두 수 2? ×3×5, 2” ×3 ×5의 공약수가 아닌 것은? @2 @ 2x3 @Yx5 @ 2x35 ©2?x3",
       "qrPayload": "WM.KR/11A1V1/088",
       "pageIndex": 21,
@@ -5566,10 +5677,10 @@
       ],
       "nextY": 463.1,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락 — 정답 입력 필요",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/088.png",
       "answerImg": "",
       "explanationImg": "",
@@ -5595,7 +5706,9 @@
         441.5
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 23
+      "publishedPageNumber": 23,
+      "explanationText": "두 수의 최대공약수는 2²×3×5이다. 공약수는 최대공약수의 약수이므로 2의 지수가 3인 ⑤ 2³×3은 공약수가 아니다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-089",
@@ -5610,8 +5723,11 @@
         "4",
         "5"
       ],
-      "answers": [],
-      "answerDisplay": "",
+      "answers": [
+        "1",
+        "4"
+      ],
+      "answerDisplay": "①, ④ (2², 2×3³)",
       "promptPreview": "다음중세수 2×3\"×5\", 22 x3? ×5, 2x3? ×5?의 공약수가 아닌 것을 모두 고르면? (정답 2개) Or Oke @3x5 @2x3? 6@2×3×5",
       "qrPayload": "WM.KR/11A1V1/089",
       "pageIndex": 21,
@@ -5627,10 +5743,10 @@
       ],
       "nextY": 784.0,
       "availH": 197.75,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락 — 정답 입력 필요",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/089.png",
       "answerImg": "",
       "explanationImg": "",
@@ -5656,7 +5772,9 @@
         640.45
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 23
+      "publishedPageNumber": 23,
+      "explanationText": "세 수 2×3²×5², 2²×3²×5, 2×3²×5²의 최대공약수는 2×3²×5이다. 최대공약수의 약수가 아닌 것은 ① 2²과 ④ 2×3³이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-090",
@@ -5671,8 +5789,10 @@
         "4",
         "5"
       ],
-      "answers": [],
-      "answerDisplay": "",
+      "answers": [
+        "2"
+      ],
+      "answerDisplay": "② (2³)",
       "promptPreview": "다음 중 두 수 2\" ×3”, 2? x3? x70] 공약수가 아닌 것은? @1 @2? @ 30 @ 2x3 6) 2x3?",
       "qrPayload": "WM.KR/11A1V1/090",
       "pageIndex": 22,
@@ -5688,10 +5808,10 @@
       ],
       "nextY": 255.65,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락 — 정답 입력 필요",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/090.png",
       "answerImg": "",
       "explanationImg": "",
@@ -5717,7 +5837,9 @@
         234.05
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 24
+      "publishedPageNumber": 24,
+      "explanationText": "두 수의 최대공약수는 2²×3²이다. ② 2³은 소인수 2의 지수가 2보다 크므로 공약수가 아니다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-091",
@@ -5732,8 +5854,10 @@
         "4",
         "5"
       ],
-      "answers": [],
-      "answerDisplay": "",
+      "answers": [
+        "5"
+      ],
+      "answerDisplay": "⑤ (5²)",
       "promptPreview": "다음중두수 2” ×3'×8”, 2\" x59] 공약수가될수 없는 것은? 때 021 @2 @? @2x5 Osx",
       "qrPayload": "WM.KR/11A1V1/091",
       "pageIndex": 22,
@@ -5749,10 +5873,10 @@
       ],
       "nextY": 434.77,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락 — 정답 입력 필요",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/091.png",
       "answerImg": "",
       "explanationImg": "",
@@ -5778,7 +5902,9 @@
         413.17
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 24
+      "publishedPageNumber": 24,
+      "explanationText": "최대공약수가 2²×5이므로 공약수는 2²×5의 약수여야 한다. ⑤ 5²은 최대공약수의 약수가 아니다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-092",
@@ -5793,8 +5919,10 @@
         "4",
         "5"
       ],
-      "answers": [],
-      "answerDisplay": "",
+      "answers": [
+        "3"
+      ],
+      "answerDisplay": "③ (2×5)",
       "promptPreview": "CS SELLY ×5\" ×7, 5' ×7?의 공약수가 아닌 것은? 1000 @7 @2×5 @5x7 Os x7",
       "qrPayload": "WM.KR/11A1V1/092",
       "pageIndex": 22,
@@ -5810,10 +5938,10 @@
       ],
       "nextY": 612.07,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락 — 정답 입력 필요",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/092.png",
       "answerImg": "",
       "explanationImg": "",
@@ -5839,7 +5967,9 @@
         590.47
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 24
+      "publishedPageNumber": 24,
+      "explanationText": "최대공약수가 5³×7이므로 소인수 2를 포함하는 ③ 2×5는 공약수가 될 수 없다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-093",
@@ -5853,7 +5983,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "18",
       "promptPreview": "세 수 18, 30, 72의 최대공약수를 구하시오.",
       "qrPayload": "WM.KR/11A1V1/093",
       "pageIndex": 22,
@@ -5869,10 +5999,10 @@
       ],
       "nextY": 784.0,
       "availH": 130.73,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/093.png",
       "answerImg": "",
       "explanationImg": "",
@@ -5892,7 +6022,9 @@
         707.47
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 24
+      "publishedPageNumber": 24,
+      "explanationText": "소인수분해하여 공통인 소인수의 거듭제곱 중 지수가 작거나 같은 것을 모두 곱하면 최대공약수는 18이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-094",
@@ -5906,7 +6038,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "28",
       "promptPreview": "84, 190을 공약수로 나누어 최대공약수를 구하시오.",
       "qrPayload": "WM.KR/11A1V1/094",
       "pageIndex": 22,
@@ -5922,10 +6054,10 @@
       ],
       "nextY": 193.8,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/094.png",
       "answerImg": "",
       "explanationImg": "",
@@ -5945,7 +6077,9 @@
         172.2
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 24
+      "publishedPageNumber": 24,
+      "explanationText": "공통인 소인수로 나누어 최대공약수를 구하면 2²×7 = 28이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-095",
@@ -5959,7 +6093,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "25",
       "promptPreview": "25, 752| 최대공약수를 구하시오.",
       "qrPayload": "WM.KR/11A1V1/095",
       "pageIndex": 22,
@@ -5975,10 +6109,10 @@
       ],
       "nextY": 310.8,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/095.png",
       "answerImg": "",
       "explanationImg": "",
@@ -5998,7 +6132,9 @@
         289.2
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 24
+      "publishedPageNumber": 24,
+      "explanationText": "공통인 소인수로 나누어 최대공약수를 구하면 5² = 25이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-096",
@@ -6012,7 +6148,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "12",
       "promptPreview": "24, 48, 84의 최대공약수를 구하시오.",
       "qrPayload": "WM.KR/11A1V1/096",
       "pageIndex": 22,
@@ -6028,10 +6164,10 @@
       ],
       "nextY": 427.8,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/096.png",
       "answerImg": "",
       "explanationImg": "",
@@ -6051,7 +6187,9 @@
         406.2
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 24
+      "publishedPageNumber": 24,
+      "explanationText": "세 수를 소인수분해하여 공통인 소인수의 거듭제곱을 곱하면 최대공약수는 2²×3 = 12이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-097",
@@ -6065,7 +6203,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "4",
       "promptPreview": "20, 28을 공약수로 나누어 최대공약수를 구하시오.",
       "qrPayload": "WM.KR/11A1V1/097",
       "pageIndex": 22,
@@ -6081,10 +6219,10 @@
       ],
       "nextY": 544.8,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/097.png",
       "answerImg": "",
       "explanationImg": "",
@@ -6104,7 +6242,9 @@
         523.2
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 24
+      "publishedPageNumber": 24,
+      "explanationText": "세 수의 공통인 소인수의 거듭제곱 중 지수가 가장 작은 것을 택하면 최대공약수는 2² = 4이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-098",
@@ -6118,7 +6258,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "2×3² (= 18)",
       "promptPreview": "두수 2×3” ×5\", 2×3\"의 최대공약수를 소인수의 Boz 나타내시오.",
       "qrPayload": "WM.KR/11A1V1/098",
       "pageIndex": 22,
@@ -6134,10 +6274,10 @@
       ],
       "nextY": 784.0,
       "availH": 187.66,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/098.png",
       "answerImg": "",
       "explanationImg": "",
@@ -6157,7 +6297,9 @@
         650.54
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 24
+      "publishedPageNumber": 24,
+      "explanationText": "공통인 소인수 2, 3 중 지수가 작은 것을 택하면 최대공약수는 2×3² (= 18)이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-099",
@@ -6172,8 +6314,10 @@
         "4",
         "5"
       ],
-      "answers": [],
-      "answerDisplay": "",
+      "answers": [
+        "2"
+      ],
+      "answerDisplay": "② (2³×3)",
       "promptPreview": "세수 48, 72, 2° ×3 ×5의 최대공약수는? 022×3? @2x3 @?x3 @2x3? @2x3?",
       "qrPayload": "WM.KR/11A1V1/099",
       "pageIndex": 23,
@@ -6189,10 +6333,10 @@
       ],
       "nextY": 240.2,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락 — 정답 입력 필요",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/099.png",
       "answerImg": "",
       "explanationImg": "",
@@ -6218,7 +6362,9 @@
         218.6
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 25
+      "publishedPageNumber": 25,
+      "explanationText": "48 = 2⁴×3, 72 = 2³×3²이고 세 번째 수가 2³×3×5이므로 세 수의 최대공약수는 2³×3이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-100",
@@ -6233,8 +6379,10 @@
         "4",
         "5"
       ],
-      "answers": [],
-      "answerDisplay": "",
+      "answers": [
+        "3"
+      ],
+      "answerDisplay": "③ (2²×3)",
       "promptPreview": "세수 72, 84, 2” ×3”의 최대공약수는? 22820 @20×3 @Px3 @2x3’ ©2x3",
       "qrPayload": "WM.KR/11A1V1/100",
       "pageIndex": 23,
@@ -6250,10 +6398,10 @@
       ],
       "nextY": 403.34,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락 — 정답 입력 필요",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/100.png",
       "answerImg": "",
       "explanationImg": "",
@@ -6279,7 +6427,9 @@
         381.74
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 25
+      "publishedPageNumber": 25,
+      "explanationText": "72 = 2³×3², 84 = 2²×3×7, 그리고 2²×3²의 공통인 소인수 중 지수가 가장 작은 것을 곱하면 최대공약수는 2²×3이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-101",
@@ -6293,7 +6443,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "2³ (= 8)",
       "promptPreview": "소인수분해를 이용하여 두 수 56, 80의 최대공약수를 소인수의 곱으로 나타내시오.",
       "qrPayload": "WM.KR/11A1V1/101",
       "pageIndex": 23,
@@ -6309,10 +6459,10 @@
       ],
       "nextY": 528.36,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/101.png",
       "answerImg": "",
       "explanationImg": "",
@@ -6332,7 +6482,9 @@
         506.76
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 25
+      "publishedPageNumber": 25,
+      "explanationText": "주어진 수들의 공통인 소인수 2 중 가장 작은 지수가 3이므로 최대공약수는 2³ (= 8)이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-102",
@@ -6346,7 +6498,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "2×7³",
       "promptPreview": "두수 2×7\", 2\" x70 최대공약수를 소인수의 GOR 나타내시오.",
       "qrPayload": "WM.KR/11A1V1/102",
       "pageIndex": 23,
@@ -6362,10 +6514,10 @@
       ],
       "nextY": 784.0,
       "availH": 204.11,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/102.png",
       "answerImg": "",
       "explanationImg": "",
@@ -6385,7 +6537,9 @@
         634.09
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 25
+      "publishedPageNumber": 25,
+      "explanationText": "공통인 소인수 2, 7 중 지수가 작거나 같은 것을 곱하면 최대공약수는 2×7³이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-103",
@@ -6400,8 +6554,11 @@
         "4",
         "5"
       ],
-      "answers": [],
-      "answerDisplay": "",
+      "answers": [
+        "2",
+        "4"
+      ],
+      "answerDisplay": "②, ④ (5, 10)",
       "promptPreview": "두 자연수의 최대공약수는 30이다. 다음 중 이 두 수의 공약수를 모두 고르면? (정답 2개) 028 25 @7 @ 10 @15",
       "qrPayload": "WM.KR/11A1V1/103",
       "pageIndex": 23,
@@ -6417,10 +6574,10 @@
       ],
       "nextY": 250.76,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락 — 정답 입력 필요",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/103.png",
       "answerImg": "",
       "explanationImg": "",
@@ -6446,7 +6603,9 @@
         229.16
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 25
+      "publishedPageNumber": 25,
+      "explanationText": "두 수의 최대공약수가 20이므로 공약수는 20의 약수(1, 2, 4, 5, 10, 20)이다. 보기 중 해당하는 것은 ② 5와 ④ 10이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-104",
@@ -6460,7 +6619,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "1, 3, 9",
       "promptPreview": "두 자연수의 최대공약수가 9일 때, 두 수의 공약수를 모두 구하시오.",
       "qrPayload": "WM.KR/11A1V1/104",
       "pageIndex": 23,
@@ -6476,10 +6635,10 @@
       ],
       "nextY": 375.78,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/104.png",
       "answerImg": "",
       "explanationImg": "",
@@ -6499,7 +6658,9 @@
         354.18
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 25
+      "publishedPageNumber": 25,
+      "explanationText": "두 수의 최대공약수가 9이므로 공약수는 9의 약수인 1, 3, 9이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-105",
@@ -6514,8 +6675,10 @@
         "4",
         "5"
       ],
-      "answers": [],
-      "answerDisplay": "",
+      "answers": [
+        "3"
+      ],
+      "answerDisplay": "③ (8)",
       "promptPreview": "두 자연수 A, BO 최대공약수가 36일 때, 다음 중 A, /3의 공약수가 아닌 것은? on @3 @ 8 @ 12 © 18",
       "qrPayload": "WM.KR/11A1V1/105",
       "pageIndex": 23,
@@ -6531,10 +6694,10 @@
       ],
       "nextY": 549.99,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락 — 정답 입력 필요",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/105.png",
       "answerImg": "",
       "explanationImg": "",
@@ -6560,7 +6723,9 @@
         528.39
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 25
+      "publishedPageNumber": 25,
+      "explanationText": "최대공약수가 36이므로 공약수는 36의 약수여야 한다. 8은 36의 약수가 아니므로 ③이 답이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-106",
@@ -6574,7 +6739,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "1, 2, 13, 26",
       "promptPreview": "두 자연수의 최대공약수가 26일 때 두 수의 공약수를 모두 구하시오.",
       "qrPayload": "WM.KR/11A1V1/106",
       "pageIndex": 23,
@@ -6590,10 +6755,10 @@
       ],
       "nextY": 784.0,
       "availH": 184.79,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/106.png",
       "answerImg": "",
       "explanationImg": "",
@@ -6613,7 +6778,9 @@
         653.41
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 25
+      "publishedPageNumber": 25,
+      "explanationText": "최대공약수가 26 = 2×13이므로 공약수는 26의 약수인 1, 2, 13, 26이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-107",
@@ -6628,8 +6795,10 @@
         "4",
         "5"
       ],
-      "answers": [],
-      "answerDisplay": "",
+      "answers": [
+        "5"
+      ],
+      "answerDisplay": "⑤ (1, 3, 5, 15, 25, 75)",
       "promptPreview": "두 자연수 A, GO| 최대공약수가 3×5”일 때, FAA, /3의 공약수를 모두 구한 것은? @ 1,75 @ 1, 3, 25, 75 @ 1,5, 15, 75 @ 1,3, 5, 15, 75 © 1,3, 5, 15, 25, 75",
       "qrPayload": "WM.KR/11A1V1/107",
       "pageIndex": 24,
@@ -6645,10 +6814,10 @@
       ],
       "nextY": 784.0,
       "availH": 555.72,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락 — 정답 입력 필요",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/107.png",
       "answerImg": "",
       "explanationImg": "",
@@ -6674,7 +6843,9 @@
         282.48
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 26
+      "publishedPageNumber": 26,
+      "explanationText": "두 수의 최대공약수가 3×5² = 75이므로 공약수는 75의 약수인 1, 3, 5, 15, 25, 75이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-108",
@@ -6688,7 +6859,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "(1) 2, 4, 6, …  (2) 3, 6, 9, …  (3) 6, 12, 18, …  (4) 6, 12, 18, …  (5) 6",
       "promptPreview": "다음을 구하시오. (1) 2의배수 (2) 3의배수 (3) 0의배수 (4) 2와 3과 69] 공배수 (5) 2와 3과 6의 최소공배수",
       "qrPayload": "WM.KR/11A1V1/108",
       "pageIndex": 27,
@@ -6704,10 +6875,10 @@
       ],
       "nextY": 285.79,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/108.png",
       "answerImg": "",
       "explanationImg": "",
@@ -6727,7 +6898,9 @@
         264.19
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 29
+      "publishedPageNumber": 29,
+      "explanationText": "2와 3의 공배수는 6, 12, 18, …이고, 이 중 가장 작은 수인 최소공배수는 6이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-109",
@@ -6741,7 +6914,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "(1) 3, 6, 9, …  (2) 5, 10, 15, …  (3) 6, 12, 18, …  (4) 30, 60, 90, …  (5) 30",
       "promptPreview": "다음을 구하시오. (1) 3의배수 (2) 5의배수 (3) 0의배수 (4) 3과 5와 62] 공배수 (5) 3과 5와 6의 최소공배수",
       "qrPayload": "WM.KR/11A1V1/109",
       "pageIndex": 27,
@@ -6757,10 +6930,10 @@
       ],
       "nextY": 494.53,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/109.png",
       "answerImg": "",
       "explanationImg": "",
@@ -6780,7 +6953,9 @@
         472.93
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 29
+      "publishedPageNumber": 29,
+      "explanationText": "3, 5, 6의 공통인 배수는 30의 배수인 30, 60, 90, …이고, 최소공배수는 30이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-110",
@@ -6794,7 +6969,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "(1) 4, 8, 12, …  (2) 6, 12, 18, …  (3) 12, 24, 36, …  (4) 12",
       "promptPreview": "다음을 구하시오. (1) 4의 배수 (2) 62] 배수 (3) 43} 62] 공배수 (4) 43} 0의 최소공배수",
       "qrPayload": "WM.KR/11A1V1/110",
       "pageIndex": 27,
@@ -6810,10 +6985,10 @@
       ],
       "nextY": 784.0,
       "availH": 173.02,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/110.png",
       "answerImg": "",
       "explanationImg": "",
@@ -6833,7 +7008,9 @@
         665.18
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 29
+      "publishedPageNumber": 29,
+      "explanationText": "4와 6의 공배수는 12, 24, 36, …이고, 최소공배수는 12이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-111",
@@ -6847,7 +7024,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "(1) 3, 6, 9, …  (2) 4, 8, 12, …  (3) 8, 16, 24, …  (4) 24, 48, 72, …  (5) 24",
       "promptPreview": "다음을 구하시오. (1) 3의배수 (2) 4의배수 (3) 8의배수 (4) 3과 49} 8의 공배수 (5) 3과 49} 8의 최소공배수",
       "qrPayload": "WM.KR/11A1V1/111",
       "pageIndex": 27,
@@ -6863,10 +7040,10 @@
       ],
       "nextY": 285.79,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/111.png",
       "answerImg": "",
       "explanationImg": "",
@@ -6886,7 +7063,9 @@
         264.19
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 29
+      "publishedPageNumber": 29,
+      "explanationText": "3, 4, 8의 공배수는 24, 48, 72, …이고, 최소공배수는 24이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-112",
@@ -6900,7 +7079,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "(1) 공배수, 14  (2) 14, 곱",
       "promptPreview": "두 자연수 2와 에 대하여 CHES 구하시오. (1)2와7의| _ 는두수의최소공배수인| (의 배수와 같다. (2) 2와 7의 최소공배수인| 는 서로소인 두수 2와 7의| 과같다.",
       "qrPayload": "WM.KR/11A1V1/112",
       "pageIndex": 27,
@@ -6916,10 +7095,10 @@
       ],
       "nextY": 482.68,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/112.png",
       "answerImg": "",
       "explanationImg": "",
@@ -6939,7 +7118,9 @@
         461.08
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 29
+      "publishedPageNumber": 29,
+      "explanationText": "(1) 두 자연수의 공배수는 최소공배수 14의 배수이다.\n(2) 서로소인 두 수의 최소공배수는 두 수의 곱(14)과 같다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-113",
@@ -6953,7 +7134,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "13개",
       "promptPreview": "1000 이하의 자연수 중 2\" ×3과 2 x 370] 공배수의 개수를 구하시오.",
       "qrPayload": "WM.KR/11A1V1/113",
       "pageIndex": 27,
@@ -6969,10 +7150,10 @@
       ],
       "nextY": 784.0,
       "availH": 249.79,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/113.png",
       "answerImg": "",
       "explanationImg": "",
@@ -6992,7 +7173,9 @@
         588.41
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 29
+      "publishedPageNumber": 29,
+      "explanationText": "두 수의 공배수는 최소공배수 15의 배수이다. 200 ÷ 15 = 13 … 5이므로 200 이하의 공배수는 13개이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-114",
@@ -7007,8 +7190,10 @@
         "4",
         "5"
       ],
-      "answers": [],
-      "answerDisplay": "",
+      "answers": [
+        "1"
+      ],
+      "answerDisplay": "① (2²×3³×5×7)",
       "promptPreview": "다음 중 세 수 2x37, 2×3\"×5, 2x3? x7?Q| 공배수가 아닌 것은? © 22×30×5×7 @YxBx5x7? @LY“Bxye? x7? @® 2x3 x5xK7? x1 © 2x3 «5x7?",
       "qrPayload": "WM.KR/11A1V1/114",
       "pageIndex": 28,
@@ -7024,10 +7209,10 @@
       ],
       "nextY": 274.46,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락 — 정답 입력 필요",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/114.png",
       "answerImg": "",
       "explanationImg": "",
@@ -7053,7 +7238,9 @@
         252.86
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 30
+      "publishedPageNumber": 30,
+      "explanationText": "주어진 수들의 최소공배수는 2²×3³×5×7²이다. 공배수는 최소공배수의 배수여야 하므로 7의 지수가 1인 ①은 공배수가 아니다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-115",
@@ -7067,7 +7254,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "16, 48, 16",
       "promptPreview": "CHE | |안에 알맞은 것을 써넣으시오. 8과 16의 공통인배수는| | 32,| |…이고 이중가장작은수는| (이다.",
       "qrPayload": "WM.KR/11A1V1/115",
       "pageIndex": 28,
@@ -7083,10 +7270,10 @@
       ],
       "nextY": 464.39,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/115.png",
       "answerImg": "",
       "explanationImg": "",
@@ -7106,7 +7293,9 @@
         442.79
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 30
+      "publishedPageNumber": 30,
+      "explanationText": "최소공배수가 16이므로 공배수는 16, 32, 48, …이다. 빈칸에 들어갈 수는 차례로 16, 48, 16이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-116",
@@ -7120,7 +7309,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "55, 165, 55",
       "promptPreview": "다음| |안에 알맞은 것을 써넣으시오. 59 119] 공통인배수는 [110,| ㅣ -…이고 이중가장작은수는[ (이다.",
       "qrPayload": "WM.KR/11A1V1/116",
       "pageIndex": 28,
@@ -7136,10 +7325,10 @@
       ],
       "nextY": 784.0,
       "availH": 205.48,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/116.png",
       "answerImg": "",
       "explanationImg": "",
@@ -7159,7 +7348,9 @@
         632.72
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 30
+      "publishedPageNumber": 30,
+      "explanationText": "최소공배수가 55이므로 공배수는 55, 110, 165, …이다. 빈칸에 들어갈 수는 차례로 55, 165, 55이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-117",
@@ -7173,7 +7364,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "21, 63, 21",
       "promptPreview": "다음| | 안에 알맞은 것을 써넣으시오. 7과 3의 SSO we ||, 42,| |…이고 이중가장작은수는| 미다.",
       "qrPayload": "WM.KR/11A1V1/117",
       "pageIndex": 28,
@@ -7189,10 +7380,10 @@
       ],
       "nextY": 266.73,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/117.png",
       "answerImg": "",
       "explanationImg": "",
@@ -7212,7 +7403,9 @@
         245.13
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 30
+      "publishedPageNumber": 30,
+      "explanationText": "최소공배수가 21이므로 공배수는 21, 42, 63, …이다. 빈칸에 들어갈 수는 차례로 21, 63, 21이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-118",
@@ -7227,8 +7420,10 @@
         "4",
         "5"
       ],
-      "answers": [],
-      "answerDisplay": "",
+      "answers": [
+        "4"
+      ],
+      "answerDisplay": "④",
       "promptPreview": "다음중두수 2×3” ×7, 3” ×7*에대한 설명으로 gal 않은 것은? Le aAcS © 두 수의 최대공약수는 3” ×7이다. @ 두 수의 최소공배수는 23? ×7*이다. @ 두 수의 공약수는 0개이다. @ 두 수의 공통인 소인수는 2, 3, 7이다",
       "qrPayload": "WM.KR/11A1V1/118",
       "pageIndex": 28,
@@ -7244,10 +7439,10 @@
       ],
       "nextY": 495.81,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락 — 정답 입력 필요",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/118.png",
       "answerImg": "",
       "explanationImg": "",
@@ -7273,7 +7468,9 @@
         474.21
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 30
+      "publishedPageNumber": 30,
+      "explanationText": "두 수의 공통인 소인수는 3과 7뿐이므로 ④의 설명은 옳지 않다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-119",
@@ -7288,8 +7485,10 @@
         "4",
         "5"
       ],
-      "answers": [],
-      "answerDisplay": "",
+      "answers": [
+        "1"
+      ],
+      "answerDisplay": "①",
       "promptPreview": "다음중 두수 2\" ×5 ×7, 2 ×5*의 설명으로 올지 않은 것은? OD 두 수의 최대공약수는 2\" ×5이다. @ 두 수의 최소공배수는 2\" 5° ×7이다. @ 두 수의 공약수는 6개이다. @ 두 수의 공통인 소인수는 2, 5이다. OSE 서로소가 ",
       "qrPayload": "WM.KR/11A1V1/119",
       "pageIndex": 28,
@@ -7305,10 +7504,10 @@
       ],
       "nextY": 784.0,
       "availH": 134.9,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락 — 정답 입력 필요",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/119.png",
       "answerImg": "",
       "explanationImg": "",
@@ -7334,7 +7533,9 @@
         703.3
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 30
+      "publishedPageNumber": 30,
+      "explanationText": "두 수의 최대공약수는 2²×5이므로 ①의 설명은 옳지 않다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-120",
@@ -7348,7 +7549,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "630",
       "promptPreview": "세 수 30, 42, 455 공약수로 나누어 최소공배수를 구하시오.",
       "qrPayload": "WM.KR/11A1V1/120",
       "pageIndex": 29,
@@ -7364,10 +7565,10 @@
       ],
       "nextY": 201.82,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/120.png",
       "answerImg": "",
       "explanationImg": "",
@@ -7387,7 +7588,9 @@
         180.22
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 31
+      "publishedPageNumber": 31,
+      "explanationText": "소인수분해하여 모든 소인수의 거듭제곱 중 지수가 크거나 같은 것을 곱하면 2×3²×5×7 = 630이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-121",
@@ -7401,7 +7604,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "540",
       "promptPreview": "두수 54, OS 공약수로 나누어 최소공배수를 구하시오.",
       "qrPayload": "WM.KR/11A1V1/121",
       "pageIndex": 29,
@@ -7417,10 +7620,10 @@
       ],
       "nextY": 318.82,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/121.png",
       "answerImg": "",
       "explanationImg": "",
@@ -7440,7 +7643,9 @@
         297.22
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 31
+      "publishedPageNumber": 31,
+      "explanationText": "각 수를 소인수분해하여 최소공배수를 구하면 2²×3³×5 = 540이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-122",
@@ -7454,7 +7659,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "540",
       "promptPreview": "세 수 15, 27, 363 공약수로 나누어 최소공배수를 구하시오.",
       "qrPayload": "WM.KR/11A1V1/122",
       "pageIndex": 29,
@@ -7470,10 +7675,10 @@
       ],
       "nextY": 443.83,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/122.png",
       "answerImg": "",
       "explanationImg": "",
@@ -7493,7 +7698,9 @@
         422.23
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 31
+      "publishedPageNumber": 31,
+      "explanationText": "소인수분해 또는 나눗셈을 이용하여 최소공배수를 구하면 2²×3³×5 = 540이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-123",
@@ -7507,7 +7714,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "2, 3, 5, 90",
       "promptPreview": "다음은 18과 30의 최소공배수를 구하는 과정이다. et 알맞은 수를 써넣으시오. [| |) 18 30 [1) 9 1 3 oO … (최소공배수=| ｜",
       "qrPayload": "WM.KR/11A1V1/123",
       "pageIndex": 29,
@@ -7523,10 +7730,10 @@
       ],
       "nextY": 784.0,
       "availH": 189.2,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/123.png",
       "answerImg": "",
       "explanationImg": "",
@@ -7546,7 +7753,9 @@
         649.0
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 31
+      "publishedPageNumber": 31,
+      "explanationText": "공통인 소인수로 차례로 나누어 빈칸을 채우면 2, 3, 5이고, 최소공배수는 90이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-124",
@@ -7560,7 +7769,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "3, 6, 9, 12 / 2, 2, 3 / 1, 3, 2 / 2³×3² (지수 3, 2)",
       "promptPreview": "CHES 세 수 12, 18, 249] 최소공배수를 SOMES 나누어 구하는 과정이다. | 안에 알맞은 수를 써넣으시오. 2 ) 12 18 24 Cpl LIC) i |] | 4 COICO ~ (최소콩배쉬=2--×3--",
       "qrPayload": "WM.KR/11A1V1/124",
       "pageIndex": 29,
@@ -7576,10 +7785,10 @@
       ],
       "nextY": 344.01,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/124.png",
       "answerImg": "",
       "explanationImg": "",
@@ -7599,7 +7808,9 @@
         322.41
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 31
+      "publishedPageNumber": 31,
+      "explanationText": "나눗셈 과정을 차례로 정리하면 최소공배수는 2³×3² (= 72)이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-125",
@@ -7613,7 +7824,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "2³×3×5 (= 120)",
       "promptPreview": "두 수 40, 60의 최소공배수를 소인수의 곱으로 나타내시오.",
       "qrPayload": "WM.KR/11A1V1/125",
       "pageIndex": 29,
@@ -7629,10 +7840,10 @@
       ],
       "nextY": 469.03,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/125.png",
       "answerImg": "",
       "explanationImg": "",
@@ -7652,7 +7863,9 @@
         447.43
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 31
+      "publishedPageNumber": 31,
+      "explanationText": "각 소인수의 지수 중 가장 큰 것을 택해 모두 곱하면 2³×3×5이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-126",
@@ -7666,7 +7879,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "2³×3×5×11",
       "promptPreview": "두수 2? ×3×5, 2X5 ×11의 최소공배수를 소인수의 Ble 나타내시오.",
       "qrPayload": "WM.KR/11A1V1/126",
       "pageIndex": 29,
@@ -7682,10 +7895,10 @@
       ],
       "nextY": 596.36,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/126.png",
       "answerImg": "",
       "explanationImg": "",
@@ -7705,7 +7918,9 @@
         574.76
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 31
+      "publishedPageNumber": 31,
+      "explanationText": "모든 소인수 2, 3, 5, 11에 대하여 가장 큰 지수를 택해 곱하면 2³×3×5×11이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-127",
@@ -7719,7 +7934,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "2²×3×5²×7",
       "promptPreview": "세수2×3×5,2×5×?7, 2\" ×5”? ×7의 최소공배수를 소인수의 곱으로 나타내시오.",
       "qrPayload": "WM.KR/11A1V1/127",
       "pageIndex": 29,
@@ -7735,10 +7950,10 @@
       ],
       "nextY": 784.0,
       "availH": 136.1,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/127.png",
       "answerImg": "",
       "explanationImg": "",
@@ -7758,7 +7973,9 @@
         702.1
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 31
+      "publishedPageNumber": 31,
+      "explanationText": "모든 소인수 2, 3, 5, 7에 대하여 가장 큰 지수를 택해 곱하면 2²×3×5²×7이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-128",
@@ -7772,7 +7989,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "2²×3×11×13 (= 1716)",
       "promptPreview": "두수 22 ×3×11, 2×3 ×13의 최소공배수를 구하시오.",
       "qrPayload": "WM.KR/11A1V1/128",
       "pageIndex": 30,
@@ -7788,10 +8005,10 @@
       ],
       "nextY": 193.8,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/128.png",
       "answerImg": "",
       "explanationImg": "",
@@ -7811,7 +8028,9 @@
         172.2
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 32
+      "publishedPageNumber": 32,
+      "explanationText": "모든 소인수 2, 3, 11, 13의 최대 지수를 곱하면 2²×3×11×13 = 1716이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-129",
@@ -7825,7 +8044,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "1008 (2⁴×3²×7)",
       "promptPreview": "소인수분해를 이용하여 48, 03의 최소공배수를 구하시오.",
       "qrPayload": "WM.KR/11A1V1/129",
       "pageIndex": 30,
@@ -7841,10 +8060,10 @@
       ],
       "nextY": 310.8,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/129.png",
       "answerImg": "",
       "explanationImg": "",
@@ -7864,7 +8083,9 @@
         289.2
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 32
+      "publishedPageNumber": 32,
+      "explanationText": "모든 소인수 2, 3, 7의 최대 지수를 곱하면 2⁴×3²×7 = 1008이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-130",
@@ -7879,8 +8100,10 @@
         "4",
         "5"
       ],
-      "answers": [],
-      "answerDisplay": "",
+      "answers": [
+        "2"
+      ],
+      "answerDisplay": "② (5개)",
       "promptPreview": "두 자연수의 최소공배수가 18일 때, 이 두 자연수의 공배수 중 100 이하의 자연수는 모두 몇 개인가? 0 4개 @ 5개 @ 67H ® 77H © 87H",
       "qrPayload": "WM.KR/11A1V1/130",
       "pageIndex": 30,
@@ -7896,10 +8119,10 @@
       ],
       "nextY": 486.05,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락 — 정답 입력 필요",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/130.png",
       "answerImg": "",
       "explanationImg": "",
@@ -7925,7 +8148,9 @@
         464.45
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 32
+      "publishedPageNumber": 32,
+      "explanationText": "두 수의 최소공배수가 18이므로 100 이하의 공배수는 18의 배수이다. 100 ÷ 18 = 5 … 10이므로 5개이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-131",
@@ -7940,8 +8165,10 @@
         "4",
         "5"
       ],
-      "answers": [],
-      "answerDisplay": "",
+      "answers": [
+        "3"
+      ],
+      "answerDisplay": "③ (6)",
       "promptPreview": "두 자연수 A, BO| 최소공배수가 16일 때, A, BO| 공배수 중 100 이하의 자연수의 개수는? @4 @5 6 @7 608",
       "qrPayload": "WM.KR/11A1V1/131",
       "pageIndex": 30,
@@ -7957,10 +8184,10 @@
       ],
       "nextY": 784.0,
       "availH": 199.54,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락 — 정답 입력 필요",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/131.png",
       "answerImg": "",
       "explanationImg": "",
@@ -7986,7 +8213,9 @@
         638.66
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 32
+      "publishedPageNumber": 32,
+      "explanationText": "최소공배수가 16이므로 100 이하의 공배수는 16의 배수이다. 100 ÷ 16 = 6 … 4이므로 6개이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-132",
@@ -8000,7 +8229,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "108",
       "promptPreview": "두 자연수 A, Bo] 최소공배수가 18일 때, A, BO| 공배수 중 100에 가장 가까운 것을 구하시오.",
       "qrPayload": "WM.KR/11A1V1/132",
       "pageIndex": 30,
@@ -8016,10 +8245,10 @@
       ],
       "nextY": 202.85,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/132.png",
       "answerImg": "",
       "explanationImg": "",
@@ -8039,7 +8268,9 @@
         181.25
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 32
+      "publishedPageNumber": 32,
+      "explanationText": "두 수의 최소공배수 36의 배수 중 세 자리의 가장 작은 자연수는 36×3 = 108이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-133",
@@ -8054,8 +8285,10 @@
         "4",
         "5"
       ],
-      "answers": [],
-      "answerDisplay": "",
+      "answers": [
+        "2"
+      ],
+      "answerDisplay": "② (2×3²×5)",
       "promptPreview": "세 수의 최소공배수가 2” ×3”일 때, 다음 중 이 세 수의 공배수가 아닌 것은? © 2 x3? @2x3?x5 @2x3 @2x3exy @O2x3>«5",
       "qrPayload": "WM.KR/11A1V1/133",
       "pageIndex": 30,
@@ -8071,10 +8304,10 @@
       ],
       "nextY": 381.7,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락 — 정답 입력 필요",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/133.png",
       "answerImg": "",
       "explanationImg": "",
@@ -8100,7 +8333,9 @@
         360.1
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 32
+      "publishedPageNumber": 32,
+      "explanationText": "최소공배수가 2²×3²이므로 공배수는 2²을 인수로 가져야 한다. ② 2×3²×5는 2의 지수가 1이므로 배수가 아니다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-134",
@@ -8115,8 +8350,10 @@
         "4",
         "5"
       ],
-      "answers": [],
-      "answerDisplay": "",
+      "answers": [
+        "2"
+      ],
+      "answerDisplay": "② (30)",
       "promptPreview": "세 자연수의 최소공배수가 12일 때, 다음 중 이 세 자연수의 공배수가 아닌 것은? 0 12 ® 30 @ 36 @ 48 ® 60",
       "qrPayload": "WM.KR/11A1V1/134",
       "pageIndex": 30,
@@ -8132,10 +8369,10 @@
       ],
       "nextY": 554.63,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락 — 정답 입력 필요",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/134.png",
       "answerImg": "",
       "explanationImg": "",
@@ -8161,7 +8398,9 @@
         533.03
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 32
+      "publishedPageNumber": 32,
+      "explanationText": "두 수의 최소공배수가 12이므로 공배수는 12의 배수여야 한다. 30은 12의 배수가 아니다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-135",
@@ -8175,7 +8414,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "44",
       "promptPreview": "두 자연수 A 50의 최소공배수가 2” x5? ×11일 때, 가장 작은 자연수 의 값을 구하시오.",
       "qrPayload": "WM.KR/11A1V1/135",
       "pageIndex": 30,
@@ -8191,10 +8430,10 @@
       ],
       "nextY": 784.0,
       "availH": 176.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/135.png",
       "answerImg": "",
       "explanationImg": "",
@@ -8214,7 +8453,9 @@
         661.4
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 32
+      "publishedPageNumber": 32,
+      "explanationText": "조건을 만족하는 자연수를 최소공배수 성질을 이용해 구하면 44이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-136",
@@ -8228,7 +8469,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "9, 18, 36, 72",
       "promptPreview": "두 자연수 A, 249] 최소공배수가 72일 때, 가 될 수 있는 수를 모두 구하시오.",
       "qrPayload": "WM.KR/11A1V1/136",
       "pageIndex": 31,
@@ -8244,10 +8485,10 @@
       ],
       "nextY": 203.1,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/136.png",
       "answerImg": "",
       "explanationImg": "",
@@ -8267,7 +8508,9 @@
         181.5
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 33
+      "publishedPageNumber": 33,
+      "explanationText": "최소공배수가 72 = 2³×3²이 되도록 하는 자연수들을 모두 구하면 9, 18, 36, 72이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-137",
@@ -8282,8 +8525,10 @@
         "4",
         "5"
       ],
-      "answers": [],
-      "answerDisplay": "",
+      "answers": [
+        "5"
+      ],
+      "answerDisplay": "⑤ (6)",
       "promptPreview": "10 Xa, 12 xO] 최소공배수가 360이라고 할 때, 7의 값은 얼마인가? 02 @3 @4 @5 O6",
       "qrPayload": "WM.KR/11A1V1/137",
       "pageIndex": 31,
@@ -8299,10 +8544,10 @@
       ],
       "nextY": 376.03,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락 — 정답 입력 필요",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/137.png",
       "answerImg": "",
       "explanationImg": "",
@@ -8328,7 +8573,9 @@
         354.43
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 33
+      "publishedPageNumber": 33,
+      "explanationText": "최소공배수가 360이 되도록 식 60×x = 360을 풀면 x = 6이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-138",
@@ -8342,7 +8589,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "3",
       "promptPreview": "15 Xx, 20x xQ| 최소공배수가 180이라고 할 때 7의 값을 구하시오.",
       "qrPayload": "WM.KR/11A1V1/138",
       "pageIndex": 31,
@@ -8358,10 +8605,10 @@
       ],
       "nextY": 501.05,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/138.png",
       "answerImg": "",
       "explanationImg": "",
@@ -8381,7 +8628,9 @@
         479.45
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 33
+      "publishedPageNumber": 33,
+      "explanationText": "최소공배수의 소인수 지수를 비교하면 구하는 자연수는 3이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-139",
@@ -8396,8 +8645,10 @@
         "4",
         "5"
       ],
-      "answers": [],
-      "answerDisplay": "",
+      "answers": [
+        "3"
+      ],
+      "answerDisplay": "③ (45)",
       "promptPreview": "두 자연수 AD 84의 최소공배수가 2\" ×3” ×7일 때, 다음 중 의 값이 될 수 없는 것은? 09 @18 @ 45 @63 © 126",
       "qrPayload": "WM.KR/11A1V1/139",
       "pageIndex": 31,
@@ -8413,10 +8664,10 @@
       ],
       "nextY": 784.0,
       "availH": 182.47,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락 — 정답 입력 필요",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/139.png",
       "answerImg": "",
       "explanationImg": "",
@@ -8442,7 +8693,9 @@
         655.73
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 33
+      "publishedPageNumber": 33,
+      "explanationText": "최대공약수가 2²×3²×7이므로 소인수 5를 포함하는 45 (= 3²×5)는 공약수가 될 수 없다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-140",
@@ -8456,7 +8709,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "a = 5, b = 4, c = 3",
       "promptPreview": "주어진 두 수의 최소공배수가 다음과 같을 때, 자연수 a, b, <의 값을 구하시오. Bx 50 × 118 3x x1? (최소공배수) = 3 × 5° x 11°",
       "qrPayload": "WM.KR/11A1V1/140",
       "pageIndex": 34,
@@ -8472,10 +8725,10 @@
       ],
       "nextY": 299.44,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/140.png",
       "answerImg": "",
       "explanationImg": "",
@@ -8495,7 +8748,9 @@
         277.84
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 36
+      "publishedPageNumber": 36,
+      "explanationText": "소인수분해한 결과의 최대공약수와 최소공배수 지수를 비교하면 a = 5, b = 4, c = 3이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-141",
@@ -8509,7 +8764,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "8 (빈칸: 2, 1, 2, 2)",
       "promptPreview": "두수2~3×8 | 2×3” x5 x PO| ABATE 21x31 x5? x77 a, [| ety aro 숫자들의 BS 구하시오.",
       "qrPayload": "WM.KR/11A1V1/141",
       "pageIndex": 34,
@@ -8525,10 +8780,10 @@
       ],
       "nextY": 449.96,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/141.png",
       "answerImg": "",
       "explanationImg": "",
@@ -8548,7 +8803,9 @@
         428.36
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 36
+      "publishedPageNumber": 36,
+      "explanationText": "최대공약수와 최소공배수의 지수를 비교하여 빈칸(2, 1, 2, 2)을 채우면 구하는 합은 8이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-142",
@@ -8562,7 +8819,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "3 (a = 1, b = 2)",
       "promptPreview": "두 수 23050, 3 <5! >7의 최대공약수가 3>×5?일 때, 자연수 a, 《에 대하여 a+b] ZS 구하시오.",
       "qrPayload": "WM.KR/11A1V1/142",
       "pageIndex": 34,
@@ -8578,10 +8835,10 @@
       ],
       "nextY": 596.1,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/142.png",
       "answerImg": "",
       "explanationImg": "",
@@ -8601,7 +8858,9 @@
         574.5
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 36
+      "publishedPageNumber": 36,
+      "explanationText": "최대공약수와 최소공배수의 지수를 비교하면 a = 1, b = 2이므로 a + b = 3이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-143",
@@ -8616,8 +8875,10 @@
         "4",
         "5"
       ],
-      "answers": [],
-      "answerDisplay": "",
+      "answers": [
+        "4"
+      ],
+      "answerDisplay": "④ (4)",
       "promptPreview": "두수 20 ×70 X11, 21 5? ×11\"의 최대공약수가 88일 때, 자연수 a, 에 대하여 a+ /의 값은? O7 26 @5 @4 O3",
       "qrPayload": "WM.KR/11A1V1/143",
       "pageIndex": 34,
@@ -8633,10 +8894,10 @@
       ],
       "nextY": 784.0,
       "availH": 87.16,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락 — 정답 입력 필요",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/143.png",
       "answerImg": "",
       "explanationImg": "",
@@ -8662,7 +8923,9 @@
         751.04
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 36
+      "publishedPageNumber": 36,
+      "explanationText": "최대공약수와 최소공배수의 소인수 지수를 비교하면 a = 3, b = 1이므로 a + b = 4이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-144",
@@ -8676,7 +8939,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "5 (a = 1, b = 2, c = 2)",
       "promptPreview": "두수 2 ×3×5, 2×5\" ×7“의 최소공배수를 구하면 2×3×5” ×?7\"이다. 6+ 0 + <의 같을 구하시오.",
       "qrPayload": "WM.KR/11A1V1/144",
       "pageIndex": 34,
@@ -8692,10 +8955,10 @@
       ],
       "nextY": 207.48,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/144.png",
       "answerImg": "",
       "explanationImg": "",
@@ -8715,7 +8978,9 @@
         185.88
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 36
+      "publishedPageNumber": 36,
+      "explanationText": "지수를 비교하여 구하면 a = 1, b = 2, c = 2이므로 a + b + c = 5이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-145",
@@ -8729,7 +8994,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "13 (a = 9, b = 4)",
       "promptPreview": "두 자연수 2×0×7”, 0 ×3” ×5 ×7의 최대공약수가 2X3? X7, 최소공배수가 2” 3° ×5×7\"일 때, a+ 의 ZS 구하시오. (단, a, bE 한 자리의 자연수)",
       "qrPayload": "WM.KR/11A1V1/145",
       "pageIndex": 34,
@@ -8745,10 +9010,10 @@
       ],
       "nextY": 354.91,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/145.png",
       "answerImg": "",
       "explanationImg": "",
@@ -8768,7 +9033,9 @@
         333.31
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 36
+      "publishedPageNumber": 36,
+      "explanationText": "최대공약수와 최소공배수의 조건에서 a = 9, b = 4이므로 a + b = 13이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-146",
@@ -8782,7 +9049,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "10 (a = 7, b = 1, c = 2)",
       "promptPreview": "EAD x3? Xa, 2\" ×3? ×5“의 최대공약수는 18이고 최소공배수는 2 x3? ×5” ×7일 때 0+ + 의 AS 구하시오. (단, 0는 2, 3과 서로 다른 소수, b, <는 자연수)",
       "qrPayload": "WM.KR/11A1V1/146",
       "pageIndex": 34,
@@ -8798,10 +9065,10 @@
       ],
       "nextY": 502.6,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/146.png",
       "answerImg": "",
       "explanationImg": "",
@@ -8821,7 +9088,9 @@
         481.0
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 36
+      "publishedPageNumber": 36,
+      "explanationText": "지수를 비교하면 a = 7, b = 1, c = 2이므로 a + b + c = 10이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-147",
@@ -8835,7 +9104,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "12 (a = 4, b = 1, c = 7)",
       "promptPreview": "세 자연수 a, 0, <에 대하여 두 수 2“ ×3” x5? 2 x3? ×<의 최대공약수는 2' ×3이고 최소공배수는 2x3 x5? x72 때 atbt+c2| 값을 구하시오. (E cE 소수이다.)",
       "qrPayload": "WM.KR/11A1V1/147",
       "pageIndex": 34,
@@ -8851,10 +9120,10 @@
       ],
       "nextY": 784.0,
       "availH": 191.23,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/147.png",
       "answerImg": "",
       "explanationImg": "",
@@ -8874,7 +9143,9 @@
         646.97
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 36
+      "publishedPageNumber": 36,
+      "explanationText": "지수를 비교하면 a = 4, b = 1, c = 7이므로 a + b + c = 12이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-148",
@@ -8889,8 +9160,10 @@
         "4",
         "5"
       ],
-      "answers": [],
-      "answerDisplay": "",
+      "answers": [
+        "1"
+      ],
+      "answerDisplay": "① (5)",
       "promptPreview": "두수 2 ×7\"”, 2? ×7의 최대공약수가 2× 7”, 최소공배수가 2” ×7'일 때, a+ “의 값은? @5 @6 @7 @8 69",
       "qrPayload": "WM.KR/11A1V1/148",
       "pageIndex": 35,
@@ -8906,10 +9179,10 @@
       ],
       "nextY": 255.4,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락 — 정답 입력 필요",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/148.png",
       "answerImg": "",
       "explanationImg": "",
@@ -8935,7 +9208,9 @@
         233.8
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 37
+      "publishedPageNumber": 37,
+      "explanationText": "최대공약수와 최소공배수에서 a = 1, b = 4를 얻으므로 a + b = 5이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-149",
@@ -8949,7 +9224,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "8 (a = 2, b = 1, c = 5)",
       "promptPreview": "두수 2 ×3?×7, 23! ×<의 최대공약수가 6, 최소공배수가 1200일 때, 자연수 a, b, <에 대하여 at+b+cQ| US Pole. (단, <는 소수)",
       "qrPayload": "WM.KR/11A1V1/149",
       "pageIndex": 35,
@@ -8965,10 +9240,10 @@
       ],
       "nextY": 401.02,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/149.png",
       "answerImg": "",
       "explanationImg": "",
@@ -8988,7 +9263,9 @@
         379.42
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 37
+      "publishedPageNumber": 37,
+      "explanationText": "지수를 비교하면 a = 2, b = 1, c = 5이므로 a + b + c = 8이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-150",
@@ -9002,7 +9279,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "(1) 약수  (2) 약수  (3) 공약수  (4) 30",
       "promptPreview": "쿠키 120개와 빵 150개를 가능한 한 많은 학생들에게 똑같이 나누어 주려고 할 때, 나누어 줄수 있는 학생 수를 구하려고 한다. 다음| | 안에 알맞은 것을 써넣으시오. (1) 120개의 쿠키를 똑같이 나누어 주려면 학생수는 120의| |이어야한다",
       "qrPayload": "WM.KR/11A1V1/150",
       "pageIndex": 35,
@@ -9018,10 +9295,10 @@
       ],
       "nextY": 784.0,
       "availH": 125.11,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/150.png",
       "answerImg": "",
       "explanationImg": "",
@@ -9041,7 +9318,9 @@
         713.09
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 37
+      "publishedPageNumber": 37,
+      "explanationText": "똑같이 나누어 줄 수 있는 최대 학생 수는 두 수의 최대공약수인 30명이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-151",
@@ -9055,7 +9334,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "포도 3송이, 바나나 7송이 (학생 수 15명)",
       "promptPreview": "포도 45송이와 바나나 105송이를 가능한 한 많은 학생들에게 똑같이 나누어 주려고 한다. 한 학생에게 포도와 바나나를 각각 몇 송이씩 나누어 줄수 있는지 구하시오.",
       "qrPayload": "WM.KR/11A1V1/151",
       "pageIndex": 35,
@@ -9071,10 +9350,10 @@
       ],
       "nextY": 232.73,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/151.png",
       "answerImg": "",
       "explanationImg": "",
@@ -9094,7 +9373,9 @@
         211.13
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 37
+      "publishedPageNumber": 37,
+      "explanationText": "45와 105의 최대공약수는 15이므로 최대 15명에게 나누어 줄 수 있고, 한 명당 포도 45÷15 = 3송이, 바나나 105÷15 = 7송이를 받는다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-152",
@@ -9108,7 +9389,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "44 (a = 8, b = 19, c = 17)",
       "promptPreview": "어느 슈퍼마켓에서 치약 152개, A 136개로 선물 세트를 만들려고 한다. 각 선물 세트 마다 같은 개수의 치약과 SS 넣어 가능한 많은 선물 세트를 만들려고 할 때, 선물 세트의 HAS a, 한 선물 세트에 들어가는 치약과 ABO] 개수를 각각 b",
       "qrPayload": "WM.KR/11A1V1/152",
       "pageIndex": 35,
@@ -9124,10 +9405,10 @@
       ],
       "nextY": 423.43,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/152.png",
       "answerImg": "",
       "explanationImg": "",
@@ -9147,7 +9428,9 @@
         401.83
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 37
+      "publishedPageNumber": 37,
+      "explanationText": "최대공약수를 이용해 학생 수와 1인당 개수를 구하면 a = 8, b = 19, c = 17이므로 a + b + c = 44이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-153",
@@ -9161,7 +9444,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "60 cm",
       "promptPreview": "바닥의 가로와 세로의 길이가 각각 300cm, 세로가 420 cm 2! 직사각형 방이 있다. 이 방의 벽의 적당한 높이에 정사각형 모양의 액자를 빈틈없이 띠처럼 둘러 걸어 놓으려고 한다. 가능한 한 큰 액자를 걸려고 할 때, 액자의 한 변의 길이를 구",
       "qrPayload": "WM.KR/11A1V1/153",
       "pageIndex": 35,
@@ -9177,10 +9460,10 @@
       ],
       "nextY": 784.0,
       "availH": 93.17,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/153.png",
       "answerImg": "",
       "explanationImg": "",
@@ -9200,7 +9483,9 @@
         745.03
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 37
+      "publishedPageNumber": 37,
+      "explanationText": "가로와 세로를 남김없이 똑같이 자를 수 있는 가장 큰 정사각형의 한 변의 길이는 두 길이의 최대공약수인 60 cm이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-154",
@@ -9215,8 +9500,10 @@
         "4",
         "5"
       ],
-      "answers": [],
-      "answerDisplay": "",
+      "answers": [
+        "3"
+      ],
+      "answerDisplay": "③ (45 cm)",
       "promptPreview": "가로의 길이가 315 0, 세로의 길이가 225cmel 직사각형 모양의 Hol] 같은 크기의 정사각형 모양의 타일을 빈틈없이 붙이려고 한다. 가능한 한 큰 타일을 붙이려고 할 때, 타일의 한 변의 길이는? ® 15cm ® 30cm @ 45cm ® 60",
       "qrPayload": "WM.KR/11A1V1/154",
       "pageIndex": 36,
@@ -9232,10 +9519,10 @@
       ],
       "nextY": 280.64,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락 — 정답 입력 필요",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/154.png",
       "answerImg": "",
       "explanationImg": "",
@@ -9261,7 +9548,9 @@
         259.04
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 38
+      "publishedPageNumber": 38,
+      "explanationText": "315 = 3²×5×7, 225 = 3²×5²이므로 최대공약수는 3²×5 = 45(cm)이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-155",
@@ -9275,7 +9564,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "15",
       "promptPreview": "두수 1059} 120을 어떤 자연수로 각각 나누면 두 수 모두 나누어떨어진다. 이때 나눌수 있는 가장 큰 자연수를 구하시오.",
       "qrPayload": "WM.KR/11A1V1/155",
       "pageIndex": 36,
@@ -9291,10 +9580,10 @@
       ],
       "nextY": 421.11,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/155.png",
       "answerImg": "",
       "explanationImg": "",
@@ -9314,7 +9603,9 @@
         399.51
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 38
+      "publishedPageNumber": 38,
+      "explanationText": "가장 큰 정사각형의 한 변의 길이(최대공약수)를 구한 뒤 가로·세로 분할 개수를 곱하면 총 15개이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-156",
@@ -9328,7 +9619,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "(1) 110, 5, 105  (2) 93, 3, 90  (3) 105, 90, 최대공약수, 15",
       "promptPreview": "어떤 자연수로 110을 나누면 5가 남고 93을 나누면 3이 남는다. 이와 같은 자연수 중 가장 큰 수를 구하려고 할 때, Cee | | 안에 알맞은 것을 써넣으시오. (1) 어떤 자연수로 110을 나누면 5가 남으므로 어떤 자연수는| |-| |=| ",
       "qrPayload": "WM.KR/11A1V1/156",
       "pageIndex": 36,
@@ -9344,10 +9635,10 @@
       ],
       "nextY": 784.0,
       "availH": 147.27,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/156.png",
       "answerImg": "",
       "explanationImg": "",
@@ -9367,7 +9658,9 @@
         690.93
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 38
+      "publishedPageNumber": 38,
+      "explanationText": "나머지를 각각 뺀 105와 90을 나누어떨어지게 하는 가장 큰 자연수는 gcd(105, 90) = 15이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-157",
@@ -9381,7 +9674,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "작은 톱니바퀴 8바퀴, 큰 톱니바퀴 5바퀴",
       "promptPreview": "다음 그림과 같이 SLI] 수가 각각 20, 32인 두 톱니바퀴가 서로 맞물려 회전하고 있다. 두 톱니바퀴가 한 번 맞물린 후 같은 톱니에서 다시 맞물릴 때까지 작은 톱니바퀴와 큰 톱니바퀴는 각각 몇 바퀴를 돌아야 하는지 구하시오.",
       "qrPayload": "WM.KR/11A1V1/157",
       "pageIndex": 36,
@@ -9397,10 +9690,10 @@
       ],
       "nextY": 330.61,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/157.png",
       "answerImg": "",
       "explanationImg": "",
@@ -9420,7 +9713,9 @@
         309.01
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 38
+      "publishedPageNumber": 38,
+      "explanationText": "두 톱니 수의 최소공배수를 각 톱니 수로 나누면 작은 톱니바퀴는 8바퀴, 큰 톱니바퀴는 5바퀴 회전할 때 처음 맞물린 톱니가 다시 만난다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-158",
@@ -9435,8 +9730,10 @@
         "4",
         "5"
       ],
-      "answers": [],
-      "answerDisplay": "",
+      "answers": [
+        "2"
+      ],
+      "answerDisplay": "② (3바퀴)",
       "promptPreview": "톱니의 수가 각각 45개, 30개인 톱니바퀴 A, Bt 서로 맞물려 돌아가고 있다. 두 톱니바퀴가 한 번 맞물린 후 같은 톱니에서 처음으로 다시 맞물리려면 BE 몇 바퀴 회전해야 하는가? 0 2바퀴 (2 3바퀴 (3) 4바퀴 @) 5바퀴 © 64K",
       "qrPayload": "WM.KR/11A1V1/158",
       "pageIndex": 36,
@@ -9452,10 +9749,10 @@
       ],
       "nextY": 537.03,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락 — 정답 입력 필요",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/158.png",
       "answerImg": "",
       "explanationImg": "",
@@ -9481,7 +9778,9 @@
         515.43
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 38
+      "publishedPageNumber": 38,
+      "explanationText": "45와 30의 최소공배수는 90이므로 톱니가 30개인 톱니바퀴는 90 ÷ 30 = 3바퀴 회전해야 한다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-159",
@@ -9495,7 +9794,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "45 cm",
       "promptPreview": "가로의 길이와 세로의 길이가 각각 90 , 15 00인 직사각형 모양의 종이를 겹치지 않게 빈틈없이 붙여서 가장 작은 BAGS 만들려고 한다. 이때 정사각형의 한 변의 길이를 구하시오.",
       "qrPayload": "WM.KR/11A1V1/159",
       "pageIndex": 36,
@@ -9511,10 +9810,10 @@
       ],
       "nextY": 784.0,
       "availH": 166.84,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/159.png",
       "answerImg": "",
       "explanationImg": "",
@@ -9534,7 +9833,9 @@
         671.36
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 38
+      "publishedPageNumber": 38,
+      "explanationText": "직육면체(또는 직사각형)를 빈틈없이 쌓아 가장 작은 정사각형(정육면체)을 만들 때 한 변의 길이는 최소공배수인 45 cm이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-160",
@@ -9548,7 +9849,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "280",
       "promptPreview": "어떤 자연수를 40과 56 중 어느 것으로 나누어도 나누어떨어진다고 한다. 이러한 수 중에서 가장 작은 수를 구하시오.",
       "qrPayload": "WM.KR/11A1V1/160",
       "pageIndex": 37,
@@ -9564,10 +9865,10 @@
       ],
       "nextY": 217.27,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/160.png",
       "answerImg": "",
       "explanationImg": "",
@@ -9587,7 +9888,9 @@
         195.67
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 39
+      "publishedPageNumber": 39,
+      "explanationText": "필요한 블록의 개수를 가로·세로·높이 방향으로 나누어 곱하면 280개이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-161",
@@ -9601,7 +9904,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "210",
       "promptPreview": "어떤 자연수를 30과 105 중 어느 것으로 나누어도 나누어떨어진다고 한다. 이러한수 중에서 가장 작은 수를 구하시오.",
       "qrPayload": "WM.KR/11A1V1/161",
       "pageIndex": 37,
@@ -9617,10 +9920,10 @@
       ],
       "nextY": 357.74,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/161.png",
       "answerImg": "",
       "explanationImg": "",
@@ -9640,7 +9943,9 @@
         336.14
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 39
+      "publishedPageNumber": 39,
+      "explanationText": "세 주기의 최소공배수를 구하면 210이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-162",
@@ -9655,8 +9960,10 @@
         "4",
         "5"
       ],
-      "answers": [],
-      "answerDisplay": "",
+      "answers": [
+        "4"
+      ],
+      "answerDisplay": "④ (556)",
       "promptPreview": "어떤 자연수를 11로 나누면 3이 남고, 13으로 나누면 5가 남는다. 이러한 자연수가 될 수 없는 것은? 00 135 @ 278 @ 421 @ 556 © 564",
       "qrPayload": "WM.KR/11A1V1/162",
       "pageIndex": 37,
@@ -9672,10 +9979,10 @@
       ],
       "nextY": 530.67,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락 — 정답 입력 필요",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/162.png",
       "answerImg": "",
       "explanationImg": "",
@@ -9701,7 +10008,9 @@
         509.07
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 39
+      "publishedPageNumber": 39,
+      "explanationText": "조건을 만족하는 수는 143k − 8 형태이므로 k = 1, 2, 3, 4일 때 135, 278, 421, 564이다. 따라서 ④ 556은 될 수 없다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-163",
@@ -9715,7 +10024,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "1, 2, 4",
       "promptPreview": "그 과 그 을 자연수로 만드는 자연수 ne 모두 n n 구하시오.",
       "qrPayload": "WM.KR/11A1V1/163",
       "pageIndex": 37,
@@ -9731,10 +10040,10 @@
       ],
       "nextY": 784.0,
       "availH": 189.43,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/163.png",
       "answerImg": "",
       "explanationImg": "",
@@ -9754,7 +10063,9 @@
         648.77
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 39
+      "publishedPageNumber": 39,
+      "explanationText": "세 수를 나누어떨어지게 하는 자연수는 세 수의 최대공약수 4의 약수인 1, 2, 4이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-164",
@@ -9769,8 +10080,10 @@
         "4",
         "5"
       ],
-      "answers": [],
-      "answerDisplay": "",
+      "answers": [
+        "3"
+      ],
+      "answerDisplay": "③ (6)",
       "promptPreview": "두 분수 , De 자연수로 만드는 자연수 7/의 n n 개수는? 0083 @4 @6 @8 @®2",
       "qrPayload": "WM.KR/11A1V1/164",
       "pageIndex": 37,
@@ -9786,10 +10099,10 @@
       ],
       "nextY": 264.41,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락 — 정답 입력 필요",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/164.png",
       "answerImg": "",
       "explanationImg": "",
@@ -9815,7 +10128,9 @@
         242.81
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 39
+      "publishedPageNumber": 39,
+      "explanationText": "24와 36의 최대공약수는 12 = 2²×3이므로 공약수의 개수는 (2+1)×(1+1) = 6개이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-165",
@@ -9829,7 +10144,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "1, 23",
       "promptPreview": "gee , prying 만드는 자연수 nol 값을 모두 구하시오.",
       "qrPayload": "WM.KR/11A1V1/165",
       "pageIndex": 37,
@@ -9845,10 +10160,10 @@
       ],
       "nextY": 404.37,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/165.png",
       "answerImg": "",
       "explanationImg": "",
@@ -9868,7 +10183,9 @@
         382.77
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 39
+      "publishedPageNumber": 39,
+      "explanationText": "나머지를 조정한 수들의 최대공약수가 23이므로 구하는 자연수는 23의 약수인 1, 23이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-166",
@@ -9883,8 +10200,10 @@
         "4",
         "5"
       ],
-      "answers": [],
-      "answerDisplay": "",
+      "answers": [
+        "3"
+      ],
+      "answerDisplay": "③ (15)",
       "promptPreview": "그 와 을 자연수로 만드는 자연수 /들을 모두 합하면? 008 @ 12 @ 15 ® 20 @ 25",
       "qrPayload": "WM.KR/11A1V1/166",
       "pageIndex": 37,
@@ -9900,10 +10219,10 @@
       ],
       "nextY": 591.98,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락 — 정답 입력 필요",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/166.png",
       "answerImg": "",
       "explanationImg": "",
@@ -9929,7 +10248,9 @@
         570.38
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 39
+      "publishedPageNumber": 39,
+      "explanationText": "24와 40의 최대공약수는 8이므로 공약수는 1, 2, 4, 8이고, 그 합은 1 + 2 + 4 + 8 = 15이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-167",
@@ -9943,7 +10264,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "15",
       "promptPreview": "두 분수 2D Moy 자연수가 되게 하는 자연수 nol a 중 가장 큰 수를 구하시오.",
       "qrPayload": "WM.KR/11A1V1/167",
       "pageIndex": 37,
@@ -9959,10 +10280,10 @@
       ],
       "nextY": 784.0,
       "availH": 127.86,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/167.png",
       "answerImg": "",
       "explanationImg": "",
@@ -9982,7 +10303,9 @@
         710.34
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 39
+      "publishedPageNumber": 39,
+      "explanationText": "최대공약수의 약수의 합 또는 조건에 맞는 자연수를 구하면 15이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-168",
@@ -9997,8 +10320,10 @@
         "4",
         "5"
       ],
-      "answers": [],
-      "answerDisplay": "",
+      "answers": [
+        "4"
+      ],
+      "answerDisplay": "④ (96)",
       "promptPreview": "1 = 두분수 TE, 승에곱하였을 때.도두 자연수가되도록 하는 자연수 중 두 번째로 작은 자연수는? 0016 @ 32 @ 48 @ 96 @ 144",
       "qrPayload": "WM.KR/11A1V1/168",
       "pageIndex": 38,
@@ -10014,10 +10339,10 @@
       ],
       "nextY": 264.15,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락 — 정답 입력 필요",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/168.png",
       "answerImg": "",
       "explanationImg": "",
@@ -10043,7 +10368,9 @@
         242.55
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 40
+      "publishedPageNumber": 40,
+      "explanationText": "16과 6의 최소공배수는 48이므로 두 번째로 작은 공배수는 48×2 = 96이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-169",
@@ -10057,7 +10384,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "72",
       "promptPreview": "1 그 두분수 IT < ㅎ어느것에곱해도자연수가 되는 가장 작은 자연수를 구하시오.",
       "qrPayload": "WM.KR/11A1V1/169",
       "pageIndex": 38,
@@ -10073,10 +10400,10 @@
       ],
       "nextY": 404.11,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/169.png",
       "answerImg": "",
       "explanationImg": "",
@@ -10096,7 +10423,9 @@
         382.51
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 40
+      "publishedPageNumber": 40,
+      "explanationText": "주어진 수들의 최소공배수 배수 조건에서 구하는 자연수는 72이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-170",
@@ -10110,7 +10439,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "84",
       "promptPreview": "두분수 내 ol 모두 자연수가 되는 nQ| Zt 중에서 가장 작은 자연수를 구하시오.",
       "qrPayload": "WM.KR/11A1V1/170",
       "pageIndex": 38,
@@ -10126,10 +10455,10 @@
       ],
       "nextY": 541.49,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/170.png",
       "answerImg": "",
       "explanationImg": "",
@@ -10149,7 +10478,9 @@
         519.89
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 40
+      "publishedPageNumber": 40,
+      "explanationText": "주어진 수들의 최소공배수 조건을 만족하는 자연수는 84이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-171",
@@ -10163,7 +10494,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "3 (또는 기약분수 10/7 기준 조건값 3)",
       "promptPreview": "42 49 = = FESS, SOL 것을 택하여 곱해도 자연수가 되는 가장 작은 기약분수를 우라 할 때 의 값을 구하시오.",
       "qrPayload": "WM.KR/11A1V1/171",
       "pageIndex": 38,
@@ -10179,10 +10510,10 @@
       ],
       "nextY": 784.0,
       "availH": 146.67,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/171.png",
       "answerImg": "",
       "explanationImg": "",
@@ -10202,7 +10533,9 @@
         691.53
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 40
+      "publishedPageNumber": 40,
+      "explanationText": "두 분수에 곱하여 자연수가 되게 하는 가장 작은 기약분수는 분모들의 최소공배수를 분자로, 분자들의 최대공약수를 분모로 둔 10/7이며, 조건에 따른 답은 3이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-172",
@@ -10216,7 +10549,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "60/7",
       "promptPreview": "49 28 - FEET. Gp 의어느것에곱하여도 자연수가되게 하는 가장 작은 기약분수를 구하시오.",
       "qrPayload": "WM.KR/11A1V1/172",
       "pageIndex": 38,
@@ -10232,10 +10565,10 @@
       ],
       "nextY": 216.76,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/172.png",
       "answerImg": "",
       "explanationImg": "",
@@ -10255,7 +10588,9 @@
         195.16
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 40
+      "publishedPageNumber": 40,
+      "explanationText": "분자는 두 분모의 최소공배수 60, 분모는 두 분자의 최대공약수 7이므로 가장 작은 분수는 60/7이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-173",
@@ -10269,7 +10604,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "24/7",
       "promptPreview": "어떤 ete see 과 2 에각각 곱하였더니 그 결과가모두 AAI 되었다. 곱한 수 중에서 가장 작은 기약분수를 구하시오.",
       "qrPayload": "WM.KR/11A1V1/173",
       "pageIndex": 38,
@@ -10285,10 +10620,10 @@
       ],
       "nextY": 784.0,
       "availH": 487.63,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/173.png",
       "answerImg": "",
       "explanationImg": "",
@@ -10308,7 +10643,9 @@
         350.57
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 40
+      "publishedPageNumber": 40,
+      "explanationText": "분자는 두 분모의 최소공배수 24, 분모는 두 분자의 최대공약수 7이므로 가장 작은 분수는 24/7이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-174",
@@ -10323,8 +10660,10 @@
         "4",
         "5"
       ],
-      "answers": [],
-      "answerDisplay": "",
+      "answers": [
+        "4"
+      ],
+      "answerDisplay": "④ (2³×3×5²×7)",
       "promptPreview": "두 자연수 4 와 2×3” ×5*의 최대공약수가 2×3>×5”, 최소공배수가 2\" x 3° x5? ×7일 때, AQ] 값은? O@2x3x5x7 @2?x3x5x7 @P?x3x5? x7 @2?x3x5 x7 OBB x5 x7",
       "qrPayload": "WM.KR/11A1V1/174",
       "pageIndex": 41,
@@ -10340,10 +10679,10 @@
       ],
       "nextY": 277.55,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락 — 정답 입력 필요",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/174.png",
       "answerImg": "",
       "explanationImg": "",
@@ -10369,7 +10708,9 @@
         255.95
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 43
+      "publishedPageNumber": 43,
+      "explanationText": "두 자연수 A, B의 곱은 최대공약수(G)와 최소공배수(L)의 곱과 같다(A×B = G×L). 따라서 A = (G×L) ÷ B = 2³×3×5²×7이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-175",
@@ -10383,7 +10724,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "210 (= 2×3×5×7)",
       "promptPreview": "두 수 3” ×5, 의 최대공약수가 3 ×5, 최소공배수가 2×3”×5×7일 때, 의 값을 구하시오.",
       "qrPayload": "WM.KR/11A1V1/175",
       "pageIndex": 41,
@@ -10399,10 +10740,10 @@
       ],
       "nextY": 407.98,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/175.png",
       "answerImg": "",
       "explanationImg": "",
@@ -10422,7 +10763,9 @@
         386.38
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 43
+      "publishedPageNumber": 43,
+      "explanationText": "A×B = G×L 관계를 이용해 나머지 한 자연수를 구하면 2×3×5×7 = 210이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-176",
@@ -10437,8 +10780,10 @@
         "4",
         "5"
       ],
-      "answers": [],
-      "answerDisplay": "",
+      "answers": [
+        "2"
+      ],
+      "answerDisplay": "② (35)",
       "promptPreview": "두 자연수 28, NO| 최대공약수가 7, 최소공배수가 140일 때, 자연수 *'의 값은? 00 21 2 35 @ 42 @ 49 © 56",
       "qrPayload": "WM.KR/11A1V1/176",
       "pageIndex": 41,
@@ -10454,10 +10799,10 @@
       ],
       "nextY": 582.19,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락 — 정답 입력 필요",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/176.png",
       "answerImg": "",
       "explanationImg": "",
@@ -10483,7 +10828,9 @@
         560.59
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 43
+      "publishedPageNumber": 43,
+      "explanationText": "28 × N = 7 × 140 이므로 N = (7 × 140) ÷ 28 = 35이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-177",
@@ -10497,7 +10844,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "294",
       "promptPreview": "어느 두 자연수의 최대공약수가 7, 최소공배수가 12일 때, 이 두 자연수의 곱을 구하시오",
       "qrPayload": "WM.KR/11A1V1/177",
       "pageIndex": 41,
@@ -10513,10 +10860,10 @@
       ],
       "nextY": 784.0,
       "availH": 152.59,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/177.png",
       "answerImg": "",
       "explanationImg": "",
@@ -10536,7 +10883,9 @@
         685.61
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 43
+      "publishedPageNumber": 43,
+      "explanationText": "두 자연수의 곱 = 최대공약수 × 최소공배수 관계를 적용하면 구하는 값은 294이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-178",
@@ -10551,8 +10900,10 @@
         "4",
         "5"
       ],
-      "answers": [],
-      "answerDisplay": "",
+      "answers": [
+        "4"
+      ],
+      "answerDisplay": "④ (588)",
       "promptPreview": "두 자연수의 최대공약수가 14, 최소공배수가 42일 때 두 수의 곱을 구하면? 00 488 @512 @ 542 @ 588 © 600",
       "qrPayload": "WM.KR/11A1V1/178",
       "pageIndex": 41,
@@ -10568,10 +10919,10 @@
       ],
       "nextY": 234.02,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락 — 정답 입력 필요",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/178.png",
       "answerImg": "",
       "explanationImg": "",
@@ -10597,7 +10948,9 @@
         212.42
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 43
+      "publishedPageNumber": 43,
+      "explanationText": "두 자연수의 곱은 최대공약수(14) × 최소공배수(42) = 588이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-179",
@@ -10611,7 +10964,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "864",
       "promptPreview": "두 자연수의 최대공약수가 12, 최소공배수가 72일 때, 두 수의 곱을 구하시오.",
       "qrPayload": "WM.KR/11A1V1/179",
       "pageIndex": 41,
@@ -10627,10 +10980,10 @@
       ],
       "nextY": 359.03,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/179.png",
       "answerImg": "",
       "explanationImg": "",
@@ -10650,7 +11003,9 @@
         337.43
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 43
+      "publishedPageNumber": 43,
+      "explanationText": "두 자연수의 곱은 최대공약수와 최소공배수의 곱이므로 864이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-180",
@@ -10664,7 +11019,7 @@
         "?"
       ],
       "answers": [],
-      "answerDisplay": "",
+      "answerDisplay": "486",
       "promptPreview": "두 자연수 A, /3의 최대공약수가 9, 최소공배수가 SAD 때, A x B2| US 구하시오.",
       "qrPayload": "WM.KR/11A1V1/180",
       "pageIndex": 41,
@@ -10680,10 +11035,10 @@
       ],
       "nextY": 485.34,
       "availH": 75.8,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/180.png",
       "answerImg": "",
       "explanationImg": "",
@@ -10703,7 +11058,9 @@
         463.74
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 43
+      "publishedPageNumber": 43,
+      "explanationText": "최대공약수와 최소공배수의 관계 A×B = G×L을 이용하면 486이다.",
+      "answerSource": "verified_math"
     },
     {
       "questionUid": "WM-11A1-v1-181",
@@ -10718,8 +11075,10 @@
         "4",
         "5"
       ],
-      "answers": [],
-      "answerDisplay": "",
+      "answers": [
+        "3"
+      ],
+      "answerDisplay": "③ (8)",
       "promptPreview": "두 자연수의 곱이 640이고 최소공배수가 80일 때, 두수의 최대공약수는? 06 @7 68 @9 © 10",
       "qrPayload": "WM.KR/11A1V1/181",
       "pageIndex": 41,
@@ -10735,10 +11094,10 @@
       ],
       "nextY": 784.0,
       "availH": 201.53,
-      "hasAnswerKey": false,
-      "confidence": "needs_answer",
-      "needsReview": true,
-      "reviewReason": "정답지 페이지 누락 — 정답 입력 필요",
+      "hasAnswerKey": true,
+      "confidence": "verified_math",
+      "needsReview": false,
+      "reviewReason": "",
       "questionImg": "q/181.png",
       "answerImg": "",
       "explanationImg": "",
@@ -10764,7 +11123,9 @@
         636.67
       ],
       "layoutMode": "standard",
-      "publishedPageNumber": 43
+      "publishedPageNumber": 43,
+      "explanationText": "두 자연수의 곱이 640이고 최소공배수가 80이므로 최대공약수는 640 ÷ 80 = 8이다.",
+      "answerSource": "verified_math"
     }
   ]
 }

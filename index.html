@@ -310,6 +310,16 @@
     .acc-lbl { font-size: 12.5px; font-weight: 800; color: var(--text); min-width: 28px; }
     .ans-img { max-height: 36px; max-width: 100%; object-fit: contain; background: #fff; padding: 2px 4px; border-radius: 4px; }
     .exp-img { width: 100%; height: auto; display: block; background: #fff; border-radius: 6px; padding: 6px; border: 1px solid var(--border); }
+    .ans-text {
+      font-size: 14.5px; font-weight: 800; color: var(--red);
+      background: #fff; padding: 4px 10px; border-radius: 6px;
+      border: 1px solid var(--border); line-height: 1.4;
+    }
+    .exp-text {
+      background: #fff; border-radius: 6px; padding: 10px 12px;
+      border: 1px solid var(--border); font-size: 13.5px;
+      color: var(--text); line-height: 1.65; word-break: keep-all;
+    }
 
     /* === 전체 현황 181-Question Grid (Reference Screens 1 & 2!) === */
     .ov-title {
@@ -1056,6 +1066,14 @@ function toggleExplain(num) {
   if (ui.editingNum === num) renderEditSheetContent(num);
 }
 
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
 function buildQuestionCardHTML(num, includeProblemImg = false) {
   const q = qByNum[num];
   const stu = getStudent();
@@ -1086,19 +1104,31 @@ function buildQuestionCardHTML(num, includeProblemImg = false) {
   const showConfirmBtn = rec.status === "check" && (rec.selected || []).length > 0 && /확인 필요/.test(rec.checkReason || "");
 
   // Accordion label (Reference Screen 4: "▶ 정답과 해설" -> "▼ 정답 3 · 해설")
-  const ansSummary = (q.answers && q.answers.length) ? q.answers.join(", ") : "";
+  const ansSummary = (q.answers && q.answers.length)
+    ? q.answers.join(", ")
+    : (q.answerDisplay && q.answerDisplay.length <= 24 ? q.answerDisplay : "");
   const accTitle = isOpen
-    ? (ansSummary ? `▼ 정답 ${ansSummary} · 해설` : "▼ 정답과 해설")
+    ? (ansSummary ? `▼ 정답 ${escapeHtml(ansSummary)} · 해설` : "▼ 정답과 해설")
     : "▶ 정답과 해설";
 
   let accBody = "";
   if (isOpen) {
-    const ansPart = q.hasAnswerKey && q.answerImg
-      ? `<div class="acc-ans-row"><span class="acc-lbl">정답</span><img src="./assets/WM-11A1_v1/${q.answerImg}" class="ans-img" alt="정답" /></div>`
-      : `<div style="font-size:12.5px; color:var(--muted); margin-bottom:8px;">이 파일럿 샘플에는 078~181번 정답지가 미수록되어 있습니다.</div>`;
-    const expPart = q.hasAnswerKey && q.explanationImg
-      ? `<div style="font-size:12px; font-weight:800; color:var(--muted); margin-bottom:4px;">해설</div><img src="./assets/WM-11A1_v1/${q.explanationImg}" class="exp-img" alt="해설" />`
-      : "";
+    let ansPart = "";
+    if (q.hasAnswerKey && q.answerImg) {
+      ansPart = `<div class="acc-ans-row"><span class="acc-lbl">정답</span><img src="./assets/WM-11A1_v1/${q.answerImg}" class="ans-img" alt="정답" /></div>`;
+    } else if (q.hasAnswerKey && (q.answerDisplay || (q.answers && q.answers.length))) {
+      const disp = q.answerDisplay || q.answers.join(", ");
+      ansPart = `<div class="acc-ans-row"><span class="acc-lbl">정답</span><span class="ans-text">${escapeHtml(disp)}</span></div>`;
+    } else {
+      ansPart = `<div style="font-size:12.5px; color:var(--muted); margin-bottom:8px;">정답 정보를 확인할 수 없습니다.</div>`;
+    }
+
+    let expPart = "";
+    if (q.hasAnswerKey && q.explanationImg) {
+      expPart = `<div style="font-size:12px; font-weight:800; color:var(--muted); margin-bottom:4px;">해설</div><img src="./assets/WM-11A1_v1/${q.explanationImg}" class="exp-img" alt="해설" />`;
+    } else if (q.hasAnswerKey && q.explanationText) {
+      expPart = `<div style="font-size:12px; font-weight:800; color:var(--muted); margin-bottom:4px;">해설</div><div class="exp-text">${escapeHtml(q.explanationText).replace(/\n/g, "<br/>")}</div>`;
+    }
     accBody = `<div class="acc-body">${ansPart}${expPart}</div>`;
   }
 
@@ -1205,11 +1235,16 @@ function printWrongNote() {
       </div>
       ${wrongQs.map(q => {
         const r = stu.records[q.num];
+        const printExp = q.hasAnswerKey && q.explanationImg
+          ? `<img src="./assets/WM-11A1_v1/${q.explanationImg}" style="max-width:440px; display:block; background:#F8FAFC; padding:6px;" />`
+          : (q.hasAnswerKey && (q.answerDisplay || q.explanationText)
+            ? `<div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:6px; padding:8px 10px; font-size:12.5px; line-height:1.55;"><strong>정답:</strong> ${escapeHtml(q.answerDisplay || (q.answers || []).join(", "))}<br/>${escapeHtml(q.explanationText || "").replace(/\n/g, "<br/>")}</div>`
+            : "");
         return `
           <div style="border:1px solid #CBD5E1; border-radius:10px; padding:12px; margin-bottom:12px; page-break-inside:avoid;">
             <div style="font-weight:800; font-size:14px; margin-bottom:6px;">${q.num}번 [${q.unit}] · 내 답: ${(r.selected || []).join(",") || "-"}</div>
             <img src="./assets/WM-11A1_v1/${q.questionImg}" style="max-width:440px; display:block; margin-bottom:8px;" />
-            ${q.hasAnswerKey && q.explanationImg ? `<img src="./assets/WM-11A1_v1/${q.explanationImg}" style="max-width:440px; display:block; background:#F8FAFC; padding:6px;" />` : ""}
+            ${printExp}
           </div>
         `;
       }).join("")}
