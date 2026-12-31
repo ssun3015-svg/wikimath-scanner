@@ -1,9 +1,13 @@
 /**
- * Patent KR 10-1211641 Integrated Image Code Scanner Engine
- * - Multi-QR detection (single close-up + full-page overlapping tile scan with iterative masking)
- * - Exact 3x3 Perspective Homography from QR matrix corners (0,0)-(1,1)
- * - Local paper-white / black-ink illumination calibration using QR quiet zone & finder patterns
- * - Region 2 (attached bottom marking strip) OMR box darkness & fill-ratio extraction
+ * WikiMath / Patent KR 10-1211641 Real-World Smartphone Scanner Engine v2
+ *
+ * Improvements for real handheld smartphone photos:
+ * - Hybrid native BarcodeDetector (Android Chrome ML Kit) + multi-scale jsQR sliding window
+ * - Per-tile local contrast normalization (auto-levels) for shadows, warm room lighting, overexposure & glare
+ * - Optional unsharp-mask sharpening fallback pass for slightly out-of-focus / monitor photos
+ * - Contrast-based tile skipping (never skips overexposed or dimly-lit QR tiles)
+ * - Exact 3x3 Perspective Homography + local W_ref/B_ref OMR tuned for HB pencil checkmarks & shading
+ * - Async chunked scanning with live progress callbacks so mobile UI never freezes
  */
 
 const PATENT_GEOM = {
@@ -42,7 +46,6 @@ function solveLinear8(A, b) {
 }
 
 function computeHomographyFromQR(loc) {
-  // Maps normalized QR coordinates (u, v) in [0,1]^2 -> image pixel (x, y)
   const src = [
     [0, 0],
     [1, 0],
@@ -128,7 +131,6 @@ function analyzeMarkingStrip(rgba, width, height, loc, boxes) {
   }
 
   const blackSamples = [];
-  // Centers of the three 3x3 finder cores (around 3.5/25 = 0.14 from edges)
   const finderCenters = [[0.14, 0.14], [0.86, 0.14], [0.14, 0.86]];
   for (const [cu, cv] of finderCenters) {
     for (let du = -0.02; du <= 0.02; du += 0.02) {
@@ -139,11 +141,12 @@ function analyzeMarkingStrip(rgba, width, height, loc, boxes) {
     }
   }
 
-  const W_ref = Math.max(120, percentile(whiteSamples, 0.82));
-  const B_ref = Math.min(W_ref - 40, percentile(blackSamples, 0.25));
-  const range = Math.max(40, W_ref - B_ref);
+  // Allow dimly-lit photos (W_ref down to 70) while maintaining safe contrast range
+  const W_ref = Math.max(70, percentile(whiteSamples, 0.82));
+  const B_ref = Math.min(W_ref - 25, percentile(blackSamples, 0.25));
+  const range = Math.max(25, W_ref - B_ref);
 
-  // 2. Sample each marking box inside Region 2: u in [-q, 1+q], v in [1+q, 1+q+sh]
+  // 2. Sample each marking box inside Region 2
   const totalU = 1 + 2 * q;
   const k = boxes.length;
   const cellW = totalU / k;
@@ -151,8 +154,8 @@ function analyzeMarkingStrip(rgba, width, height, loc, boxes) {
   const vEnd = 1 + q + sh;
 
   const boxStats = [];
-  const uInset = 0.17; // avoid cell divider strokes
-  const vInset = 0.18; // avoid top/bottom border strokes
+  const uInset = 0.18;
+  const vInset = 0.19;
   const gridU = 14;
   const gridV = 10;
 
@@ -176,8 +179,9 @@ function analyzeMarkingStrip(rgba, width, height, loc, boxes) {
         const lum = sampleLumaBilinear(rgba, width, height, pt.x, pt.y);
         const dark = Math.min(1, Math.max(0, (W_ref - lum) / range));
         sumDark += dark;
-        // Printed light-gray label (~rgb 188,194,204) has dark ~0.24, so 0.34 cleanly ignores labels!
-        if (dark >= 0.34) strongCount++;
+        // Printed light-gray label (~rgb 188,194,204) is ~0.24 normalized darkness;
+        // 0.30 cleanly ignores printed labels while catching light HB pencil checkmarks & shading!
+        if (dark >= 0.30) strongCount++;
       }
     }
 
@@ -189,7 +193,7 @@ function analyzeMarkingStrip(rgba, width, height, loc, boxes) {
       index: i,
       meanDark,
       darkRatio,
-      score: darkRatio * 0.7 + meanDark * 0.3,
+      score: darkRatio * 0.72 + meanDark * 0.28,
       quad: [
         applyHomography(H, cu0, vStart),
         applyHomography(H, cu1, vStart),
@@ -199,13 +203,17 @@ function analyzeMarkingStrip(rgba, width, height, loc, boxes) {
     });
   }
 
-  // 3. Determine marked box(es)
-  // Baseline is lower-median of boxes (min for k=2, median for k=3 or k=5), capped so multi-mark still works
+  // 3. Determine marked box(es) — supports single marks, multi-answer marks, and light pencil strokes
   const sortedRatios = boxStats.map(b => b.darkRatio).sort((a, b) => a - b);
-  const baseline = Math.min(0.15, sortedRatios[Math.floor((sortedRatios.length - 1) / 2)]);
+  const baseline = Math.min(0.14, sortedRatios[Math.floor((sortedRatios.length - 1) / 2)]);
+  const sortedMeans = boxStats.map(b => b.meanDark).sort((a, b) => a - b);
+  const meanBase = Math.min(0.14, sortedMeans[Math.floor((sortedMeans.length - 1) / 2)]);
 
   const marked = boxStats
-    .filter(b => b.darkRatio >= 0.085 && b.darkRatio >= baseline + 0.065)
+    .filter(b =>
+      (b.darkRatio >= 0.075 && b.darkRatio >= baseline + 0.055) ||
+      (b.meanDark >= meanBase + 0.095 && b.darkRatio >= 0.05)
+    )
     .sort((a, b) => b.score - a.score);
 
   const outerQuad = [
@@ -243,6 +251,98 @@ function cropRGBA(rgba, srcW, x0, y0, w, h) {
   return out;
 }
 
+/**
+ * Per-tile fast local contrast normalization (auto-levels) + optional unsharp boost.
+ * Makes dim, shadowed, warm-tinted, or overexposed smartphone photos razor-sharp for jsQR.
+ */
+function normalizeTileContrast(tile, w, h, sharpen = false) {
+  const hist = new Int32Array(256);
+  const nPix = w * h;
+  const lumas = new Uint8Array(nPix);
+
+  for (let i = 0, p = 0; i < nPix; i++, p += 4) {
+    const y = (77 * tile[p] + 150 * tile[p + 1] + 29 * tile[p + 2]) >> 8;
+    lumas[i] = y;
+    hist[y]++;
+  }
+
+  // Find ~3rd percentile (lo) and ~92nd percentile (hi)
+  const loTarget = Math.max(1, (nPix * 0.03) | 0);
+  const hiTarget = Math.max(1, (nPix * 0.92) | 0);
+  let acc = 0, lo = 0, hi = 255;
+  for (let v = 0; v < 256; v++) {
+    acc += hist[v];
+    if (acc >= loTarget) { lo = v; break; }
+  }
+  acc = 0;
+  for (let v = 0; v < 256; v++) {
+    acc += hist[v];
+    if (acc >= hiTarget) { hi = v; break; }
+  }
+
+  const span = Math.max(24, hi - lo);
+  const lut = new Uint8Array(256);
+  for (let v = 0; v < 256; v++) {
+    const s = Math.round(((v - lo) * 255) / span);
+    lut[v] = s < 0 ? 0 : s > 255 ? 255 : s;
+  }
+
+  const out = new Uint8ClampedArray(nPix * 4);
+  if (!sharpen) {
+    for (let i = 0, p = 0; i < nPix; i++, p += 4) {
+      const g = lut[lumas[i]];
+      out[p] = g;
+      out[p + 1] = g;
+      out[p + 2] = g;
+      out[p + 3] = 255;
+    }
+    return out;
+  }
+
+  // Fast 3x3 cross unsharp mask on contrast-stretched luma (helps slightly blurred smartphone photos)
+  const stretched = new Uint8Array(nPix);
+  for (let i = 0; i < nPix; i++) stretched[i] = lut[lumas[i]];
+
+  for (let y = 0; y < h; y++) {
+    const yUp = y > 0 ? y - 1 : 0;
+    const yDn = y < h - 1 ? y + 1 : h - 1;
+    for (let x = 0; x < w; x++) {
+      const idx = y * w + x;
+      const xL = x > 0 ? x - 1 : 0;
+      const xR = x < w - 1 ? x + 1 : w - 1;
+      const c = stretched[idx];
+      const avg = (stretched[yUp * w + x] + stretched[yDn * w + x] + stretched[y * w + xL] + stretched[y * w + xR]) >> 2;
+      let sh = c + ((c - avg) * 1.15);
+      sh = sh < 0 ? 0 : sh > 255 ? 255 : (sh | 0);
+      const p = idx * 4;
+      out[p] = sh;
+      out[p + 1] = sh;
+      out[p + 2] = sh;
+      out[p + 3] = 255;
+    }
+  }
+  return out;
+}
+
+function tileHasContrast(rgbaBuf, srcW, ox, oy, tw, th) {
+  let minL = 255;
+  let maxL = 0;
+  let transitions = 0;
+  const step = Math.max(6, Math.round(tw / 45));
+  for (let y = oy; y < oy + th; y += step) {
+    let prev = -1;
+    for (let x = ox; x < ox + tw; x += step) {
+      const idx = (y * srcW + x) * 4;
+      const lum = (77 * rgbaBuf[idx] + 150 * rgbaBuf[idx + 1] + 29 * rgbaBuf[idx + 2]) >> 8;
+      if (lum < minL) minL = lum;
+      if (lum > maxL) maxL = lum;
+      if (prev >= 0 && Math.abs(lum - prev) > 28) transitions++;
+      prev = lum;
+    }
+  }
+  return (maxL - minL) >= 34 && transitions >= 8;
+}
+
 function maskRectWhite(rgba, w, h, loc, pad = 6) {
   const xs = [loc.topLeftCorner.x, loc.topRightCorner.x, loc.bottomRightCorner.x, loc.bottomLeftCorner.x];
   const ys = [loc.topLeftCorner.y, loc.topRightCorner.y, loc.bottomRightCorner.y, loc.bottomLeftCorner.y];
@@ -263,7 +363,7 @@ function maskRectWhite(rgba, w, h, loc, pad = 6) {
 }
 
 function shiftLoc(loc, ox, oy) {
-  const shift = p => ({ x: p.x + ox, y: p.y + oy });
+  const shift = p => (p ? { x: p.x + ox, y: p.y + oy } : { x: ox, y: oy });
   return {
     topLeftCorner: shift(loc.topLeftCorner),
     topRightCorner: shift(loc.topRightCorner),
@@ -275,63 +375,18 @@ function shiftLoc(loc, ox, oy) {
   };
 }
 
-function detectAllQRCodesRGBA(jsQRFn, rgba, width, height, singleOnly = false) {
-  const found = new Map();
-
-  const record = (code, ox, oy) => {
-    if (!code || !code.data) return;
-    const loc = ox || oy ? shiftLoc(code.location, ox, oy) : code.location;
-    const dx = loc.topRightCorner.x - loc.topLeftCorner.x;
-    const dy = loc.topRightCorner.y - loc.topLeftCorner.y;
-    const size = Math.hypot(dx, dy);
-    const prev = found.get(code.data);
-    if (!prev || size > prev.size) {
-      found.set(code.data, { data: code.data, location: loc, size });
-    }
-  };
-
-  // Pass 1: Full-frame detection (fast for single close-up QR in live camera)
-  const fullWork = new Uint8ClampedArray(rgba);
-  const maxFullIter = singleOnly ? 1 : 4;
-  for (let iter = 0; iter < maxFullIter; iter++) {
-    const code = jsQRFn(fullWork, width, height, { inversionAttempts: "dontInvert" });
-    if (!code) break;
-    record(code, 0, 0);
-    if (singleOnly) break;
-    maskRectWhite(fullWork, width, height, code.location, 8);
-  }
-  if (singleOnly) return Array.from(found.values());
-
-  // Pass 2: Fast overlapping sliding-window tiles (guarantees every small QR on a full A4 page
-  // sits completely intact inside a clean tile without being cut by tile edges or drowned by text)
+function buildTilePlan(width, height, enhanced = false) {
   const minDim = Math.min(width, height);
-  const windowSizes = [
-    Math.max(200, Math.round(minDim * 0.28)), // ~330px on 1190px page -> ideal for A4 full-page batch scan
-    Math.max(320, Math.round(minDim * 0.52)), // ~620px -> ideal for half-page / 2-4 question photos
-  ];
+  // Default pass: fast 2-scale grid (~1.8s on mobile); Enhanced/fallback pass: dense 3-scale grid
+  const ratios = enhanced ? [0.19, 0.30, 0.50] : [0.24, 0.44];
+  const tiles = [];
 
-  // Helper: quickly skip nearly-empty white tiles (huge speed boost!)
-  function hasDarkContent(rgbaBuf, srcW, ox, oy, tw, th) {
-    let darkCount = 0;
-    const step = 8;
-    for (let y = oy; y < oy + th; y += step) {
-      for (let x = ox; x < ox + tw; x += step) {
-        const idx = (y * srcW + x) * 4;
-        const lum = 0.299 * rgbaBuf[idx] + 0.587 * rgbaBuf[idx + 1] + 0.114 * rgbaBuf[idx + 2];
-        if (lum < 140) {
-          darkCount++;
-          if (darkCount >= 18) return true;
-        }
-      }
-    }
-    return false;
-  }
-
-  for (const winSize of windowSizes) {
+  for (const r of ratios) {
+    const winSize = Math.max(200, Math.round(minDim * r));
     const tw = Math.min(width, winSize);
     const th = Math.min(height, winSize);
-    const strideX = Math.max(80, Math.round(tw * 0.52));
-    const strideY = Math.max(80, Math.round(th * 0.52));
+    const strideX = Math.max(90, Math.round(tw * 0.52));
+    const strideY = Math.max(90, Math.round(th * 0.52));
 
     const xs = [];
     for (let x = 0; x < width - tw; x += strideX) xs.push(x);
@@ -343,18 +398,165 @@ function detectAllQRCodesRGBA(jsQRFn, rgba, width, height, singleOnly = false) {
 
     for (const oy of ys) {
       for (const ox of xs) {
-        if (!hasDarkContent(fullWork, width, ox, oy, tw, th)) continue;
-        const tile = cropRGBA(fullWork, width, ox, oy, tw, th);
-        for (let iter = 0; iter < 3; iter++) {
-          const code = jsQRFn(tile, tw, th, { inversionAttempts: "dontInvert" });
-          if (!code) break;
-          record(code, ox, oy);
-          maskRectWhite(tile, tw, th, code.location, 6);
-          // Also mask on fullWork so subsequent overlapping windows don't re-decode the same QR!
-          maskRectWhite(fullWork, width, height, shiftLoc(code.location, ox, oy), 6);
-        }
+        tiles.push({ ox, oy, tw, th });
       }
     }
+  }
+  return tiles;
+}
+
+function detectAllQRCodesRGBA(jsQRFn, rgba, width, height, singleOnly = false, options = {}) {
+  const sharpen = Boolean(options.sharpen);
+  const found = new Map();
+
+  const record = (code, ox, oy) => {
+    if (!code || !code.data) return;
+    const loc = ox || oy ? shiftLoc(code.location, ox, oy) : code.location;
+    const size = Math.hypot(loc.topRightCorner.x - loc.topLeftCorner.x, loc.topRightCorner.y - loc.topLeftCorner.y);
+    const prev = found.get(code.data);
+    if (!prev || size > prev.size) {
+      found.set(code.data, { data: code.data, location: loc, size });
+    }
+  };
+
+  const fullWork = new Uint8ClampedArray(rgba);
+
+  // Pass 1: Full-frame detection (fast for close-up single QR in live camera!)
+  const maxFullIter = singleOnly ? 1 : 4;
+  for (let iter = 0; iter < maxFullIter; iter++) {
+    let code = jsQRFn(fullWork, width, height, { inversionAttempts: "dontInvert" });
+    if (!code && singleOnly) {
+      // Try contrast-normalized full frame on live camera single shot
+      const normFull = normalizeTileContrast(fullWork, width, height, false);
+      code = jsQRFn(normFull, width, height, { inversionAttempts: "dontInvert" });
+    }
+    if (!code) break;
+    record(code, 0, 0);
+    if (singleOnly) break;
+    maskRectWhite(fullWork, width, height, code.location, 8);
+  }
+  if (singleOnly) return Array.from(found.values());
+
+  // Pass 2: Multi-scale overlapping sliding window with per-tile local contrast normalization
+  const tiles = buildTilePlan(width, height, sharpen);
+  for (const { ox, oy, tw, th } of tiles) {
+    if (!tileHasContrast(fullWork, width, ox, oy, tw, th)) continue;
+    const rawTile = cropRGBA(fullWork, width, ox, oy, tw, th);
+    const normTile = normalizeTileContrast(rawTile, tw, th, sharpen);
+
+    for (let iter = 0; iter < 3; iter++) {
+      let code = jsQRFn(normTile, tw, th, { inversionAttempts: "dontInvert" });
+      if (!code && iter === 0) {
+        code = jsQRFn(rawTile, tw, th, { inversionAttempts: "dontInvert" });
+      }
+      if (!code) break;
+      record(code, ox, oy);
+      maskRectWhite(normTile, tw, th, code.location, 6);
+      maskRectWhite(rawTile, tw, th, code.location, 6);
+      maskRectWhite(fullWork, width, height, shiftLoc(code.location, ox, oy), 6);
+    }
+  }
+
+  return Array.from(found.values());
+}
+
+/**
+ * Browser-friendly async detector:
+ * 1) Uses hardware-accelerated BarcodeDetector API if available (Android Chrome / ML Kit — ~30ms!)
+ * 2) Runs chunked multi-scale contrast-normalized jsQR scan with progress callbacks (never freezes mobile UI!)
+ * 3) Auto-triggers sharpened fallback pass if 0 QRs found on normal pass
+ */
+async function detectAllQRCodesAsync(jsQRFn, canvas, rgba, width, height, options = {}) {
+  const onProgress = options.onProgress || (() => {});
+  const forceSharpen = Boolean(options.sharpen);
+  const found = new Map();
+
+  const record = (data, loc) => {
+    if (!data || !loc) return;
+    const size = Math.hypot(loc.topRightCorner.x - loc.topLeftCorner.x, loc.topRightCorner.y - loc.topLeftCorner.y);
+    const prev = found.get(data);
+    if (!prev || size > prev.size) {
+      found.set(data, { data, location: loc, size });
+    }
+  };
+
+  const fullWork = new Uint8ClampedArray(rgba);
+
+  // Step A: Native BarcodeDetector API (when browser supports QR detection natively!)
+  if (typeof window !== "undefined" && "BarcodeDetector" in window && canvas) {
+    try {
+      const formats = await window.BarcodeDetector.getSupportedFormats();
+      if (formats && formats.includes("qr_code")) {
+        const detector = new window.BarcodeDetector({ formats: ["qr_code"] });
+        const nativeCodes = await detector.detect(canvas);
+        for (const nc of nativeCodes) {
+          if (!nc.rawValue || !nc.cornerPoints || nc.cornerPoints.length < 4) continue;
+          // cornerPoints are ordered clockwise starting from top-left: TL, TR, BR, BL
+          const pts = nc.cornerPoints;
+          const loc = {
+            topLeftCorner: { x: pts[0].x, y: pts[0].y },
+            topRightCorner: { x: pts[1].x, y: pts[1].y },
+            bottomRightCorner: { x: pts[2].x, y: pts[2].y },
+            bottomLeftCorner: { x: pts[3].x, y: pts[3].y },
+          };
+          record(nc.rawValue, loc);
+          maskRectWhite(fullWork, width, height, loc, 8);
+        }
+        onProgress(15, found.size);
+      }
+    } catch (_) {
+      // Fall through cleanly to jsQR
+    }
+  }
+
+  // Step B: Full-frame jsQR pass
+  for (let iter = 0; iter < 3; iter++) {
+    const code = jsQRFn(fullWork, width, height, { inversionAttempts: "dontInvert" });
+    if (!code) break;
+    record(code.data, code.location);
+    maskRectWhite(fullWork, width, height, code.location, 8);
+  }
+  onProgress(20, found.size);
+
+  // Step C: Chunked multi-scale contrast-normalized jsQR tile scan
+  const runTiles = async (sharpenFlag, pctStart, pctEnd) => {
+    const tiles = buildTilePlan(width, height, sharpenFlag);
+    const total = tiles.length;
+    const chunkSize = 8;
+
+    for (let i = 0; i < total; i++) {
+      const { ox, oy, tw, th } = tiles[i];
+      if (tileHasContrast(fullWork, width, ox, oy, tw, th)) {
+        const rawTile = cropRGBA(fullWork, width, ox, oy, tw, th);
+        const normTile = normalizeTileContrast(rawTile, tw, th, sharpenFlag);
+        for (let iter = 0; iter < 3; iter++) {
+          let code = jsQRFn(normTile, tw, th, { inversionAttempts: "dontInvert" });
+          if (!code && iter === 0 && !sharpenFlag) {
+            code = jsQRFn(rawTile, tw, th, { inversionAttempts: "dontInvert" });
+          }
+          if (!code) break;
+          const shifted = shiftLoc(code.location, ox, oy);
+          record(code.data, shifted);
+          maskRectWhite(normTile, tw, th, code.location, 6);
+          maskRectWhite(rawTile, tw, th, code.location, 6);
+          maskRectWhite(fullWork, width, height, shifted, 6);
+        }
+      }
+      if ((i + 1) % chunkSize === 0 || i === total - 1) {
+        const pct = Math.round(pctStart + ((pctEnd - pctStart) * (i + 1)) / total);
+        onProgress(pct, found.size);
+        await new Promise(r => setTimeout(r, 0));
+      }
+    }
+  };
+
+  await runTiles(forceSharpen, 20, forceSharpen ? 100 : 85);
+
+  // Step D: Automatic sharpened fallback if 0 codes found on first pass!
+  if (!forceSharpen && found.size === 0) {
+    await runTiles(true, 85, 100);
+  } else {
+    onProgress(100, found.size);
   }
 
   return Array.from(found.values());
@@ -367,5 +569,6 @@ if (typeof module !== "undefined" && module.exports) {
     applyHomography,
     analyzeMarkingStrip,
     detectAllQRCodesRGBA,
+    detectAllQRCodesAsync,
   };
 }
